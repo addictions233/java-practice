@@ -1,12 +1,10 @@
 package com.one.rabbitmq;
 
 import com.one.rabbitmq.config.RabbitMQConfig;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit4.SpringRunner;
 
 /**
  * @ClassName: ProducerTest
@@ -15,7 +13,6 @@ import org.springframework.test.context.junit4.SpringRunner;
  * @Author: one
  * @Date: 2021/04/05
  */
-@RunWith(SpringRunner.class)
 @SpringBootTest
 public class ProducerTest {
     /**
