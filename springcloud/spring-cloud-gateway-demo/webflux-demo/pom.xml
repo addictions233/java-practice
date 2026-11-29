@@ -41,6 +41,7 @@
         </dependency>
 
         <!--  Spring WebFlux: 基于 Reactor 的异步非阻塞 Web 框架，支持响应式 HTTP 服务-->
+        <!--  这个依赖里面会引入 reactor-netty-http  -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webflux</artifactId>
