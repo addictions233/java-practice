@@ -1,7 +1,6 @@
 package com.one.test;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -16,7 +15,6 @@ import javax.annotation.Resource;
  * @Author: one
  * @Date: 2022/03/20
  */
-@RunWith(SpringRunner.class)
 @SpringBootTest
 public class RedisTemplateTest {
     /**

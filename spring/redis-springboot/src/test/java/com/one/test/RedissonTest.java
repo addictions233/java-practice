@@ -1,8 +1,7 @@
 package com.one.test;
 
 import com.one.cache.User;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +18,6 @@ import java.util.concurrent.TimeUnit;
  * @Author: one
  * @Date: 2022/03/23
  */
-@RunWith(SpringRunner.class)
 @SpringBootTest
 public class RedissonTest {
     @Autowired
