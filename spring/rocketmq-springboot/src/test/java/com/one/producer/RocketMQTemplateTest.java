@@ -2,10 +2,8 @@ package com.one.producer;
 
 import com.one.domain.User;
 import org.apache.rocketmq.spring.core.RocketMQTemplate;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
 
@@ -15,7 +13,6 @@ import javax.annotation.Resource;
  * @Author: one
  * @Date: 2020/12/22
  */
-@RunWith(SpringRunner.class)
 @SpringBootTest
 public class RocketMQTemplateTest {
     /**
