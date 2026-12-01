@@ -1,10 +1,9 @@
 package com.one;
 
-import com.one.filter.GatewayFilter;
-import com.one.filter.MyFirstGatewayFilter;
-import com.one.filter.MyNettyRoutingFilter;
-import com.one.filter.MySecondGatewayFilter;
+import com.one.filter.*;
+import com.one.route.MyRouteDefinitionRouteLocator;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cloud.loadbalancer.support.LoadBalancerClientFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
@@ -15,8 +14,9 @@ import java.util.List;
 public class MyGatewayAutoConfiguration {
 
     @Bean
-    public MyGatewayHandlerMapping myGatewayHandlerMapping(MyWebHandler webHandler) {
-        return new MyGatewayHandlerMapping(webHandler);
+    public MyGatewayHandlerMapping myGatewayHandlerMapping(MyWebHandler webHandler,
+                                                           MyRouteDefinitionRouteLocator routeLocator) {
+        return new MyGatewayHandlerMapping(webHandler, routeLocator);
     }
 
     @Bean
@@ -40,5 +40,15 @@ public class MyGatewayAutoConfiguration {
     @Order(3)
     public MyNettyRoutingFilter myNettyRoutingFilter() {
         return new MyNettyRoutingFilter();
+    }
+
+    @Bean
+    public MyLoadBalancerClientFilter myLoadBalancerClientFilter(LoadBalancerClientFactory loadBalancerClientFactory) {
+        return new MyLoadBalancerClientFilter(loadBalancerClientFactory);
+    }
+
+    @Bean
+    public MyRouteDefinitionRouteLocator myRouteDefinitionRouteLocator() {
+        return new MyRouteDefinitionRouteLocator();
     }
 }

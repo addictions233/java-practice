@@ -1,5 +1,6 @@
 package com.one;
 
+import com.one.route.RouteLocator;
 import jakarta.annotation.Resource;
 import org.springframework.core.Ordered;
 import org.springframework.web.reactive.HandlerMapping;
@@ -14,14 +15,23 @@ import reactor.core.publisher.Mono;
 public class MyGatewayHandlerMapping implements HandlerMapping, Ordered {
     private WebHandler webHandler;
 
-    public MyGatewayHandlerMapping(WebHandler webHandler) {
+    private RouteLocator routeLocator;
+
+    public MyGatewayHandlerMapping(WebHandler webHandler, RouteLocator routeLocator) {
         this.webHandler = webHandler;
+        this.routeLocator = routeLocator;
     }
 
     @Override
     public Mono<Object> getHandler(ServerWebExchange exchange) {
         // 使用自定义的 webHandler 处理请求
-        return Mono.just(webHandler);
+        return routeLocator.getRoutes()
+                .filter(route -> route.getPredicate().test(exchange))
+                .next()
+                .map(route -> {
+                    exchange.getAttributes().put("gatewayRoute", route);
+                    return webHandler;
+                });
     }
 
     @Override
