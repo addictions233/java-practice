@@ -11,6 +11,8 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.netty.http.client.HttpClient;
 
+import java.net.URI;
+
 /**
  * 在网关中实现调用下游服务的过滤器
  */
@@ -21,11 +23,11 @@ public class MyNettyRoutingFilter implements GatewayFilter {
         ServerHttpResponse response = exchange.getResponse();
 
         // 这里写死调用下游user服务的地址,真实的场景是通过 loadbalancer 获取下游的调用地址
-        String uri = "http://localhost:20801/test";
+        URI uri = exchange.getRequiredAttribute("gatewayRequestUrl");
 
         return HttpClient.create()
                 .request(HttpMethod.valueOf(request.getMethod().name()))
-                .uri(uri)
+                .uri(uri.toString())
                 .send((httpClientRequest, nettyOutbound) -> {
                     // 发送到下游业务服务的请求数据
                     return nettyOutbound.send(request.getBody().map(this::getByteBuf));
