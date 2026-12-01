@@ -1,7 +1,6 @@
 package com.one;
 
 import com.one.route.RouteLocator;
-import jakarta.annotation.Resource;
 import org.springframework.core.Ordered;
 import org.springframework.web.reactive.HandlerMapping;
 import org.springframework.web.server.ServerWebExchange;
