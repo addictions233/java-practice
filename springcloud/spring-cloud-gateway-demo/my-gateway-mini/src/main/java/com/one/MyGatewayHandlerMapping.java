@@ -24,12 +24,13 @@ public class MyGatewayHandlerMapping implements HandlerMapping, Ordered {
 
     @Override
     public Mono<Object> getHandler(ServerWebExchange exchange) {
-        // 使用自定义的 webHandler 处理请求
+        // 使用 路由器 找到匹配规则的 下游服务
         return routeLocator.getRoutes()
                 .filter(route -> route.getPredicate().test(exchange))
                 .next()
                 .map(route -> {
                     exchange.getAttributes().put("gatewayRoute", route);
+                    // 使用自定义的 webHandler 处理请求
                     return webHandler;
                 });
     }

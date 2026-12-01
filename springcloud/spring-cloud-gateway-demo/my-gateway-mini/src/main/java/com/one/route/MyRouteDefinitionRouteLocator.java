@@ -1,15 +1,17 @@
 package com.one.route;
 
-import com.one.route.Route;
-import com.one.route.RouteLocator;
 import reactor.core.publisher.Flux;
 
 import java.net.URI;
 import java.net.URISyntaxException;
 
+/**
+ * 读取 所有的路由服务配置, 保存在集合中
+ */
 public class MyRouteDefinitionRouteLocator implements RouteLocator {
     @Override
     public Flux<Route> getRoutes() {
+        // 定义下游服务的路由器
         Route route1 = new Route();
         route1.setId("user-service");
         try {

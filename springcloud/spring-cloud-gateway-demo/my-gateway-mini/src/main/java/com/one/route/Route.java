@@ -10,11 +10,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 
+/**
+ * 网关下游每一个路由的服务对应一个Route对象
+ */
 @Data
 public class Route implements Ordered {
 
     private String id;
 
+    /**
+     * 下游服务的 uri
+     */
     private URI uri;
 
     private int order;
