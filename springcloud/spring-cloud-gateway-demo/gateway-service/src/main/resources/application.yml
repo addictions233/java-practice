@@ -11,10 +11,10 @@ spring:
         username: nacos
         password: nacos
     gateway:
-      routes:
+      routes:  # 路由器
         - id: user_service_route
           uri: lb://user-service  # 动态路由: 根据负载均衡找到对应的服务地址
-          predicates:  # 断言匹配器, 不能为空, 满足断言规则的访问路径才能路由到对应的服务中
+          predicates:  # 断言器, 不能为空, 满足断言规则的访问路径才能路由到对应的服务中
             - Path=/user/**
           filters: # 定义局部过滤器, 只对当前匹配的请求路径生效
             - StripPrefix=1 # 去除路径前缀的过滤器, 对应的过滤器名称: StripPrefixGatewayFilterFactory
