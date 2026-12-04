@@ -5,6 +5,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
+import org.junit.jupiter.api.Test;
 
 /**
  * spring data jpa 底层依赖 hibernate
@@ -13,9 +14,9 @@ public class HibernateTest {
 
     /**
      * Hibernate操作案例演示
-     * @param args args
      */
-    public static void main(String[] args) {
+    @Test
+    public void hibernateTest() {
         Configuration configuration = new Configuration();
         // 默认使用hibernate.cfg.xml
         configuration.configure();
