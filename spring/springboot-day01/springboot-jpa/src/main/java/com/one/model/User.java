@@ -19,6 +19,12 @@ public class User {
     @Column(name = "id")
     private Integer id;
 
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "age")
+    private Integer age;
+
     @Column(name = "user_name")
     private String userName;
 
@@ -27,9 +33,6 @@ public class User {
 
     @Column(name = "password")
     private String password;
-
-    @Column(name = "age")
-    private Integer age;
 
     @Column(name = "i_id")
     private Integer dId;

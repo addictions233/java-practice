@@ -5,7 +5,9 @@
 <hibernate-mapping>
     <!-- 在使用Hibernate的使用，我们需要为实体类创建一些hbm的xml映射文件 -->
     <class name="com.one.model.User" table="tb_user">
-        <id name="id" />
+        <id name="id"></id>
+        <property name="name"></property>
+        <property name="age"></property>
         <property name="userName" column="user_name"></property>
         <property name="realName" column="real_name"></property>
     </class>

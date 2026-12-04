@@ -6,11 +6,14 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
 
+/**
+ * spring data jpa 底层依赖 hibernate
+ */
 public class HibernateTest {
 
     /**
      * Hibernate操作案例演示
-     * @param args
+     * @param args args
      */
     public static void main(String[] args) {
         Configuration configuration = new Configuration();
@@ -27,6 +30,8 @@ public class HibernateTest {
         // 把对象添加到数据库中
         User user = new User();
         user.setId(666);
+        user.setName("test1");
+        user.setAge(18);
         user.setUserName("hibernate-1");
         user.setRealName("持久层框架");
         session.save(user);

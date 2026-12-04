@@ -5,22 +5,20 @@
 <hibernate-configuration>
     <!--  Hibernate的配置文件  -->
     <session-factory>
-        <property name="hibernate.connection.driver_class">
-            com.mysql.cj.jdbc.Driver
-        </property>
-        <property name="hibernate.connection.url">
-            jdbc:mysql://localhost:3306/db_test?characterEncoding=utf8&amp;serverTimezone=UTC
-        </property>
-        <property name="hibernate.connection.username">root</property>
-        <property name="hibernate.connection.password">root</property>
-        <property name="hibernate.dialect">
-            org.hibernate.dialect.MySQLDialect
-        </property>
+        <!-- 数据库连接配置 -->
+        <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="connection.url">jdbc:mysql://localhost:3306/db_test?characterEncoding=utf8&amp;serverTimezone=UTC</property>
+        <property name="connection.username">root</property>
+        <property name="connection.password">root</property>
 
-        <property name="hibernate.show_sql">true</property>
-        <property name="hibernate.format_sql">true</property>
-        <property name="hibernate.hbm2ddl.auto">update</property>
+        <!-- 连接池和方言配置  -->
+        <property name="connection.pool_size">10</property>
+        <property name="dialect">org.hibernate.dialect.MySQLDialect</property>
+        <property name="show_sql">true</property>
+        <property name="format_sql">true</property>
+        <property name="hbm2ddl.auto">update</property>
 
+        <!-- 实体映射配置  -->
         <mapping resource="User.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
