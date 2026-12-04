@@ -4,6 +4,10 @@ import com.one.model.User;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.boot.Metadata;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 import org.junit.jupiter.api.Test;
 
@@ -36,6 +40,31 @@ public class HibernateTest {
         user.setUserName("hibernate-1");
         user.setRealName("持久层框架");
         session.save(user);
+        transaction.commit();
+        session.close();
+    }
+
+    @Test
+    public void hibernateTest2() {
+        StandardServiceRegistry standardServiceRegistry = new StandardServiceRegistryBuilder()
+                .configure("hibernate.cfg.xml")
+                .build();
+
+        Metadata metadata = new MetadataSources(standardServiceRegistry)
+                .getMetadataBuilder()
+                .build();
+
+        SessionFactory sessionFactory = metadata.getSessionFactoryBuilder().build();
+        Session session = sessionFactory.openSession();
+        Transaction transaction = session.beginTransaction();
+        // 把对象添加到数据库中
+        User user = new User();
+        user.setId(667);
+        user.setName("test2");
+        user.setAge(19);
+        user.setUserName("hibernate-2");
+        user.setRealName("持久层框架");
+        session.persist(user);
         transaction.commit();
         session.close();
     }
