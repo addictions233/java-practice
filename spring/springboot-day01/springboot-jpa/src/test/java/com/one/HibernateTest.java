@@ -12,6 +12,7 @@ import org.hibernate.cfg.Configuration;
 import org.junit.jupiter.api.Test;
 
 /**
+ * 测试 hibernate 的使用, 用的都是 hibernate 的api
  * spring data jpa 底层依赖 hibernate
  */
 public class HibernateTest {
@@ -46,6 +47,7 @@ public class HibernateTest {
 
     @Test
     public void hibernateTest2() {
+        // 使用的都是 hibernate 的接口
         StandardServiceRegistry standardServiceRegistry = new StandardServiceRegistryBuilder()
                 .configure("hibernate.cfg.xml")
                 .build();

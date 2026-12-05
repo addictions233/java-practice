@@ -43,10 +43,18 @@
             <version>3.3.1</version>
         </dependency>
 
+        <!--  在 ElasticSearch 8.x 开始官方推荐使用 ElasticSearch-java 客户端了   -->
+        <!--  新版本的ES的java客户端只需要引入elasticsearch-java依赖即可, 不需要则引入上面的多个依赖  -->
+        <dependency>
+            <groupId>co.elastic.clients</groupId>
+            <artifactId>elasticsearch-java</artifactId>
+            <version>${es-client.version}</version>
+        </dependency>
 
+
+        <!--ES transport client-->
         <!-- 从 ElasticSearch 7.0.0 版本开始，ElasticSearch 官方就不建议使用 TransportClient 客户端了，
         推荐使用 High Level REST Client 客户端了。   -->
-        <!--ES transport client-->
         <dependency>
             <groupId>org.elasticsearch.client</groupId>
             <artifactId>transport</artifactId>
@@ -54,8 +62,8 @@
         </dependency>
 
 
-        <!--low level client只提供了客户端与es服务端的连接, 没有提供一系列对索引, 文档操作的api, 需要结合high level client一起使用 -->
         <!--low-level-client-->
+        <!--low level client只提供了客户端与es服务端的连接, 没有提供一系列对索引, 文档操作的api, 需要结合high level client一起使用 -->
         <dependency>
             <groupId>org.elasticsearch.client</groupId>
             <artifactId>elasticsearch-rest-client</artifactId>
@@ -69,21 +77,14 @@
             <version>${es-client.version}</version>
         </dependency>
 
-        <!--  在 ElasticSearch 7.15.0 版本开始，官方又不建议使用 High Level REST Client 了-->
         <!--high-level-client-->
+        <!--  在 ElasticSearch 7.15.0 版本开始，官方又不建议使用 High Level REST Client 了-->
         <dependency>
             <groupId>org.elasticsearch.client</groupId>
             <artifactId>elasticsearch-rest-high-level-client</artifactId>
             <version>${es-client.version}</version>
         </dependency>
 
-        <!--  在 ElasticSearch 8.x 开始官方推荐使用 ElasticSearch-java 客户端了   -->
-        <!--  新版本的ES的java客户端只需要引入elasticsearch-java依赖即可, 不需要则引入上面的多个依赖  -->
-        <dependency>
-            <groupId>co.elastic.clients</groupId>
-            <artifactId>elasticsearch-java</artifactId>
-            <version>${es-client.version}</version>
-        </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
@@ -95,15 +96,12 @@
             <version>2.0.1</version>
         </dependency>
 
-
-
         <!--  允许开发者通过标准的SQL接口访问和操作Elasticsearch的数据‌   -->
         <dependency>
             <groupId>org.elasticsearch.plugin</groupId>
             <artifactId>x-pack-sql-jdbc</artifactId>
             <version>${es-client.version}</version>
         </dependency>
-
 
         <!--mysql-->
         <dependency>

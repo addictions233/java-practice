@@ -19,6 +19,18 @@
 
     <dependencies>
 
+        <!-- Hibernate Core -->
+<!--        <dependency>-->
+<!--            <groupId>org.hibernate</groupId>-->
+<!--            <artifactId>hibernate-core</artifactId>-->
+<!--        </dependency>-->
+
+        <!-- JPA API -->
+<!--        <dependency>-->
+<!--            <groupId>jakarta.persistence</groupId>-->
+<!--            <artifactId>jakarta.persistence-api</artifactId>-->
+<!--        </dependency>-->
+
         <!--  jpa的依赖,包含 hibernate-core  -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
