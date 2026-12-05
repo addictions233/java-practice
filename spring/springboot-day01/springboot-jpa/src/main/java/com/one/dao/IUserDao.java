@@ -10,6 +10,7 @@ import javax.transaction.Transactional;
 /**
  * 在Spring中给我们提供的JPA对持久层框架做了统一的封装，而且本质上就是基于HibernateJPA来实现的，
  * 所以我们在使用的时候也可以通过SpringDataJPA的API来操作dao的接口只需要继承JpaRepository接口即可
+ *
  */
 public interface IUserDao extends JpaRepository<User,Integer> {
 
@@ -22,7 +23,8 @@ public interface IUserDao extends JpaRepository<User,Integer> {
     User queryByname(String name);
 
     /**
-     * 如果非要写原生的SQL，那么就可以加上 nativeQuery = true
+     * JPQL面向实体对象，原生SQL面向数据库表‌，这是最核心的区别。JPQL操作的是Java实体类和属性，由JPA自动翻译成对应数据库的SQL；
+     * 原生SQL直接操作真实表名和列名，需设置nativeQuery = true
      * @param username 查询参数
      * @return 查询结果
      */
@@ -38,4 +40,12 @@ public interface IUserDao extends JpaRepository<User,Integer> {
     @Modifying
     @Transactional
     void update(Long id, String username);
+
+    /**
+     * 直接通过方法名称来定义 jpql 语句
+     * @param username 用户名
+     * @param id id
+     * @return User
+     */
+    User getFirstByUsernameEqualsIgnoreCaseAndIdAfter(String username, Integer id);
 }

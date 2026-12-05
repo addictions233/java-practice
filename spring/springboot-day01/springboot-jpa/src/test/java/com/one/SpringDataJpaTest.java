@@ -38,4 +38,10 @@ class SpringDataJpaTest {
 		System.out.println(user);
 	}
 
+	@Test
+	public void getFirstByUsernameEqualsIgnoreCaseAndIdAfterTest() {
+		User user = userDao.getFirstByUsernameEqualsIgnoreCaseAndIdAfter("hibernate-1", 1);
+		System.out.println(user);
+	}
+
 }
