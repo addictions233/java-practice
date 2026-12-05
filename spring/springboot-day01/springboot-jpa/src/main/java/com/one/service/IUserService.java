@@ -7,7 +7,14 @@ import java.util.List;
 
 public interface IUserService {
 
+    User queryById(Integer id);
+
     List<User> query();
 
     User save(User user);
+
+    Integer update(User user);
+
+    void delete(Integer id);
+
 }

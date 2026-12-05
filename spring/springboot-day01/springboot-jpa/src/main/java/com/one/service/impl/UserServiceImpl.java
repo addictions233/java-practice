@@ -10,22 +10,39 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserServiceImpl implements IUserService {
 
     @Autowired
-    private IUserDao dao;
+    private IUserDao userDao;
+
+    @Override
+    public User queryById(Integer id) {
+        Optional<User> user = userDao.findById(id);
+        return user.get();
+    }
 
     @Override
     public List<User> query() {
         PageRequest pageRequest = PageRequest.of(1, 3);
-        dao.findAll(null,pageRequest);
-        return dao.findAll();
+        userDao.findAll(null,pageRequest);
+        return userDao.findAll();
     }
 
     @Override
     public User save(User user) {
-        return dao.save(user);
+        return userDao.save(user);
+    }
+
+    @Override
+    public Integer update(User user) {
+        return userDao.save(user).getId();
+    }
+
+    @Override
+    public void delete(Integer id) {
+        userDao.deleteById(id);
     }
 }

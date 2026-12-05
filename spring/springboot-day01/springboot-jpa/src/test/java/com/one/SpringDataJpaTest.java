@@ -16,10 +16,8 @@ class SpringDataJpaTest {
 	private IUserService service;
 
 	@Test
-	void contextLoads() {
-		List<User> list = service.query();
-		for (User user : list) {
-			System.out.println(user);
-		}
+	void queryByIdTest() {
+		User user = service.queryById(4);
+		System.out.println(user);
 	}
 }
