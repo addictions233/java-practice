@@ -29,7 +29,7 @@ public class User {
     private Integer age;
 
     @Column(name = "user_name")
-    private String userName;
+    private String username;
 
     @Column(name = "real_name")
     private String realName;

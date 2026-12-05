@@ -38,7 +38,7 @@ public class HibernateTest {
         user.setId(666);
         user.setName("test1");
         user.setAge(18);
-        user.setUserName("hibernate-1");
+        user.setUsername("hibernate-1");
         user.setRealName("持久层框架");
         session.save(user);
         transaction.commit();
@@ -64,7 +64,7 @@ public class HibernateTest {
         user.setId(667);
         user.setName("test2");
         user.setAge(19);
-        user.setUserName("hibernate-2");
+        user.setUsername("hibernate-2");
         user.setRealName("持久层框架");
         session.persist(user);
         transaction.commit();

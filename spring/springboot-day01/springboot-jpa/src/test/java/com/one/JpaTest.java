@@ -22,7 +22,7 @@ public class JpaTest {
         user.setId(668);
         user.setName("test4");
         user.setAge(19);
-        user.setUserName("jpa-1");
+        user.setUsername("jpa-1");
         user.setRealName("jpa持久层规范");
         // 保存数据
         entityManager.persist(user);
@@ -35,7 +35,7 @@ public class JpaTest {
     public void createQueryTest() {
         EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("jpa-demo");
         EntityManager entityManager = entityManagerFactory.createEntityManager();
-        // 这种不是写的原生的sql, 而是写 qlString (hql)
+        // 这种不是写的原生的sql, 而是写 qlString (jpql)
         Query query = entityManager.createQuery("select u from User u where u.id = ?1");
         query.setParameter(1, 4);
 
