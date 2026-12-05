@@ -14,9 +14,20 @@ import java.util.function.Predicate;
 public class MyRoutePredicateFactory implements RoutePredicateFactory<MyRoutePredicateFactory.MyPredicateConfig> {
 
 
+    /**
+     * 生成 Predicate 断言对象
+     * @param config 配置信息
+     * @return Predicate
+     */
     @Override
     public Predicate<ServerWebExchange> apply(MyPredicateConfig config) {
-        return null;
+        return new Predicate<ServerWebExchange>() {
+            @Override
+            public boolean test(ServerWebExchange serverWebExchange) {
+                String url = serverWebExchange.getRequest().getURI().toString();
+                return url.startsWith(config.prefix);
+            }
+        };
     }
 
     @Data
