@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 /**
  *常量类，获取资质信息
- *InitializingBean接口为bean提供了初始化方法的方式，
+ * InitializingBean接口为bean提供了初始化方法的方式，
  *   它只包括afterPropertiesSet()方法，凡是继承该接口的类，在初始化bean的时候都会执行该方法。
  *
  * @author one
@@ -43,7 +43,7 @@ public class ConstantPropertiesUtil implements InitializingBean {
      * @throws Exception
      */
     @Override
-    public void afterPropertiesSet() throws Exception {
+    public void afterPropertiesSet() {
         WX_OPEN_APP_ID=appId;
         WX_OPEN_APP_SECRET=appSecret;
         WX_OPEN_REDIRECT_URL=redirectUrl;

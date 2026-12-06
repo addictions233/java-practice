@@ -4,13 +4,12 @@ import java.io.BufferedReader;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.net.InetSocketAddress;
 import java.net.Socket;
 
 /**
  * @author one
  */
-public class TcpClient1 {
+public class TcpClient {
     public static void main(String[] args) throws IOException {
         //1,创建高效字符流从控制台读取一段字符串
         BufferedReader inFromUser = new BufferedReader(new InputStreamReader(System.in));

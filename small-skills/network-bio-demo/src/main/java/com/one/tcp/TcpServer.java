@@ -4,14 +4,13 @@ import java.io.BufferedReader;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 
 /**
  * @author one
  */
-public class TcpServer1 {
+public class TcpServer {
     public static void main(String[] args) throws IOException {
         //创建服务端的ServerSocket对象,指定 端口号
         ServerSocket serverSocket = new ServerSocket(10086);
