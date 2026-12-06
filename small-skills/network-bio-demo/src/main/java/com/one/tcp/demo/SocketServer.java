@@ -1,4 +1,4 @@
-package com.one.tcp.demo2;
+package com.one.tcp.demo;
 import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -22,7 +22,7 @@ public class SocketServer {
             byte[] bys = new byte[1024];
             int length;
             StringBuilder sb = new StringBuilder();
-            // socket如果不关闭的话，read之类的阻塞函数会一直等待它发送数据，就是所谓的阻塞
+            // socket如果不关闭的话，read()之类的阻塞函数会一直等待它发送数据，就是所谓的阻塞
             while((length = inputStream.read(bys)) != -1) {
                 sb.append(new String(bys,0,length));
             }
