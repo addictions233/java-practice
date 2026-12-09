@@ -1,4 +1,4 @@
-package com.one.es.bean;
+package com.one.es.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

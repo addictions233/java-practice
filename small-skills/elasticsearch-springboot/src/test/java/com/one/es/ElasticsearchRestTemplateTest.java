@@ -1,6 +1,6 @@
 package com.one.es;
 
-import com.one.es.bean.Employee;
+import com.one.es.entity.Employee;
 import lombok.extern.slf4j.Slf4j;
 import net.minidev.json.JSONValue;
 import org.elasticsearch.index.query.QueryBuilders;

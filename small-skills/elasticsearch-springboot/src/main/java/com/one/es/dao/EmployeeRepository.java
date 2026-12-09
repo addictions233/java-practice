@@ -1,6 +1,6 @@
 package com.one.es.dao;
 
-import com.one.es.bean.Employee;
+import com.one.es.entity.Employee;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
 import org.springframework.stereotype.Repository;
 
