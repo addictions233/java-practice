@@ -40,3 +40,8 @@ mybatis-plus:
     map-underscore-to-camel-case: false
     cache-enabled: false
 #    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  level:
+    # 关闭 sniffer 控制台打印warn级别日志, 只打印error级别
+    org.elasticsearch.client.RestClient: error

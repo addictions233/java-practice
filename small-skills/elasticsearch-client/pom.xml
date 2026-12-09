@@ -87,6 +87,13 @@
             <version>${es-client.version}</version>
         </dependency>
 
+        <!--  允许开发者通过标准的SQL接口访问和操作Elasticsearch的数据‌   -->
+        <dependency>
+            <groupId>org.elasticsearch.plugin</groupId>
+            <artifactId>x-pack-sql-jdbc</artifactId>
+            <version>${es-client.version}</version>
+        </dependency>
+
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
@@ -96,13 +103,6 @@
             <groupId>jakarta.json</groupId>
             <artifactId>jakarta.json-api</artifactId>
             <version>2.0.1</version>
-        </dependency>
-
-        <!--  允许开发者通过标准的SQL接口访问和操作Elasticsearch的数据‌   -->
-        <dependency>
-            <groupId>org.elasticsearch.plugin</groupId>
-            <artifactId>x-pack-sql-jdbc</artifactId>
-            <version>${es-client.version}</version>
         </dependency>
 
         <!--mysql-->
