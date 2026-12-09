@@ -17,6 +17,8 @@ import org.apache.http.impl.client.BasicCredentialsProvider;
 import org.elasticsearch.client.RestClient;
 import org.elasticsearch.client.RestClientBuilder;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import javax.annotation.PostConstruct;
@@ -40,7 +42,7 @@ public class ElasticSearchClientTest {
         // 基本的用户名密码认证
         BasicCredentialsProvider basicCredentialsProvider = new BasicCredentialsProvider();
         basicCredentialsProvider.setCredentials(AuthScope.ANY, new UsernamePasswordCredentials(username, password));
-        RestClientBuilder restClientBuilder = RestClient.builder(new HttpHost("127.0.0.1", 9200, "http"));
+        RestClientBuilder restClientBuilder = RestClient.builder(new HttpHost("127.0.0.1", 9400, "http"));
         restClientBuilder.setHttpClientConfigCallback(httpAsyncClientBuilder ->
                 httpAsyncClientBuilder.setDefaultCredentialsProvider(basicCredentialsProvider));
         RestClient restClient = restClientBuilder.build();
@@ -49,7 +51,7 @@ public class ElasticSearchClientTest {
     }
 
     /**
-     * 创建索引
+     * 创建索引: index索引 相当于 mysql中的 一张表
      */
     @Test
     public void createIndex() throws IOException {
@@ -65,29 +67,36 @@ public class ElasticSearchClientTest {
         }
     }
 
+    /**
+     * document文档: 相等于mysql表中的一行数据
+     * @throws IOException 异常
+     */
     @Test
-    public void addData() throws IOException {
+    public void addDocument() throws IOException {
         ProductInfo productInfo = new ProductInfo(1,"红米手机", "红米 Note，智能手机，价格便宜", 999,"蓝色", LocalDateTime.now());
         CreateResponse createResponse = esClient.create(createRequest -> createRequest.id("1003").index("product_info").document(productInfo));
         System.out.println("添加索引请求结果：" + createResponse.result());
     }
 
-    @Test
+    @ParameterizedTest
+    @ValueSource(strings = "1003") // 测试方法参数
     public void delDataVidId(String id) throws IOException {
-        DeleteResponse deleteResponse = esClient.delete(deleteReqest -> deleteReqest.index("product_info").id(id));
+        DeleteResponse deleteResponse = esClient.delete(deleteRequest -> deleteRequest.index("product_info").id(id));
         System.out.println("按照 ID 删除索引数据结果：" + deleteResponse.result());
     }
 
-    @Test
+    @ParameterizedTest
+    @ValueSource(strings = "红米") // 测试方法参数
     public void delDataVidQuery(String value) throws IOException {
         DeleteByQueryResponse deleteByQueryResponse = esClient.deleteByQuery(deleteByQuery ->
                 deleteByQuery.index("product_info").query(query ->
                         query.match(MatchQuery.of(builder ->
-                                builder.field("productName").query(value)))));
+                                builder.field("name").query(value)))));
         System.out.println("按照条件删除索引数据结果：" + deleteByQueryResponse.deleted());
     }
 
-    @Test
+    @ParameterizedTest
+    @ValueSource(strings = "1003") // 测试方法参数
     public void updateViaId(String id) throws IOException {
         ProductInfo productInfo = new ProductInfo(2,"苹果手机", "苹果智能手机，价格实惠便宜",5999, "黑色", LocalDateTime.now());
         UpdateResponse<ProductInfo> updateResponse = esClient.update(updateRequest -> updateRequest.index("product_info").id(id).doc(productInfo), ProductInfo.class);
@@ -95,11 +104,12 @@ public class ElasticSearchClientTest {
     }
 
 
-    @Test
+    @ParameterizedTest
+    @ValueSource(strings = "红米") // 测试方法参数
     public void query(String value) throws IOException {
         SearchResponse<ProductInfo> searchResponse = esClient.search(searchRequest ->
-                searchRequest.index("product_info").query(q -> q.match(MatchQuery.of(builder ->
-                        builder.field("name").query(value)))), ProductInfo.class);
+                searchRequest.index("product_info")
+                        .query(q -> q.match(MatchQuery.of(builder -> builder.field("name").query(value)))), ProductInfo.class);
         searchResponse.hits().hits().forEach(productInfoHit -> System.out.println(productInfoHit));
     }
 

@@ -15,11 +15,13 @@ public class EsConfig {
     private String host;
     private Integer port;
 
+    /**
+     * 通过注册Bean的方式创建 es客户端
+     * @return es客户端
+     */
     @Bean(destroyMethod = "close")
     public RestHighLevelClient client() {
-        return new RestHighLevelClient(RestClient.builder(
-                new HttpHost(host, port, "http")
-        ));
+        return new RestHighLevelClient(RestClient.builder(new HttpHost(host, port, "http")));
     }
 
     public String getHost() {

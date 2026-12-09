@@ -45,7 +45,8 @@ import javax.annotation.Resource;
 /**
  * 然后接下来，从 ElasticSearch 7.15.0 版本开始，ElasticSearch 官方就不建议使用 High Level REST 客户端了，
  * 推荐使用 ElasticSearch-java 客户端了。
- * High Level REST Client是不赞成的，推荐使用 JAVA api 客户端，不过 High Level REST Client 7.17 版本可以和 ElasticSearch 8.x 兼容模式下使用。
+ * High Level REST Client是不赞成的，推荐使用 JAVA api 客户端，
+ * 不过 High Level REST Client 7.17 版本可以和 ElasticSearch 8.x 兼容模式下使用。
  */
 @SpringBootTest
 class RestHighLevelClientTest {
