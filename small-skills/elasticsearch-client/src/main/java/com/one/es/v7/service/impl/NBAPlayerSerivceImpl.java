@@ -1,6 +1,7 @@
 package com.one.es.v7.service.impl;
 
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.one.es.v7.mapper.NBAPlayerMapper;
 import com.one.es.v7.entity.NBAPlayer;
 import com.one.es.v7.service.NBAPlayerService;
@@ -31,7 +32,7 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-public class NBAPlayerSerivceImpl implements NBAPlayerService {
+public class NBAPlayerSerivceImpl extends ServiceImpl<NBAPlayerMapper, NBAPlayer> implements NBAPlayerService {
 
     @Resource
     private RestHighLevelClient client;

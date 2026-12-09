@@ -1,10 +1,8 @@
 package com.one.es.v7;
 
-import co.elastic.clients.elasticsearch.core.SearchRequest;
-import co.elastic.clients.elasticsearch.core.SearchResponse;
 import com.google.gson.Gson;
 import com.one.es.v7.entity.ProductInfo;
-import com.one.es.v7.service.ProductService;
+import com.one.es.v7.service.impl.ProductService;
 import lombok.SneakyThrows;
 import org.apache.http.HttpHost;
 import org.elasticsearch.action.ActionListener;

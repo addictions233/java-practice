@@ -10,7 +10,6 @@ import co.elastic.clients.json.jackson.JacksonJsonpMapper;
 import co.elastic.clients.transport.ElasticsearchTransport;
 import co.elastic.clients.transport.rest_client.RestClientTransport;
 import com.one.es.v7.entity.ProductInfo;
-import com.one.es.v7.service.ProductService;
 import org.apache.http.HttpHost;
 import org.apache.http.auth.AuthScope;
 import org.apache.http.auth.UsernamePasswordCredentials;
@@ -21,7 +20,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import javax.annotation.PostConstruct;
-import javax.annotation.Resource;
 import java.io.IOException;
 import java.time.LocalDateTime;
 
@@ -32,16 +30,13 @@ import java.time.LocalDateTime;
 @SpringBootTest
 public class ElasticSearchClientTest {
 
-    @Resource
-    private ProductService service;
-
     public ElasticsearchClient esClient;
 
 
     @PostConstruct
     public void initClient() {
         String username = "elastic";
-        String password = "";
+        String password = "elastic";
         // 基本的用户名密码认证
         BasicCredentialsProvider basicCredentialsProvider = new BasicCredentialsProvider();
         basicCredentialsProvider.setCredentials(AuthScope.ANY, new UsernamePasswordCredentials(username, password));

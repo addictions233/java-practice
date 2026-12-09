@@ -1,9 +1,10 @@
 package com.one.es.v7.entity;
 
+import com.baomidou.mybatisplus.extension.activerecord.Model;
 import lombok.Data;
 
 @Data
-public class NBAPlayer {
+public class NBAPlayer extends Model<NBAPlayer> {
     private Integer id;
     private String countryEn;
     private String country;

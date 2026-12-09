@@ -1,7 +1,7 @@
 package com.one.es.v6;
 
 import com.one.es.v7.entity.ProductInfo;
-import com.one.es.v7.service.ProductService;
+import com.one.es.v7.service.impl.ProductService;
 import lombok.SneakyThrows;
 import org.elasticsearch.action.delete.DeleteResponse;
 import org.elasticsearch.action.get.GetResponse;

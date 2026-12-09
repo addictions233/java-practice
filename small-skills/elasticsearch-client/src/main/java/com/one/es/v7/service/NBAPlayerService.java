@@ -1,13 +1,14 @@
 package com.one.es.v7.service;
 
 
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.one.es.v7.entity.NBAPlayer;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-public interface NBAPlayerService {
+public interface NBAPlayerService extends IService<NBAPlayer> {
      boolean addPlayer(NBAPlayer player, String id) throws IOException;
 
     Map<String,Object> getPlayer(String id) throws IOException;

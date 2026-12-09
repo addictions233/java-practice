@@ -25,6 +25,8 @@ import org.elasticsearch.script.mustache.SearchTemplateResponse;
 import org.elasticsearch.search.SearchHit;
 import org.elasticsearch.search.SearchHits;
 import org.elasticsearch.search.builder.SearchSourceBuilder;
+import org.elasticsearch.xcontent.XContentBuilder;
+import org.elasticsearch.xcontent.XContentFactory;
 import org.elasticsearch.xcontent.XContentType;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -62,21 +64,21 @@ public class ClientController {
         );
 
         //region 另一种方式
-        /*XContentBuilder builder = XContentFactory.jsonBuilder();
-        builder.startObject();
-        {
-            builder.startObject("properties");
-            {
-                builder.startObject("message");
-                {
-                    builder.field("type", "text");
-                }
-                builder.endObject();
-            }
-            builder.endObject();
-        }
-        builder.endObject();
-        request.mapping(builder);*/
+//        XContentBuilder builder = XContentFactory.jsonBuilder();
+//        builder.startObject();
+//        {
+//            builder.startObject("properties");
+//            {
+//                builder.startObject("message");
+//                {
+//                    builder.field("type", "text");
+//                }
+//                builder.endObject();
+//            }
+//            builder.endObject();
+//        }
+//        builder.endObject();
+//        request.mapping(builder.builder());
         //endregion
         CreateIndexResponse createIndexResponse = client.indices().create(request, RequestOptions.DEFAULT);
         if (createIndexResponse.isAcknowledged()) {
