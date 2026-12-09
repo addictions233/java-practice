@@ -23,20 +23,20 @@ import java.security.cert.*;
 /**
  * 新版本使用Elasticsearch Java创建的ES客户端连接对象
  */
-public class ESClient {
+public class ESClientBuilder {
 
     public static void main(String[] args) throws Exception {
         initESClient();
     }
 
-    public static ElasticsearchClient initESClient()  {
+    public static ElasticsearchClient initESClient() {
         // 获取客户端对象
         final CredentialsProvider credentialsProvider = new BasicCredentialsProvider();
         // 基于用户名和密码的身份认证
         credentialsProvider.setCredentials(AuthScope.ANY,
-                new UsernamePasswordCredentials("elastic", ""));
+                new UsernamePasswordCredentials("elastic", "elastic"));
         // 使用http协议的客户端和服务端之间的通讯
-        RestClientBuilder builder = RestClient.builder(new HttpHost("localhost", 9200, "http"))
+        RestClientBuilder builder = RestClient.builder(new HttpHost("localhost", 9400, "http"))
                 .setHttpClientConfigCallback(httpClientBuilder ->
                         httpClientBuilder.setDefaultCredentialsProvider(credentialsProvider));
         RestClient restClient = builder.build();
@@ -52,11 +52,11 @@ public class ESClient {
         return client;
     }
 
-    public static ElasticsearchAsyncClient initESClient2() throws Exception {
+    public static ElasticsearchAsyncClient initAsyncESClient() throws Exception {
         // 获取客户端对象
         final CredentialsProvider credentialsProvider = new BasicCredentialsProvider();
         credentialsProvider.setCredentials(AuthScope.ANY,
-                new UsernamePasswordCredentials("elastic", ""));
+                new UsernamePasswordCredentials("elastic", "elastic"));
 
         // 使用Https时加载CA证书
         Path caCertificatePath = Paths.get("ca.crt");
@@ -76,8 +76,8 @@ public class ESClient {
         RestClientBuilder builder = RestClient.builder(new HttpHost("localhost", 9200, "https"))
                 .setHttpClientConfigCallback(httpClientBuilder ->
                         httpClientBuilder.setSSLContext(sslContext)
-                        .setSSLHostnameVerifier(NoopHostnameVerifier.INSTANCE)
-                        .setDefaultCredentialsProvider(credentialsProvider));
+                                .setSSLHostnameVerifier(NoopHostnameVerifier.INSTANCE)
+                                .setDefaultCredentialsProvider(credentialsProvider));
         RestClient restClient = builder.build();
         ElasticsearchTransport transport = new RestClientTransport(
                 restClient, new JacksonJsonpMapper());
