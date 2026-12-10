@@ -22,50 +22,68 @@ public class DocumentOperate {
 
     public static ElasticsearchClient esClient = ESClientBuilder.initESClient();
 
-    public static void operateDocument(ProductInfo productInfo) throws IOException {
+    public static void putDocument(ProductInfo productInfo) throws IOException {
         // 创建文档
-        IndexRequest indexRequest = new IndexRequest.Builder().index("myindex").id(productInfo.getId().toString()).document(productInfo).build();
+        IndexRequest<ProductInfo> indexRequest = new IndexRequest.Builder<ProductInfo>()
+                .index("my_index")
+                .id(productInfo.getId().toString())
+                .document(productInfo)
+                .build();
         final IndexResponse index = esClient.index(indexRequest);
         System.out.println("文档操作结果:" + index.result());
+    }
+
+    public static void bulkPutDocument(ProductInfo productInfo) throws IOException {
         // 批量创建文档
-        final List<BulkOperation> operations = new ArrayList<BulkOperation>();
+        final List<BulkOperation> operations = new ArrayList<>();
         for (int i = 1; i <= 5; i++) {
-            final CreateOperation.Builder builder = new CreateOperation.Builder();
-            builder.index("myindex");
-            builder.id("200" + i);
-            builder.document(new ProductInfo(2,"苹果手机", "苹果智能手机，价格实惠便宜",5999, "黑色", LocalDateTime.now()));
-            final CreateOperation<Object> objectCreateOperation = builder.build();
-            final BulkOperation bulk = new BulkOperation.Builder().create(objectCreateOperation).build();
+            CreateOperation<ProductInfo> createOperation = new CreateOperation.Builder<ProductInfo>()
+                    .index("my_index")
+                    .id("200" + i)
+                    .document(productInfo)
+                    .build();
+            final BulkOperation bulk = new BulkOperation.Builder().create(createOperation).build();
             operations.add(bulk);
         }
         BulkRequest bulkRequest = new BulkRequest.Builder().operations(operations).build();
         final BulkResponse bulkResponse = esClient.bulk(bulkRequest);
         System.out.println("数据操作成功：" + bulkResponse);
+    }
+
+    public static void deleteDocument() throws IOException {
         // 删除文档
-        DeleteRequest deleteRequest = new DeleteRequest.Builder().index("myindex").id("1001").build();
+        DeleteRequest deleteRequest = new DeleteRequest.Builder()
+                .index("my_index")
+                .id("1001")
+                .build();
         esClient.delete(deleteRequest);
     }
 
     public static void lambdaOperateDocument(ProductInfo productInfo) throws IOException {
         // 创建文档
-        System.out.println(esClient.index(req -> req.index("myindex").id(productInfo.getId().toString()).document(productInfo)).result());
+        System.out.println(esClient.index(req -> req.index("my_index")
+                .id(productInfo.getId().toString())
+                .document(productInfo))
+                .result());
         // 批量创建文档
         List<ProductInfo> productInfos = new ArrayList<>();
         esClient.bulk(req -> {
             productInfos.forEach(obj -> {
                 req.operations(b -> {
-                    b.create(d -> d.id(obj.getId().toString()).index("myindex").document(obj));
+                    b.create(d -> d.id(obj.getId().toString())
+                            .index("my_index")
+                            .document(obj));
                     return b;
                 });
             });
             return req;
         });
         // 删除文档
-        esClient.delete(req -> req.index("myindex").id("1001"));
+        esClient.delete(req -> req.index("my_index").id("1001"));
     }
 
     public static void queryDocument() throws IOException {
-        final SearchRequest.Builder searchRequestBuilder = new SearchRequest.Builder().index("myindex1");
+        final SearchRequest.Builder searchRequestBuilder = new SearchRequest.Builder().index("my_index");
         MatchQuery matchQuery = new MatchQuery.Builder().field("city").query(FieldValue.of("beijing")).build();
         Query query = new Query.Builder().match(matchQuery).build();
         searchRequestBuilder.query(query);
