@@ -22,12 +22,17 @@ public class DocumentOperate {
 
     public static ElasticsearchClient esClient = ESClientBuilder.initESClient();
 
+    public static void main(String[] args) throws IOException {
+        ProductInfo productInfo = new ProductInfo(2,"苹果手机", "苹果智能手机，价格实惠便宜",5999, "黑色", LocalDateTime.now());
+        putDocument(productInfo);
+    }
+
     public static void putDocument(ProductInfo productInfo) throws IOException {
         // 创建文档
         IndexRequest<ProductInfo> indexRequest = new IndexRequest.Builder<ProductInfo>()
                 .index("my_index")
                 .id(productInfo.getId().toString())
-                .document(productInfo)
+                .document(productInfo) // 指定文档对象
                 .build();
         final IndexResponse index = esClient.index(indexRequest);
         System.out.println("文档操作结果:" + index.result());
