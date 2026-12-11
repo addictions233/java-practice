@@ -51,6 +51,7 @@ public class DocumentOperate {
             operations.add(bulk);
         }
         BulkRequest bulkRequest = new BulkRequest.Builder().operations(operations).build();
+        // 使用 bulk 进行批量操作, 节省网络开销
         final BulkResponse bulkResponse = esClient.bulk(bulkRequest);
         System.out.println("数据操作成功：" + bulkResponse);
     }
