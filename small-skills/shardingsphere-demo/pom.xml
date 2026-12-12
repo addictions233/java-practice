@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.one</groupId>
-    <artifactId>shardingsphere-demo01</artifactId>
+    <artifactId>shardingsphere-demo</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>shardingsphere-demo01</name>
     <description>shardingsphere jdbc demo project</description>
