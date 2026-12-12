@@ -11,6 +11,7 @@ import co.elastic.clients.elasticsearch.core.bulk.CreateOperation;
 import co.elastic.clients.elasticsearch.core.search.Hit;
 import com.one.es.v7.entity.ProductInfo;
 import com.one.es.v8.client.ESClientBuilder;
+import com.one.es.v8.entity.InsuranceProductInfo;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -26,29 +27,34 @@ public class DocumentOperate {
 
     public static ElasticsearchClient esClient = ESClientBuilder.initESClient();
 
+    private static final String INDEX = "insurance_product_info";
+
     public static void main(String[] args) throws IOException {
-        ProductInfo productInfo = new ProductInfo(2, "苹果手机", "苹果智能手机，价格实惠便宜", 5999, "黑色", LocalDateTime.now());
+        InsuranceProductInfo productInfo = new InsuranceProductInfo("1", "理财产品G",
+                "24.99%", "超级无敌加倍收益");
         putDocument(productInfo);
+        System.out.println(exists("z7qIaqIBP2EoMHqv48u0"));
+
     }
 
-    public static void putDocument(ProductInfo productInfo) throws IOException {
+    public static void putDocument(InsuranceProductInfo productInfo) throws IOException {
         // 创建文档
-        IndexRequest<ProductInfo> indexRequest = new IndexRequest.Builder<ProductInfo>()
-                .index("my_index")
-                .id(productInfo.getId().toString())
+        IndexRequest<InsuranceProductInfo> indexRequest = new IndexRequest.Builder<InsuranceProductInfo>()
+                .index(INDEX)
+                .id(productInfo.getId())
                 .document(productInfo) // 指定文档对象
                 .build();
         final IndexResponse index = esClient.index(indexRequest);
         System.out.println("文档操作结果:" + index.result());
     }
 
-    public static void bulkPutDocument(List<ProductInfo> productInfos) throws IOException {
+    public static void bulkPutDocument(List<InsuranceProductInfo> productInfos) throws IOException {
         // 批量创建文档
         List<BulkOperation> operations = productInfos.stream().map(
                 productInfo -> {
-                    CreateOperation<ProductInfo> createOperation = new CreateOperation.Builder<ProductInfo>()
-                            .index("my_index")
-                            .id(productInfo.getId().toString())
+                    CreateOperation<InsuranceProductInfo> createOperation = new CreateOperation.Builder<InsuranceProductInfo>()
+                            .index(INDEX)
+                            .id(productInfo.getId())
                             .document(productInfo)
                             .build();
                     return new BulkOperation.Builder().create(createOperation).build();
@@ -68,16 +74,16 @@ public class DocumentOperate {
         System.out.println("数据操作成功：" + bulkResponse);
     }
 
-    public boolean exists(String id) throws IOException {
+    public static boolean exists(String id) throws IOException {
         return esClient.exists(e -> e
-                        .index("my_index")
+                        .index(INDEX)
                         .id(id))
                 .value();
     }
 
-    public void updatePrice(String id, long price) throws IOException {
+    public static void updatePrice(String id, long price) throws IOException {
         UpdateResponse<ProductInfo> response = esClient.update(u -> u
-                        .index("my_index")
+                        .index(INDEX)
                         .id(id)
                         .doc(Collections.singletonMap("price", price))
                         .docAsUpsert(false),
@@ -87,18 +93,18 @@ public class DocumentOperate {
     }
 
 
-    public List<ProductInfo> searchByName(String keyword) throws IOException {
-        SearchResponse<ProductInfo> response = esClient.search(s -> s
-                        .index("my_index")
+    public static List<InsuranceProductInfo> searchByName(String keyword) throws IOException {
+        SearchResponse<InsuranceProductInfo> response = esClient.search(s -> s
+                        .index(INDEX)
                         .from(0)
                         .size(10)
                         .query(q -> q.match(m -> m
                                 .field("name")
                                 .query(keyword))),
-                ProductInfo.class);
+                InsuranceProductInfo.class);
 
-        List<ProductInfo> result = new ArrayList<>();
-        for (Hit<ProductInfo> hit : response.hits().hits()) {
+        List<InsuranceProductInfo> result = new ArrayList<>();
+        for (Hit<InsuranceProductInfo> hit : response.hits().hits()) {
             System.out.println("文档ID：" + hit.id() + "，得分：" + hit.score());
             result.add(hit.source());
         }
@@ -109,30 +115,30 @@ public class DocumentOperate {
     public static void deleteDocumentById(String id) throws IOException {
         // 删除文档
         DeleteRequest deleteRequest = new DeleteRequest.Builder()
-                .index("my_index")
+                .index(INDEX)
                 .id(id)
                 .build();
         DeleteResponse deleteResponse = esClient.delete(deleteRequest);
         System.out.println(deleteResponse.result());
     }
 
-    public static void lambdaPutDocument(ProductInfo productInfo) throws IOException {
+    public static void lambdaPutDocument(InsuranceProductInfo productInfo) throws IOException {
         // 创建文档
         Result result = esClient.index(req -> req
-                        .index("my_index")
-                        .id(productInfo.getId().toString())
+                        .index(INDEX)
+                        .id(productInfo.getId())
                         .document(productInfo))
                 .result();
         System.out.println(result);
     }
 
-    public static void lambdaBulkPutDocument(List<ProductInfo> productInfos) throws IOException {
+    public static void lambdaBulkPutDocument(List<InsuranceProductInfo> productInfos) throws IOException {
         // 批量创建文档
         esClient.bulk(req -> {
             productInfos.forEach(productInfo -> {
                 req.operations(b -> {
-                    b.create(d -> d.id(productInfo.getId().toString())
-                            .index("my_index")
+                    b.create(d -> d.id(productInfo.getId())
+                            .index(INDEX)
                             .document(productInfo));
                     return b;
                 });
@@ -143,12 +149,12 @@ public class DocumentOperate {
 
     public static void lambdaDeleteDocument() throws IOException {
         // 删除文档
-        DeleteResponse deleteResponse = esClient.delete(req -> req.index("my_index").id("1001"));
+        DeleteResponse deleteResponse = esClient.delete(req -> req.index(INDEX).id("1001"));
         System.out.println(deleteResponse.result());
     }
 
     public static void queryDocument() throws IOException {
-        final SearchRequest.Builder searchRequestBuilder = new SearchRequest.Builder().index("my_index");
+        final SearchRequest.Builder searchRequestBuilder = new SearchRequest.Builder().index(INDEX);
         MatchQuery matchQuery = new MatchQuery.Builder()
                 .field("city")
                 .query(FieldValue.of("beijing"))
@@ -161,11 +167,12 @@ public class DocumentOperate {
     }
 
     public static void lambdaQueryDocument() throws IOException {
-        SearchResponse<ProductInfo> search = esClient.search(req -> {
-            req.query(q -> q.match(m -> m.field("city")
-                    .query("beijing")));
-            return req;
-        }, ProductInfo.class);
+        SearchResponse<InsuranceProductInfo> search = esClient
+                .search(req -> {
+                    req.index(INDEX)
+                            .query(q -> q.match(m -> m.field("city").query("beijing")));
+                    return req;
+                }, InsuranceProductInfo.class);
         System.out.println(search);
 
     }
