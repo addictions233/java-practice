@@ -13,11 +13,11 @@ import org.springframework.data.elasticsearch.annotations.FieldType;
 public class Employee {
     @Id
     private Long id;
-    @Field(type= FieldType.Keyword)
+    @Field(type = FieldType.Keyword)
     private String name;
     private int sex;
     private int age;
-    @Field(type= FieldType.Text,analyzer="ik_max_word")
+    @Field(type = FieldType.Text, analyzer = "ik_max_word")
     private String address;
     private String remark;
 }
