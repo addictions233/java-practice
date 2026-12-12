@@ -28,10 +28,18 @@ public class IndexOperate {
 
     public static void main(String[] args) throws IOException {
 //        putIndex();
-        queryIndex();
+        getIndex();
     }
 
     public static void putIndex() throws IOException {
+        // 判断索引是否已经存在
+        // client.indices() 用于索引元数据管理
+        boolean exists = esClient.indices()
+                .exists(e -> e.index("my_index"))
+                .value();
+        if (exists) {
+            return;
+        }
         // 创建索引
         CreateIndexRequest request = new CreateIndexRequest.Builder()
                 .index("my_index")
@@ -51,7 +59,7 @@ public class IndexOperate {
         System.out.println("创建索引成功：" + createIndexResponse.acknowledged());
     }
 
-    public static void queryIndex() throws IOException {
+    public static void getIndex() throws IOException {
         // 查询索引
         GetIndexRequest getIndexRequest = new GetIndexRequest.Builder()
                 .index("my_index").build();
@@ -68,18 +76,28 @@ public class IndexOperate {
         System.out.println("删除索引成功：" + acknowledged);
     }
 
-    public static void lambdaOperateIndex() throws IOException {
+    public static void lambdaPutIndex(String indexName) throws IOException {
         // 创建索引
         final boolean acknowledged = esClient.indices()
-                .create(p -> p.index(""))
+                .create(p -> p.index(indexName)
+                        .settings(s -> s.numberOfReplicas("0").numberOfShards("1")))
                 .acknowledged();
         System.out.println("创建索引结果:" + acknowledged);
+    }
 
+    public boolean indexExists(String indexName) throws IOException {
+        // 判断索引是否已经存在
+        return esClient.indices().exists(e -> e.index(indexName)).value();
+    }
+
+    public static GetIndexResponse lambdaGetIndex(String indexName) throws IOException {
         // 获取索引
-        System.out.println(esClient.indices().get(req -> req.index("my_index1")).result());
+        return esClient.indices().get(g -> g.index(indexName));
+    }
 
+    public static boolean lambdaDeleteIndex(String indexName) throws IOException {
         // 删除索引
-        esClient.indices().delete(reqbuilder -> reqbuilder.index("my_index")).acknowledged();
+        return esClient.indices().delete(d -> d.index(indexName)).acknowledged();
     }
 
     public static void asyncOperate() {
@@ -90,7 +108,7 @@ public class IndexOperate {
                 throw new RuntimeException(e);
             }
         }
-        // 创建索引
+        // 创建索引: 异步api返回的都是 CompletableFuture
         asyncEsClient.indices().create(req -> {
             req.index("new_index");
             return req;
