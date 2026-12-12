@@ -8,11 +8,13 @@ import co.elastic.clients.elasticsearch._types.query_dsl.Query;
 import co.elastic.clients.elasticsearch.core.*;
 import co.elastic.clients.elasticsearch.core.bulk.BulkOperation;
 import co.elastic.clients.elasticsearch.core.bulk.CreateOperation;
+import co.elastic.clients.elasticsearch.core.search.Hit;
 import com.one.es.v7.entity.ProductInfo;
 import com.one.es.v8.client.ESClientBuilder;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -56,6 +58,13 @@ public class DocumentOperate {
         BulkRequest bulkRequest = new BulkRequest.Builder().operations(operations).build();
         // 使用 bulk 进行批量操作, 节省网络开销
         final BulkResponse bulkResponse = esClient.bulk(bulkRequest);
+        if (bulkResponse.errors()) {
+            bulkResponse.items().forEach(item -> {
+                if (item.error() != null) {
+                    System.err.println(item.id() + "：" + item.error().reason());
+                }
+            });
+        }
         System.out.println("数据操作成功：" + bulkResponse);
     }
 
@@ -75,6 +84,25 @@ public class DocumentOperate {
                 ProductInfo.class);
 
         System.out.println(response.result());
+    }
+
+
+    public List<ProductInfo> searchByName(String keyword) throws IOException {
+        SearchResponse<ProductInfo> response = esClient.search(s -> s
+                        .index("my_index")
+                        .from(0)
+                        .size(10)
+                        .query(q -> q.match(m -> m
+                                .field("name")
+                                .query(keyword))),
+                ProductInfo.class);
+
+        List<ProductInfo> result = new ArrayList<>();
+        for (Hit<ProductInfo> hit : response.hits().hits()) {
+            System.out.println("文档ID：" + hit.id() + "，得分：" + hit.score());
+            result.add(hit.source());
+        }
+        return result;
     }
 
 
