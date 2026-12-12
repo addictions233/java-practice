@@ -5,6 +5,7 @@ import com.one.es.repository.EmployeeRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.List;
 import java.util.Optional;
@@ -13,6 +14,7 @@ import java.util.Optional;
  * 直接使用 ElasticsearchRepository 进行ES操作
  */
 @Slf4j
+@SpringBootTest
 public class ElasticsearchRepositoryTest {
 
     @Autowired

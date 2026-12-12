@@ -6,6 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.minidev.json.JSONValue;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.elasticsearch.client.elc.ElasticsearchTemplate;
 import org.springframework.data.elasticsearch.core.IndexOperations;
 import org.springframework.data.elasticsearch.core.mapping.IndexCoordinates;
@@ -18,6 +19,7 @@ import java.util.List;
  * 使用 ElasticsearchRestTemplate 进行ES操作
  */
 @Slf4j
+@SpringBootTest
 public class ElasticsearchTemplateTest {
 
     @Autowired
