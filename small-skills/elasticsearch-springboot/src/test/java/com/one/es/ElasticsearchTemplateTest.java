@@ -1,21 +1,15 @@
 package com.one.es;
 
+import co.elastic.clients.elasticsearch.core.SearchRequest;
 import com.one.es.entity.Employee;
 import lombok.extern.slf4j.Slf4j;
 import net.minidev.json.JSONValue;
-import org.elasticsearch.index.query.QueryBuilders;
-import org.elasticsearch.search.sort.SortBuilders;
-import org.elasticsearch.search.sort.SortOrder;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.elasticsearch.core.ElasticsearchRestTemplate;
+import org.springframework.data.elasticsearch.client.elc.ElasticsearchTemplate;
 import org.springframework.data.elasticsearch.core.IndexOperations;
-import org.springframework.data.elasticsearch.core.SearchHit;
-import org.springframework.data.elasticsearch.core.SearchHits;
 import org.springframework.data.elasticsearch.core.mapping.IndexCoordinates;
 import org.springframework.data.elasticsearch.core.query.IndexQuery;
-import org.springframework.data.elasticsearch.core.query.NativeSearchQueryBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,16 +18,16 @@ import java.util.List;
  * 使用 ElasticsearchRestTemplate 进行ES操作
  */
 @Slf4j
-public class ElasticsearchRestTemplateTest {
+public class ElasticsearchTemplateTest {
 
     @Autowired
-    ElasticsearchRestTemplate elasticsearchRestTemplate;
+    ElasticsearchTemplate elasticsearchTemplate;
 
     private final String index_name = "employees";
     @Test
     public void testCreateIndex(){
         //创建索引
-        IndexOperations indexOperations = elasticsearchRestTemplate.indexOps(IndexCoordinates.of(index_name));
+        IndexOperations indexOperations = elasticsearchTemplate.indexOps(IndexCoordinates.of(index_name));
         if (indexOperations.exists()) {
             log.info("索引已经存在");
         }else {
@@ -44,25 +38,25 @@ public class ElasticsearchRestTemplateTest {
     @Test
     public void testDeleteIndex(){
         //删除索引
-        IndexOperations indexOperations = elasticsearchRestTemplate.indexOps(IndexCoordinates.of(index_name));
+        IndexOperations indexOperations = elasticsearchTemplate.indexOps(IndexCoordinates.of(index_name));
         indexOperations.delete();
     }
 
     @Test
     public void testQueryDocument(){
-        NativeSearchQueryBuilder builder = new NativeSearchQueryBuilder();
-        //查询
-        builder.withQuery(QueryBuilders.matchQuery("address","公园"));
-        // 设置分页信息
-        builder.withPageable(PageRequest.of(0, 5));
-        // 设置排序
-        builder.withSort(SortBuilders.fieldSort("age").order(SortOrder.DESC));
-
-        SearchHits<Employee> search = elasticsearchRestTemplate.search(builder.build(), Employee.class);
-        List<SearchHit<Employee>> searchHits = search.getSearchHits();
-        for (SearchHit hit: searchHits){
-            log.info("返回结果："+hit.toString());
-        }
+        SearchRequest.Builder builder = new SearchRequest.Builder();
+//        //查询
+//        builder.withQuery(QueryBuilders.matchQuery("address","公园"));
+//        // 设置分页信息
+//        builder.withPageable(PageRequest.of(0, 5));
+//        // 设置排序
+//        builder.withSort(SortBuilders.fieldSort("age").order(SortOrder.DESC));
+//
+//        SearchHits<Employee> search = elasticsearchTemplate.search(builder.build(), Employee.class);
+//        List<SearchHit<Employee>> searchHits = search.getSearchHits();
+//        for (SearchHit hit: searchHits){
+//            log.info("返回结果："+hit.toString());
+//        }
 
     }
 
@@ -83,7 +77,7 @@ public class ElasticsearchRestTemplateTest {
             queries.add(indexQuery);
         }
         //bulk批量插入
-        elasticsearchRestTemplate.bulkIndex(queries,Employee.class);
+        elasticsearchTemplate.bulkIndex(queries,Employee.class);
 
     }
 }

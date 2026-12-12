@@ -6,7 +6,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   elasticsearch:
-    uris: http://localhost:9200
+    uris: http://localhost:9400
     username: elastic
     password: elastic
     connection-timeout: 3s
