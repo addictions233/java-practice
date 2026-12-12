@@ -1,7 +1,7 @@
 package com.one.es;
 
 import com.one.es.entity.Employee;
-import com.one.es.dao.EmployeeRepository;
+import com.one.es.repository.EmployeeRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

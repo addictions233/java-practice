@@ -1,4 +1,4 @@
-package com.one.es.dao;
+package com.one.es.repository;
 
 import com.one.es.entity.Employee;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
