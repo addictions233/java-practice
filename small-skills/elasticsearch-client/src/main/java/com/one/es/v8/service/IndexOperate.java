@@ -100,7 +100,7 @@ public class IndexOperate {
         return esClient.indices().delete(d -> d.index(indexName)).acknowledged();
     }
 
-    public static void asyncOperate() {
+    public static void asyncOperate(String indexName) {
         if (asyncEsClient == null) {
             try {
                 asyncEsClient = ESClientBuilder.initAsyncESClient();
@@ -110,7 +110,7 @@ public class IndexOperate {
         }
         // 创建索引: 异步api返回的都是 CompletableFuture
         asyncEsClient.indices().create(req -> {
-            req.index("new_index");
+            req.index(indexName);
             return req;
         }).whenComplete((resp, error) -> {
             System.out.println("回调函数");
@@ -120,9 +120,10 @@ public class IndexOperate {
                 error.printStackTrace();
             }
         });
+
         System.out.println("主线程操作...");
         asyncEsClient.indices().create(req -> {
-                    req.index("new_index");
+                    req.index(indexName);
                     return req;
                 }).thenApply(CreateIndexResponse::acknowledged)
                 .whenComplete((resp, error) -> {
