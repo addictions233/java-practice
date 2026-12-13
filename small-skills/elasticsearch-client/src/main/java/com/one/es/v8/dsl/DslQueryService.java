@@ -14,6 +14,7 @@ import com.one.es.v8.entity.Employee;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 使用 es的 dsl 查询语句
@@ -227,6 +228,43 @@ public class DslQueryService {
             System.out.println("文档_id：" + hit.id());
             System.out.println("得分：" + hit.score());
             System.out.println(hit.source());
+        }
+    }
+
+    /**
+     * highlight 关键字: 可以让符合条件的文档中的关键词高亮。
+     * @param keyword 关键字
+     * @throws IOException IOException
+     */
+    public static void searchWithHighlight(String keyword) throws IOException {
+        SearchResponse<Employee> response = CLIENT.search(s -> s
+                        .index(INDEX)
+                        .query(q -> q.multiMatch(m -> m
+                                .query(keyword)
+                                .fields("name", "address", "remark")))
+                        .highlight(h -> h
+                                .preTags("<em>")
+                                .postTags("</em>")
+                                .fields("name", f -> f)
+                                .fields("address", f -> f)
+                                .fields("remark", f -> f
+                                        // fragmentSize(80) 表示每个片段的长度，
+                                        .fragmentSize(80)
+                                        // numberOfFragments(2) 表示最多返回两个片段。
+                                        .numberOfFragments(2)))
+                        .size(10),
+                Employee.class);
+
+        for (Hit<Employee> hit : response.hits().hits()) {
+            System.out.println("文档_id：" + hit.id());
+            System.out.println("原始文档：" + hit.source());
+            // 高亮结果位于 hit.highlight() 中，不会自动替换 hit.source() 里的原始内容。
+
+            Map<String, List<String>> highlight = hit.highlight();
+            if (highlight != null) {
+                highlight.forEach((field, fragments) ->
+                        System.out.println(field + " 高亮片段：" + fragments));
+            }
         }
     }
 }
