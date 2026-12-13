@@ -17,6 +17,7 @@
         <java.version>17</java.version>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
+        <!-- 服务端elasticsearch 8.x的版本 对应的 spring data elasticsearch 5.x 的版本 -->
         <elastic.version>8.14.3</elastic.version>
     </properties>
 

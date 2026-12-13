@@ -1,4 +1,4 @@
-package com.one;
+package com.one.jedis;
 
 import redis.clients.util.JedisClusterCRC16;
 

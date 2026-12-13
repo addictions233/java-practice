@@ -1,4 +1,4 @@
-package com.one.bf;
+package com.one.jedis.bf;
 
 import com.google.common.base.Preconditions;
 import com.google.common.hash.Funnel;

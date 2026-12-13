@@ -1,4 +1,4 @@
-package com.one.bf;
+package com.one.jedis.bf;
 
 import redis.clients.jedis.Jedis;
 

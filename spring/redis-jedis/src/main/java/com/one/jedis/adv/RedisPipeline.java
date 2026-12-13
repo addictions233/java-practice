@@ -1,4 +1,4 @@
-package com.one.adv;
+package com.one.jedis.adv;
 
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.JedisPool;

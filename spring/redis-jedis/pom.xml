@@ -15,16 +15,36 @@
     </properties>
 
     <dependencies>
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <version>3.8.1</version>
-            <scope>test</scope>
-        </dependency>
+        <!-- Jedis是redis老牌的Java客户端，它把Redis的所有命令封装成了Java可直接调用的方法，-->
+        <!-- 但它并没有替我们封装一些基于redis的特殊功能，比如分布式锁等  -->
         <dependency>
             <groupId>redis.clients</groupId>
             <artifactId>jedis</artifactId>
-            <version>2.9.0</version>
+            <version>5.0.0</version>
+        </dependency>
+
+        <!-- 因为在多线程共享一个Jedis实例是线程不安全的。这里并不是说redis处理数据不安全，而是Jedis向redis推数据和获取数据不安全 -->
+        <!-- 那我们就给每个线程分配一个Jedis实例，让他们单独取操作自己的数据，这里就得使用JedisPool线程池来实现了       -->
+        <!--  引入common-pool线程池依赖包-->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-pool2</artifactId>
+            <version>2.11.1</version>
+        </dependency>
+
+        <!--  Lettuce是一个高级redis客户端，支持高级的redis特性，比如Sentinel、集群、流水线、自动重新连接和redis数据模型等。 -->
+        <!--  目前已成为SpringBoot 2.0版本默认的redis客户端。      -->
+        <dependency>
+            <groupId>io.lettuce</groupId>
+            <artifactId>lettuce-core</artifactId>
+            <version>5.3.3.RELEASE</version>
+        </dependency>
+
+        <!-- Redis官方置顶推荐的Java客户端Redisson       -->
+        <dependency>
+            <groupId>org.redisson</groupId>
+            <artifactId>redisson</artifactId>
+            <version>3.21.3</version>
         </dependency>
 
         <!-- guava也实现了布隆过滤器的单机实现   -->
@@ -33,6 +53,13 @@
             <artifactId>guava</artifactId>
             <version>22.0</version>
         </dependency>
+
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -40,7 +67,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.1</version>
+                <version>3.8.0</version>
                 <configuration>
                     <source>1.8</source>
                     <target>1.8</target>

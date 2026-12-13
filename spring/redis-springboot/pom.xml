@@ -35,10 +35,29 @@
             <artifactId>spring-boot-starter-aop</artifactId>
         </dependency>
 
-        <!-- springboot集成spring data redis的依赖-->
+        <!-- 如果要使用jedis连接池. 要去掉lettuce,并将加上jedis的依赖,否则springboot2.x默认走lettuce连接池 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>io.lettuce</groupId>
+                    <artifactId>lettuce-core</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- 使用jedis 客户端 -->
+        <dependency>
+            <groupId>redis.clients</groupId>
+            <artifactId>jedis</artifactId>
+        </dependency>
+
+        <!-- Redisson, 提供Redis在分布式环境下的多种功能, 包括分布式锁 -->
+        <dependency>
+            <groupId>org.redisson</groupId>
+            <artifactId>redisson-spring-boot-starter</artifactId>
+            <version>3.44.0</version>
         </dependency>
 
         <!-- 默认是不使用连接池的，只有配置 redis.lettuce.pool下的属性的时候才可以使用到redis连接池, 要用redis连接池 必须有pool依赖, 如果没有引入，会报错-->
@@ -65,31 +84,6 @@
             <!-- java8不能使用3.X版本 -->
             <version>2.9.3</version>
         </dependency>
-
-        <!-- Redisson, 提供Redis在分布式环境下的多种功能, 包括分布式锁 -->
-        <dependency>
-            <groupId>org.redisson</groupId>
-            <artifactId>redisson-spring-boot-starter</artifactId>
-            <version>3.44.0</version>
-        </dependency>
-
-        <!-- 如果要使用jedis连接池. 要去掉lettuce,并将加上jedis的依赖,否则springboot2.x默认走lettuce连接池 -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-redis</artifactId>
-            <exclusions>
-                <exclusion>
-                    <groupId>io.lettuce</groupId>
-                    <artifactId>lettuce-core</artifactId>
-                </exclusion>
-            </exclusions>
-        </dependency>
-
-        <dependency>
-            <groupId>redis.clients</groupId>
-            <artifactId>jedis</artifactId>
-        </dependency>
-
 
         <!-- 集成mybatis连接数据库的依赖, mybatis依赖中包含了spring-boot-starter-jdbc,不需要额外引入-->
         <dependency>

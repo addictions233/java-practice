@@ -1,4 +1,4 @@
-package com.one.bf;
+package com.one.jedis.bf;
 
 import com.google.common.hash.Funnels;
 import redis.clients.jedis.Jedis;
