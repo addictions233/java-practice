@@ -41,11 +41,22 @@ public class DocumentOperate {
         // 创建文档
         IndexRequest<InsuranceProductInfo> indexRequest = new IndexRequest.Builder<InsuranceProductInfo>()
                 .index(INDEX)
+                // 如果 _id不存在则新增文档
+                // 使用默认的 index 模式并指定相同 _id，不会报重复错误，而是全量覆盖
                 .id(productInfo.getId())
                 .document(productInfo) // 指定文档对象
                 .build();
         final IndexResponse index = esClient.index(indexRequest);
         System.out.println("文档操作结果:" + index.result());
+    }
+
+    public static void createDocument(InsuranceProductInfo productInfo) throws IOException {
+        // 使用 create 模式, 如果文档_id已经存在 会报错
+        CreateResponse response = esClient.create(c -> c
+                .index(INDEX)
+                .id("1001")
+                .document(productInfo));
+        System.out.println(response.result());
     }
 
     public static void bulkPutDocument(List<InsuranceProductInfo> productInfos) throws IOException {
