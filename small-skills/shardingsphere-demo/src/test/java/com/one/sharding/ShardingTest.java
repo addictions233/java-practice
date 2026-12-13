@@ -5,10 +5,8 @@ import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.one.sharding.entity.Course;
 import com.one.sharding.mapper.CourseMapper;
 import org.apache.shardingsphere.infra.hint.HintManager;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -18,7 +16,6 @@ import java.util.List;
  * @description: 分库分表测试案例
  **/
 
-@RunWith(SpringRunner.class)
 @SpringBootTest
 public class ShardingTest {
 

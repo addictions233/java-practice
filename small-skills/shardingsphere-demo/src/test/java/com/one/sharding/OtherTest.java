@@ -2,16 +2,14 @@ package com.one.sharding;
 
 import com.aventrix.jnanoid.jnanoid.NanoIdUtils;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.one.sharding.entity.Dict;
-import com.one.sharding.entity.User;
-import com.one.sharding.entity.UserCourseInfo;
 import com.one.sharding.mapper.DictMapper;
-import com.one.sharding.mapper.UserCourseInfoMapper;
 import com.one.sharding.mapper.UserMapper;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import com.one.sharding.mapper.UserCourseInfoMapper;
+import org.junit.jupiter.api.Test;
+import com.one.sharding.entity.User;
+import com.one.sharding.entity.Dict;
+import com.one.sharding.entity.UserCourseInfo;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -21,7 +19,6 @@ import java.util.List;
  * @auth roykingw
  */
 @SpringBootTest
-@RunWith(SpringRunner.class)
 public class OtherTest {
 
     @Resource

@@ -1,8 +1,8 @@
 package com.one.sharding.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.one.sharding.entity.Course;
 import org.apache.ibatis.annotations.Select;
+import com.one.sharding.entity.Course;
 
 import java.util.List;
 
