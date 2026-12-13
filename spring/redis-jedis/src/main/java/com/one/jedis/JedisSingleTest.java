@@ -9,7 +9,8 @@ import java.util.Arrays;
 
 /**
  * 访问redis单机
- *
+ * Jedis是redis老牌的Java客户端，它把Redis的所有命令封装成了Java可直接调用的方法，
+ * 但它并没有替我们封装一些基于redis的特殊功能，比如分布式锁等。
  */
 public class JedisSingleTest {
     public static void main(String[] args) throws IOException {

@@ -1,6 +1,7 @@
 package com.one.jedis;
 
-import redis.clients.util.JedisClusterCRC16;
+
+import redis.clients.jedis.util.JedisClusterCRC16;
 
 /**
  * redis分片哈希算法

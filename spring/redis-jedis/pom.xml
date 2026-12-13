@@ -20,7 +20,7 @@
         <dependency>
             <groupId>redis.clients</groupId>
             <artifactId>jedis</artifactId>
-            <version>5.0.0</version>
+            <version>3.8.0</version>
         </dependency>
 
         <!-- 因为在多线程共享一个Jedis实例是线程不安全的。这里并不是说redis处理数据不安全，而是Jedis向redis推数据和获取数据不安全 -->
@@ -52,6 +52,13 @@
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
             <version>22.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.30</version>
+            <optional>true</optional>
         </dependency>
 
         <dependency>
