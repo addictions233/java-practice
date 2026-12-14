@@ -15,9 +15,15 @@ public class Employee {
     private Long id;
     @Field(type = FieldType.Keyword)
     private String name;
-    private int sex;
-    private int age;
+    private Integer sex;
+    private Integer age;
+
+    /**
+     * 指定es中的字段类型, 分词器等
+     */
     @Field(type = FieldType.Text, analyzer = "ik_max_word")
     private String address;
+
+    @Field(type = FieldType.Text, analyzer = "ik_max_word")
     private String remark;
 }
