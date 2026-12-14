@@ -9,7 +9,7 @@ import org.springframework.data.elasticsearch.annotations.FieldType;
 
 @Data
 @AllArgsConstructor
-@Document(indexName = "employees")
+@Document(indexName = "employees") // 指定 es 中的文档名称
 public class Employee {
     @Id
     private Long id;
