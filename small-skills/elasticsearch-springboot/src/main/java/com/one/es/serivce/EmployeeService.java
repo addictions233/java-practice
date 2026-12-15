@@ -15,7 +15,4 @@ public class EmployeeService {
 
     @Autowired
     ElasticsearchOperations elasticsearchOperations;
-
-    @Autowired
-    private ElasticsearchClient elasticsearchClient;
 }

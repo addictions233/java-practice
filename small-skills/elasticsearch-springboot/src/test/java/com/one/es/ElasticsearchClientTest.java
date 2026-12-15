@@ -21,9 +21,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * ElasticsearchClient 是 elasticsearch java api提供的客户端对象
+ * 不是 spring data elasticsearch 提供的客户端对象
+ */
 @Slf4j
 @SpringBootTest
 public class ElasticsearchClientTest {
+
 
     @Autowired
     ElasticsearchClient elasticsearchClient;
