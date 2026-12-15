@@ -32,10 +32,9 @@ public class ElasticsearchRepositoryTest {
 //            log.info(employee.toString());
 //        }
 
+        // 使用 CrudRepository 接口中自带的查询方法
         Optional<Employee> e = employeeRepository.findById(2L);
-        log.info(String.valueOf(e.get()));
-
-
+        e.ifPresent(employee -> log.info(String.valueOf(employee)));
     }
 
 
@@ -48,16 +47,13 @@ public class ElasticsearchRepositoryTest {
 
         //根据id查询
         Optional<Employee> result = employeeRepository.findById(10L);
-        if (!result.isEmpty()) {
-            log.info(String.valueOf(result.get()));
-        }
+        result.ifPresent(r -> log.info(String.valueOf(r)));
 
         //根据name查询
         List<Employee> list = employeeRepository.findByName("fox666");
         if (!list.isEmpty()) {
             log.info(String.valueOf(list.get(0)));
         }
-
     }
 
 
@@ -107,5 +103,4 @@ public class ElasticsearchRepositoryTest {
         }
 
     }
-
 }

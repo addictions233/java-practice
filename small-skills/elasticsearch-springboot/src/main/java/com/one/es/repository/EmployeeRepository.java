@@ -48,6 +48,7 @@ public interface EmployeeRepository extends ElasticsearchRepository<Employee, Lo
     Page<Employee> findByAddress(String address1, Pageable pageable);
 
 
+    // 手动指定 query 查询语法
     @Query("""
             {
               "bool":{
@@ -64,6 +65,7 @@ public interface EmployeeRepository extends ElasticsearchRepository<Employee, Lo
     Page<Employee> findByName(String name, Pageable pageable);
 
 
+    // 使用 # 对参数进行取值
     @Query("""
             {
               "bool":{
