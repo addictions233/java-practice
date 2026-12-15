@@ -14,6 +14,7 @@ import org.springframework.data.elasticsearch.client.elc.ElasticsearchTemplate;
 import org.springframework.data.elasticsearch.client.elc.NativeQuery;
 import org.springframework.data.elasticsearch.core.*;
 import org.springframework.data.elasticsearch.core.document.Document;
+import org.springframework.data.elasticsearch.core.index.AliasActions;
 import org.springframework.data.elasticsearch.core.mapping.IndexCoordinates;
 import org.springframework.data.elasticsearch.core.query.*;
 import org.springframework.data.elasticsearch.core.query.highlight.Highlight;
@@ -31,71 +32,73 @@ public class ElasticsearchTemplateTest {
 
     private ObjectMapper objectMapper = new ObjectMapper();
 
+    /**
+     * 使用 elasticsearchTemplate 操作 索引 index
+     */
     @Test
     public void testIndex() {
-        IndexOperations indexOps = elasticsearchTemplate.indexOps(IndexCoordinates.of("employee_demo"));
+        IndexOperations indexOps = elasticsearchTemplate
+                .indexOps(IndexCoordinates.of("employee_demo"));
         boolean exists = indexOps.exists();
         if (!exists) {
             log.info("索引不存在");
         } else {
             indexOps.delete();
         }
-        //创建索引
-        //设置setting
-        /*
-        "number_of_shards": "1",
-        "number_of_replicas": "1",
-         */
+        // 创建索引
+        // 设置setting
+        // "number_of_shards": "1",
+        // "number_of_replicas": "1",
         Map<String, Object> settings = new HashMap<>();
         settings.put("number_of_shards", "1");
         settings.put("number_of_replicas", "1");
-        //设置mapping
-        Document mapping = Document.parse("{\n" +
-                "      \"properties\": {\n" +
-                "        \"_class\": {\n" +
-                "          \"type\": \"text\",\n" +
-                "          \"fields\": {\n" +
-                "            \"keyword\": {\n" +
-                "              \"type\": \"keyword\",\n" +
-                "              \"ignore_above\": 256\n" +
-                "            }\n" +
-                "          }\n" +
-                "        },\n" +
-                "        \"address\": {\n" +
-                "          \"type\": \"text\",\n" +
-                "          \"fields\": {\n" +
-                "            \"keyword\": {\n" +
-                "              \"type\": \"keyword\"\n" +
-                "            }\n" +
-                "          },\n" +
-                "          \"analyzer\": \"ik_max_word\"\n" +
-                "        },\n" +
-                "        \"age\": {\n" +
-                "          \"type\": \"integer\"\n" +
-                "        },\n" +
-                "        \"id\": {\n" +
-                "          \"type\": \"long\"\n" +
-                "        },\n" +
-                "        \"name\": {\n" +
-                "          \"type\": \"keyword\"\n" +
-                "        },\n" +
-                "        \"remark\": {\n" +
-                "          \"type\": \"text\",\n" +
-                "          \"fields\": {\n" +
-                "            \"keyword\": {\n" +
-                "              \"type\": \"keyword\"\n" +
-                "            }\n" +
-                "          },\n" +
-                "          \"analyzer\": \"ik_smart\"\n" +
-                "        },\n" +
-                "        \"sex\": {\n" +
-                "          \"type\": \"integer\"\n" +
-                "        }\n" +
-                "      }\n" +
-                "    }");
+        // 设置mapping
+        Document mapping = Document.parse("""
+                {
+                  "properties": {
+                    "_class": {
+                      "type": "text",
+                      "fields": {
+                        "keyword": {
+                          "type": "keyword",
+                          "ignore_above": 256
+                        }
+                      }
+                    },
+                    "address": {
+                      "type": "text",
+                      "fields": {
+                        "keyword": {
+                          "type": "keyword"
+                        }
+                      },
+                      "analyzer": "ik_max_word"
+                    },
+                    "age": {
+                      "type": "integer"
+                    },
+                    "id": {
+                      "type": "long"
+                    },
+                    "name": {
+                      "type": "keyword"
+                    },
+                    "remark": {
+                      "type": "text",
+                      "fields": {
+                        "keyword": {
+                          "type": "keyword"
+                        }
+                      },
+                      "analyzer": "ik_smart"
+                    },
+                    "sex": {
+                      "type": "integer"
+                    }
+                  }
+                }
+                """);
         indexOps.create(settings, mapping);
-
-
     }
 
     @Test
@@ -115,49 +118,51 @@ public class ElasticsearchTemplateTest {
         settings.put("number_of_shards", 1);
         settings.put("number_of_replicas", 1);
         //2) 配置mapping
-        String json = "{\n" +
-                "      \"properties\": {\n" +
-                "        \"_class\": {\n" +
-                "          \"type\": \"text\",\n" +
-                "          \"fields\": {\n" +
-                "            \"keyword\": {\n" +
-                "              \"type\": \"keyword\",\n" +
-                "              \"ignore_above\": 256\n" +
-                "            }\n" +
-                "          }\n" +
-                "        },\n" +
-                "        \"address\": {\n" +
-                "          \"type\": \"text\",\n" +
-                "          \"fields\": {\n" +
-                "            \"keyword\": {\n" +
-                "              \"type\": \"keyword\"\n" +
-                "            }\n" +
-                "          },\n" +
-                "          \"analyzer\": \"ik_max_word\"\n" +
-                "        },\n" +
-                "        \"age\": {\n" +
-                "          \"type\": \"integer\"\n" +
-                "        },\n" +
-                "        \"id\": {\n" +
-                "          \"type\": \"long\"\n" +
-                "        },\n" +
-                "        \"name\": {\n" +
-                "          \"type\": \"keyword\"\n" +
-                "        },\n" +
-                "        \"remark\": {\n" +
-                "          \"type\": \"text\",\n" +
-                "          \"fields\": {\n" +
-                "            \"keyword\": {\n" +
-                "              \"type\": \"keyword\"\n" +
-                "            }\n" +
-                "          },\n" +
-                "          \"analyzer\": \"ik_smart\"\n" +
-                "        },\n" +
-                "        \"sex\": {\n" +
-                "          \"type\": \"integer\"\n" +
-                "        }\n" +
-                "      }\n" +
-                "    }";
+        String json = """
+                {
+                  "properties": {
+                    "_class": {
+                      "type": "text",
+                      "fields": {
+                        "keyword": {
+                          "type": "keyword",
+                          "ignore_above": 256
+                        }
+                      }
+                    },
+                    "address": {
+                      "type": "text",
+                      "fields": {
+                        "keyword": {
+                          "type": "keyword"
+                        }
+                      },
+                      "analyzer": "ik_max_word"
+                    },
+                    "age": {
+                      "type": "integer"
+                    },
+                    "id": {
+                      "type": "long"
+                    },
+                    "name": {
+                      "type": "keyword"
+                    },
+                    "remark": {
+                      "type": "text",
+                      "fields": {
+                        "keyword": {
+                          "type": "keyword"
+                        }
+                      },
+                      "analyzer": "ik_smart"
+                    },
+                    "sex": {
+                      "type": "integer"
+                    }
+                  }
+                }
+                """;
         Document mapping = Document.parse(json);
         //3)创建索引
         elasticsearchTemplate.indexOps(Employee.class)
@@ -171,6 +176,11 @@ public class ElasticsearchTemplateTest {
     }
 
 
+    /**
+     * 使用 elasticsearchTemplate 操作 文档 document
+     *
+     * @throws JsonProcessingException JsonProcessingException
+     */
     @Test
     public void testBulkBatchInsert() throws JsonProcessingException {
         List<Employee> employees = new ArrayList<>();
@@ -188,7 +198,7 @@ public class ElasticsearchTemplateTest {
             indexQuery.setSource(json);
             bulkInsert.add(indexQuery);
         }
-        //bulk批量插入文档
+        // bulk批量插入文档
         elasticsearchTemplate.bulkIndex(bulkInsert, Employee.class);
     }
 
@@ -214,21 +224,21 @@ public class ElasticsearchTemplateTest {
     @Test
     public void testQuery() {
         //条件查询
-        /* 查询姓名为张三的员工信息
-        GET /employee/_search
-        {
-            "query": {
-            "term": {
-                "name": {
-                    "value": "张三"
-                }
-            }
-        }
-        }*/
-        //1.构建查询语句
-        //1.1 构建StringQuery
-        //Query query = new StringQuery("{\"term\":{\"name\":{\"value\":\"张三\"}}}");
-        //1.2 构建NativeQuery
+        // 查询姓名为张三的员工信息
+        // GET /employee/_search
+        // {
+        //     "query": {
+        //     "term": {
+        //         "name": {
+        //             "value": "张三"
+        //         }
+        //     }
+        //   }
+        // }
+        // 1.构建查询语句
+        // 1.1 构建StringQuery
+        // Query query = new StringQuery("{\"term\":{\"name\":{\"value\":\"张三\"}}}");
+        // 1.2 构建NativeQuery
         Query query = NativeQuery.builder()
                 //.withQuery(QueryBuilders.term(t->t.field("name").value("张三")))
                 .withQuery(w -> w.term(t -> t.field("name").value("张三")))
@@ -247,7 +257,7 @@ public class ElasticsearchTemplateTest {
 
     @Test
     public void testQueryDocument() {
-        //条件查询
+        // 条件查询
         /* 查询姓名为张三的员工信息
         GET /employee/_search
         {
@@ -260,27 +270,29 @@ public class ElasticsearchTemplateTest {
         }
         }*/
 
-        //第一步：构建查询语句
-        //方式1：StringQuery
-//        Query query = new StringQuery("{\n" +
-//                "            \"term\": {\n" +
-//                "                \"name\": {\n" +
-//                "                    \"value\": \"张三\"\n" +
-//                "                }\n" +
-//                "            }\n" +
-//                "        }");
-        //方式2：NativeQuery
+        // 第一步：构建查询语句
+        // 方式1：StringQuery
+//        Query query = new StringQuery("""
+//                      {
+//                "term": {
+//                  "name": {
+//                    "value": "张三"
+//                  }
+//                }
+//                                            }
+//        """);
+        // 方式2：NativeQuery
         Query query = NativeQuery.builder()
                 .withQuery(q -> q.term(
                         t -> t.field("name").value("张三")))
                 .build();
 
 
-        //第二步：调用search查询
+        // 第二步：调用search查询
         SearchHits<Employee> search = elasticsearchTemplate.search(query, Employee.class);
-        //第三步：解析返回结果
+        // 第三步：解析返回结果
         List<SearchHit<Employee>> searchHits = search.getSearchHits();
-        for (SearchHit hit : searchHits) {
+        for (SearchHit<Employee> hit : searchHits) {
             log.info("返回结果：" + hit.toString());
         }
 
@@ -326,7 +338,7 @@ public class ElasticsearchTemplateTest {
         SearchHits<Employee> search = elasticsearchTemplate.search(query, Employee.class);
         //第三步：解析返回结果
         List<SearchHit<Employee>> searchHits = search.getSearchHits();
-        for (SearchHit hit : searchHits) {
+        for (SearchHit<Employee> hit : searchHits) {
             log.info("返回结果：" + hit.toString());
         }
 
@@ -453,7 +465,7 @@ public class ElasticsearchTemplateTest {
         SearchHits<Employee> search = elasticsearchTemplate.search(query, Employee.class);
         //第三步：解析返回结果
         List<SearchHit<Employee>> searchHits = search.getSearchHits();
-        for (SearchHit hit : searchHits) {
+        for (SearchHit<Employee> hit : searchHits) {
             log.info("返回结果：" + hit.toString());
         }
 

@@ -15,7 +15,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-
+/**
+ * 对于简单的查询适合使用 ElasticsearchRepository
+ */
 @Slf4j
 @SpringBootTest
 public class ElasticsearchRepositoryTest {
