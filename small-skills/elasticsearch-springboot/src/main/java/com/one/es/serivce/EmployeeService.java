@@ -10,9 +10,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class EmployeeService {
 
+    /**
+     * 它继承了 ElasticsearchOperations
+     */
     @Autowired
     ElasticsearchTemplate elasticsearchTemplate;
-
-    @Autowired
-    ElasticsearchOperations elasticsearchOperations;
 }
