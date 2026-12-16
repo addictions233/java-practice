@@ -13,7 +13,6 @@ import org.springframework.data.elasticsearch.core.query.StringQuery;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class EmployeeService {
@@ -39,20 +38,21 @@ public class EmployeeService {
         elasticsearchTemplate.bulkIndex(indexQueryList, Employee.class);
     }
 
+    /**
+     * 实现条件查询
+     * GET /employee/_search
+     * {
+     * "query": {
+     * "term": {
+     * "name": {
+     * "value": "zhangsan"
+     * }
+     * }
+     * }
+     * }
+     */
     public void termQuery() {
-        // 实现条件查询
-        /*
-         * GET /employee/_search
-         * {
-         *     "query": {
-         *         "term": {
-         *             "name": {
-         *                 "value": "zhangsan"
-         *             }
-         *         }
-         *     }
-         * }
-         */
+        // 定义查询语句
         String queryString = """
                 "term": {
                     "name": {
