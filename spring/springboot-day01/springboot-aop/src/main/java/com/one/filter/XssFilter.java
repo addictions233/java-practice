@@ -62,6 +62,8 @@ public class XssFilter implements Filter {
         if (!this.enabled) {
             return true;
         } else if (this.excludes != null && !this.excludes.isEmpty()) {
+            // 匹配到的 Servlet 映射路径
+            // 去掉 Host 和 ContextPath 后的映射部分
             String url = request.getServletPath();
             Iterator var4 = this.excludes.iterator();
 
