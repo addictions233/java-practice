@@ -33,6 +33,8 @@
         </dependency>
 
         <!-- spring-kafka依赖 支持KafkaTemplate 以及@KafkaListener注解 -->
+        <!-- 引入后会传递引入 kafka-clients，Spring Boot 自动装配 KafkaTemplate 等组件，-->
+        <!-- 配合 application.yml / application.properties 的 spring.kafka.* 配置即可收发消息  -->
         <dependency>
             <groupId>org.springframework.kafka</groupId>
             <artifactId>spring-kafka</artifactId>
@@ -43,6 +45,13 @@
                     <artifactId>kafka-clients</artifactId>
                 </exclusion>
             </exclusions>
+        </dependency>
+
+        <!-- kafka client依赖 -->
+        <dependency>
+            <groupId>org.apache.kafka</groupId>
+            <artifactId>kafka-clients</artifactId>
+            <version>${kafka.client.version}</version>
         </dependency>
 
         <!--  kafka stream依赖 -->
@@ -62,19 +71,12 @@
             </exclusions>
         </dependency>
 
-        <!-- kafka client依赖 -->
-        <dependency>
-            <groupId>org.apache.kafka</groupId>
-            <artifactId>kafka-clients</artifactId>
-            <version>${kafka.client.version}</version>
-        </dependency>
-
         <dependency>
             <groupId>com.alibaba</groupId>
             <artifactId>fastjson</artifactId>
             <version>${fastjson.version}</version>
         </dependency>
-        
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
