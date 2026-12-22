@@ -1,0 +1,76 @@
+PUT product_db
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "long"
+      },
+      "name": {
+        "type": "text",
+        "analyzer": "ik_max_word"
+      },
+      "keywords": {
+        "type": "text",
+        "analyzer": "ik_max_word"
+      },
+      "subTitle": {
+        "type": "text",
+        "analyzer": "ik_max_word"
+      },
+      "salecount":{
+        "type": "long"
+      },
+      "putawayDate":{
+        "type": "date"
+      },
+      "price": {
+        "type": "double"
+      },
+
+      "promotionPrice": {
+        "type": "keyword"
+      },
+      "originalPrice": {
+        "type": "keyword"
+      },
+      "pic": {
+        "type": "keyword"
+      },
+      "sale": {
+        "type": "long"
+      },
+      "hasStock": {
+        "type": "boolean"
+      },
+      "brandId": {
+        "type": "long"
+      },
+      "brandName": {
+        "type": "keyword"
+      },
+      "brandImg": {
+        "type": "keyword"
+      },
+      "categoryId": {
+        "type": "long"
+      },
+      "categoryName": {
+        "type": "keyword"
+      },
+      "attrs": {
+        "type": "nested",
+        "properties": {
+          "attrId": {
+            "type": "long"
+          },
+          "attrName": {
+            "type": "keyword"
+          },
+          "attrValue": {
+            "type": "keyword"
+          }
+        }
+      }
+    }
+  }
+}

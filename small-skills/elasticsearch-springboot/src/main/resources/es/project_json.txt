@@ -1,0 +1,63 @@
+{
+  "id": "26",
+  "name": "小米 11 手机",
+  "keywords": "小米手机",
+  "subTitle": "AI智慧全面屏 6GB +64GB 亮黑色 全网通版 移动联通电信4G手机 双卡双待 双卡双待",
+  "price": "3999",
+  "promotionPrice": "2999",
+  "originalPrice": "5999",
+  "pic": "http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/xiaomi.jpg",
+  "sale": 999,
+  "hasStock": true,
+  "salecount":999,
+  "putawayDate":"2021-04-01",
+  "brandId": 6,
+  "brandName": "小米",
+  "brandImg": "http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190129/1e34aef2a409119018a4c6258e39ecfb_222_222.png",
+  "categoryId": 19,
+  "categoryName": "手机通讯",
+  "attrs": [
+    {
+      "attrId": 1,
+      "attrName": "cpu",
+      "attrValue": "2核"
+    },
+    {
+      "attrId": 2,
+      "attrName": "颜色",
+      "attrValue": "黑色"
+    }
+  ]
+}
+
+{
+  "id": "30",
+  "name": "HLA海澜之家简约动物印花短袖T恤",
+  "keywords": "海澜之家衣服",
+  "subTitle": "HLA海澜之家短袖T恤",
+  "price": "199",
+  "promotionPrice": "99",
+  "originalPrice": "299",
+  "pic": "http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5ad83a4fN6ff67ecd.jpg!cc_350x449.jpg",
+  "sale": 999,
+  "hasStock": true,
+  "salecount":19,
+  "putawayDate":"2021-04-05",
+  "brandId": 50,
+  "brandName": "海澜之家",
+  "brandImg": "http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190129/99d3279f1029d32b929343b09d3c72de_222_222.jpg",
+  "categoryId": 8,
+  "categoryName": "T恤",
+  "attrs": [
+    {
+      "attrId": 3,
+      "attrName": "尺寸",
+      "attrValue": "M"
+    },
+    {
+      "attrId": 4,
+      "attrName": "颜色",
+      "attrValue": "黑色"
+    }
+  ]
+}
