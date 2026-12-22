@@ -14,6 +14,7 @@
         <!-- 如果你使用的是较新的 Maven 编译插件，也可以直接使用下面这一行替代上面两行 -->
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <graalvm.version>25.0.2</graalvm.version>
     </properties>
 
     <dependencies>
@@ -28,6 +29,29 @@
             <groupId>org.apache.groovy</groupId>
             <artifactId>groovy-jsr223</artifactId>
             <version>4.0.22</version>
+        </dependency>
+
+        <!-- JDK 21 本身不再内置任何 JavaScript 脚本引擎(Rhino 在 JDK 8 移除，Nashorn 在 JDK 15 移除) -->
+        <!-- 1. Polyglot 核心 API（Context、Value 等类所在包，必填） -->
+        <dependency>
+            <groupId>org.graalvm.polyglot</groupId>
+            <artifactId>polyglot</artifactId>
+            <version>${graalvm.version}</version>
+        </dependency>
+
+        <!-- 2.  官方推荐: GraalJS 语言运行时实现（注意 type 必须是 pom，必填） -->
+        <dependency>
+            <groupId>org.graalvm.polyglot</groupId>
+            <artifactId>js</artifactId>
+            <version>${graalvm.version}</version>
+            <type>pom</type>
+        </dependency>
+
+        <!-- 3. JSR-223 ScriptEngine 适配器（仅在使用 javax.script.ScriptEngine 时需要，可选） -->
+        <dependency>
+            <groupId>org.graalvm.js</groupId>
+            <artifactId>js-scriptengine</artifactId>
+            <version>${graalvm.version}</version>
         </dependency>
     </dependencies>
 
