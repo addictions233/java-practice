@@ -53,6 +53,14 @@
             <artifactId>js-scriptengine</artifactId>
             <version>${graalvm.version}</version>
         </dependency>
+
+        <!-- Nashorn 在 JDK 15 中已从官方 JDK 中移除，不再内置，改为通过 Maven Central 独立发布       -->
+        <dependency>
+            <groupId>org.openjdk.nashorn</groupId>
+            <artifactId>nashorn-core</artifactId>
+            <version>15.7</version>
+        </dependency>
+
     </dependencies>
 
     <build>

@@ -16,6 +16,8 @@ public class BindingsTest {
         // 因此原本直接 engine.put("taxRate", ...) 的变量在这次隔离执行中是读不到的，必须一并放入 localBindings 或 GLOBAL_SCOPE 中
         engine.put("price", 100.0);
         engine.put("taxRate", 0.06);
+        // 避免直接操作默认 ENGINE_SCOPE：在多线程单例复用 ScriptEngine 的架构下，
+        // 严禁直接调用 engine.put(...) 或无参的 compiledScript.eval()
         engine.eval("print(SYS_NAME + ': ' + price * (1 + taxRate))");
 
         // 3. 使用独立的 SimpleBindings：
