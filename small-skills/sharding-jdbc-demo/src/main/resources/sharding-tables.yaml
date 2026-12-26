@@ -4,13 +4,13 @@ dataSources:
   m0:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
     driverClassName: com.mysql.cj.jdbc.Driver
-    standardJdbcUrl: jdbc:mysql://localhost:3306/coursedb?serverTimezone=UTC&useSSL=false
+    standardJdbcUrl: jdbc:mysql://localhost:3306/sharding_db1?serverTimezone=UTC&useSSL=false
     username: root
     password: root
   m1:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
     driverClassName: com.mysql.cj.jdbc.Driver
-    standardJdbcUrl: jdbc:mysql://localhost:3306/coursedb2?serverTimezone=UTC&useSSL=false
+    standardJdbcUrl: jdbc:mysql://localhost:3306/sharding_db2?serverTimezone=UTC&useSSL=false
     username: root
     password: root
 
