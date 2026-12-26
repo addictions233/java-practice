@@ -6,146 +6,171 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>2.7.14</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <relativePath/>
     </parent>
+
     <groupId>com.one</groupId>
     <artifactId>shardingsphere-demo</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>shardingsphere-demo</name>
     <description>shardingsphere jdbc demo project</description>
+
     <properties>
         <java.version>1.8</java.version>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <shardingsphere.version>5.5.3</shardingsphere.version>
+        <cosid.version>1.19.3</cosid.version>
+        <snakeyaml.version>2.2</snakeyaml.version>
+        <commons-lang3.version>3.18.0</commons-lang3.version>
     </properties>
+
     <dependencies>
-        <!-- shardingJDBC核心依赖 -->
+        <!-- ShardingSphere-JDBC 核心入口，提供 JDBC 驱动、数据源及基础内核能力 -->
         <dependency>
             <groupId>org.apache.shardingsphere</groupId>
-            <artifactId>shardingsphere-jdbc-core-spring-boot-starter</artifactId>
-            <version>5.2.1</version>
-            <exclusions>
-                <exclusion>
-                    <artifactId>snakeyaml</artifactId>
-                    <groupId>org.yaml</groupId>
-                </exclusion>
-                <exclusion>
-                    <artifactId>cosid-core</artifactId>
-                    <groupId>me.ahoo.cosid</groupId>
-                </exclusion>
-            </exclusions>
+            <artifactId>shardingsphere-jdbc</artifactId>
+            <version>${shardingsphere.version}</version>
         </dependency>
-        <dependency>
-            <groupId>me.ahoo.cosid</groupId>
-            <artifactId>cosid-core</artifactId>
-            <version>1.19.3</version>
-        </dependency>
-        <!-- 坑爹的版本冲突 -->
-        <dependency>
-            <groupId>org.yaml</groupId>
-            <artifactId>snakeyaml</artifactId>
-            <version>1.33</version>
-        </dependency>
-        <!-- 与COSID集成 -->
-        <!--        <dependency>-->
-        <!--            <groupId>me.ahoo.cosid</groupId>-->
-        <!--            <artifactId>cosid-spring-boot-starter</artifactId>-->
-        <!--            <version>1.18.6</version>-->
-        <!--        </dependency>-->
-        <!--        <dependency>-->
-        <!--            <groupId>me.ahoo.cosid</groupId>-->
-        <!--            <artifactId>cosid-zookeeper</artifactId>-->
-        <!--            <version>1.18.6</version>-->
-        <!--        </dependency>-->
-        <!--XA 分布式事务 -->
+        <!-- 支持 jdbc:shardingsphere:classpath:xxx.yaml 方式加载类路径下的配置文件 -->
         <dependency>
             <groupId>org.apache.shardingsphere</groupId>
-            <artifactId>shardingsphere-transaction-xa-core</artifactId>
-            <version>5.2.1</version>
-            <exclusions>
-                <exclusion>
-                    <artifactId>transactions-jdbc</artifactId>
-                    <groupId>com.atomikos</groupId>
-                </exclusion>
-                <exclusion>
-                    <artifactId>transactions-jta</artifactId>
-                    <groupId>com.atomikos</groupId>
-                </exclusion>
-            </exclusions>
+            <artifactId>shardingsphere-infra-url-classpath</artifactId>
+            <version>${shardingsphere.version}</version>
         </dependency>
-        <!-- 版本滞后了 -->
+        <!-- Hikari 连接池适配器，使 ShardingSphere 能创建和管理 HikariDataSource -->
         <dependency>
-            <artifactId>transactions-jdbc</artifactId>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-infra-data-source-pool-hikari</artifactId>
+            <version>${shardingsphere.version}</version>
+        </dependency>
+        <!-- MySQL SQL 解析引擎，负责解析分片、加密、读写分离等场景中的 SQL -->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-parser-sql-engine-mysql</artifactId>
+            <version>${shardingsphere.version}</version>
+        </dependency>
+        <!-- MySQL 数据库类型适配，提供 MySQL 元数据、异常和方言相关支持 -->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-database-connector-mysql</artifactId>
+            <version>${shardingsphere.version}</version>
+        </dependency>
+        <!-- 单机模式的内存元数据仓库，不配置 mode 时使用，重启后元数据不持久化 -->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-standalone-mode-repository-memory</artifactId>
+            <version>${shardingsphere.version}</version>
+        </dependency>
+        <!-- 简单权限提供者，支持 YAML 中的 ALL_PERMITTED 等内置权限策略 -->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-authority-simple</artifactId>
+            <version>${shardingsphere.version}</version>
+        </dependency>
+        <!-- 数据分片核心模块，提供分库分表、分片算法、绑定表和分布式主键等能力 -->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-sharding-core</artifactId>
+            <version>${shardingsphere.version}</version>
+        </dependency>
+        <!-- 读写分离核心模块，提供读库负载均衡和事务内读请求路由能力 -->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-readwrite-splitting-core</artifactId>
+            <version>${shardingsphere.version}</version>
+        </dependency>
+        <!-- 广播表核心模块，实现字典表等表在多个数据源间的广播写入和路由 -->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-broadcast-core</artifactId>
+            <version>${shardingsphere.version}</version>
+        </dependency>
+        <!-- 数据加密核心模块，提供密文列、加密算法以及明文查询改写和结果解密能力 -->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-encrypt-core</artifactId>
+            <version>${shardingsphere.version}</version>
+        </dependency>
+        <!-- ZooKeeper 集群模式元数据仓库，仅在使用 cluster-zookeeper.yaml 时需要 -->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-cluster-mode-repository-zookeeper</artifactId>
+            <version>${shardingsphere.version}</version>
+        </dependency>
+        <!-- Atomikos XA 事务集成模块，为跨库 XA 分布式事务提供事务管理器实现 -->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-transaction-xa-atomikos</artifactId>
+            <version>${shardingsphere.version}</version>
+        </dependency>
+        <!-- Atomikos JTA/XA 事务实现，显式统一为 6.0.0，避免旧版传递依赖冲突 -->
+        <dependency>
             <groupId>com.atomikos</groupId>
-            <version>5.0.8</version>
-        </dependency>
-        <dependency>
             <artifactId>transactions-jta</artifactId>
+            <version>6.0.0</version>
+        </dependency>
+        <!-- Atomikos JDBC 事务资源支持，与 transactions-jta 保持相同版本 -->
+        <dependency>
             <groupId>com.atomikos</groupId>
-            <version>5.0.8</version>
+            <artifactId>transactions-jdbc</artifactId>
+            <version>6.0.0</version>
+        </dependency>
+        <!-- 内置 SNOWFLAKE 分布式主键生成算法 -->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-infra-algorithm-key-generator-snowflake</artifactId>
+            <version>${shardingsphere.version}</version>
+        </dependency>
+        <!-- 内置 UUID 分布式主键生成算法，用于 user 表的字符串主键 -->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-infra-algorithm-key-generator-uuid</artifactId>
+            <version>${shardingsphere.version}</version>
+        </dependency>
+        <!-- Groovy 行表达式支持，用于解析 m$->{0..1}、course_$->{cid%2} 等配置 -->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-infra-expr-groovy</artifactId>
+            <version>${shardingsphere.version}</version>
         </dependency>
 
-        <!-- 使用XA事务时，可以引入其他几种事务管理器 -->
-        <!--        <dependency>-->
-        <!--            <groupId>org.apache.shardingsphere</groupId>-->
-        <!--            <artifactId>shardingsphere-transaction-xa-bitronix</artifactId>-->
-        <!--            <version>5.2.1</version>-->
-        <!--        </dependency>-->
-        <!--        <dependency>-->
-        <!--            <groupId>org.apache.shardingsphere</groupId>-->
-        <!--            <artifactId>shardingsphere-transaction-xa-narayana</artifactId>-->
-        <!--            <version>5.2.1</version>-->
-        <!--        </dependency>-->
-        <!--         Base 柔性事务-->
-        <!--        <dependency>-->
-        <!--            <groupId>org.apache.shardingsphere</groupId>-->
-        <!--            <artifactId>sharding-transaction-base-seata-at</artifactId>-->
-        <!--            <version>4.1.1</version>-->
-        <!--        </dependency>-->
-        <!--        <dependency>-->
-        <!--            <groupId>io.seata</groupId>-->
-        <!--            <artifactId>seata-all</artifactId>-->
-        <!--            <version>1.4.0</version>-->
-        <!--        </dependency>-->
-        <!--        <dependency>-->
-        <!--            <groupId>com.alibaba.nacos</groupId>-->
-        <!--            <artifactId>nacos-client</artifactId>-->
-        <!--            <version>1.4.1</version>-->
-        <!--        </dependency>-->
-        <!-- SpringBoot依赖 -->
+        <!-- CosId 的 Spring Boot 集成，仅用于 DistIDTest 演示独立雪花 ID 生成 -->
+        <dependency>
+            <groupId>me.ahoo.cosid</groupId>
+            <artifactId>cosid-spring-boot-starter</artifactId>
+            <version>${cosid.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- NanoId 工具库，仅用于测试代码生成随机字符串用户 ID -->
+        <dependency>
+            <groupId>com.aventrix.jnanoid</groupId>
+            <artifactId>jnanoid</artifactId>
+            <version>2.0.0</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- BouncyCastle 加密提供者，为 AESCBCUtil 的 AES/CBC/PKCS7Padding 提供算法支持 -->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>1.78.1</version>
+        </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
-            <exclusions>
-                <exclusion>
-                    <artifactId>snakeyaml</artifactId>
-                    <groupId>org.yaml</groupId>
-                </exclusion>
-            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
         </dependency>
-        <!-- 数据源连接池 -->
-        <!--注意不要用这个依赖，他会创建数据源，跟上面ShardingJDBC的SpringBoot集成依赖有冲突 -->
-        <!--        <dependency>-->
-        <!--            <groupId>com.alibaba</groupId>-->
-        <!--            <artifactId>druid-spring-boot-starter</artifactId>-->
-        <!--            <version>1.1.20</version>-->
-        <!--        </dependency>-->
         <dependency>
-            <groupId>com.alibaba</groupId>
-            <artifactId>druid</artifactId>
-            <version>1.1.20</version>
-        </dependency>
-        <!-- mysql连接驱动 -->
-        <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
             <version>8.0.33</version>
         </dependency>
-        <!-- mybatis-plus依赖 -->
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-boot-starter</artifactId>
@@ -163,7 +188,6 @@
                     <target>8</target>
                 </configuration>
             </plugin>
-            <!-- 将SPI扩展功能单独打成jar包 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
@@ -178,7 +202,7 @@
                         <configuration>
                             <classifier>spiextention</classifier>
                             <includes>
-                                <include>com/roy/shardingDemo/algorithm/*</include>
+                                <include>com/one/sharding/algorithm/*</include>
                                 <include>META-INF/services/*</include>
                             </includes>
                         </configuration>
@@ -189,7 +213,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>com.roy.shardingDemo.ShardingJDBCApplication</mainClass>
+                    <mainClass>com.one.sharding.ShardingsphereApplication</mainClass>
                 </configuration>
                 <executions>
                     <execution>
@@ -201,5 +225,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

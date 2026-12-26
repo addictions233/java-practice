@@ -8,7 +8,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 
-@SpringBootTest
+@SpringBootTest(properties = {
+        "cosid.machine.enabled=true",
+        "cosid.machine.distributor.manual.machine-id=1",
+        "cosid.snowflake.enabled=true"
+})
 public class DistIDTest {
     @Autowired
     private IdGeneratorProvider provider;

@@ -1,0 +1,61 @@
+databaseName: sharding_db
+
+mode:
+  type: Cluster
+  repository:
+    type: ZooKeeper
+    props:
+      namespace: governance_ds
+      server-lists: localhost:2181
+      retryIntervalMilliseconds: 600
+      timeToLiveSeconds: 60
+      maxRetries: 3
+      operationTimeoutMilliseconds: 500
+
+dataSources:
+  m0:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    standardJdbcUrl: jdbc:mysql://localhost:3306/coursedb?serverTimezone=UTC&useSSL=false
+    username: root
+    password: root
+  m1:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    standardJdbcUrl: jdbc:mysql://localhost:3306/coursedb2?serverTimezone=UTC&useSSL=false
+    username: root
+    password: root
+
+rules:
+  - !SHARDING
+    tables:
+      course:
+        actualDataNodes: m$->{0..1}.course_$->{1..2}
+        databaseStrategy:
+          standard:
+            shardingColumn: cid
+            shardingAlgorithmName: course_db_alg
+        tableStrategy:
+          standard:
+            shardingColumn: cid
+            shardingAlgorithmName: course_tbl_alg
+        keyGenerateStrategy:
+          column: cid
+          keyGeneratorName: alg_snowflake
+    shardingAlgorithms:
+      course_db_alg:
+        type: INLINE
+        props:
+          algorithm-expression: m$->{cid%2}
+      course_tbl_alg:
+        type: INLINE
+        props:
+          algorithm-expression: course_$->{cid%2+1}
+    keyGenerators:
+      alg_snowflake:
+        type: SNOWFLAKE
+        props:
+          worker-id: 1
+
+props:
+  sql-show: true

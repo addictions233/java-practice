@@ -1,7 +1,6 @@
 package com.one.sharding;
 
 import com.aventrix.jnanoid.jnanoid.NanoIdUtils;
-import org.apache.shardingsphere.sharding.cosid.algorithm.keygen.CosIdKeyGenerateAlgorithm;
 
 import java.util.concurrent.ThreadLocalRandom;
 

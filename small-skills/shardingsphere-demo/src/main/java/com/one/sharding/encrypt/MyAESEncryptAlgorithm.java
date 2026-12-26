@@ -18,12 +18,15 @@ import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.SecretKeySpec;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.shardingsphere.encrypt.spi.EncryptAlgorithm;
-import org.apache.shardingsphere.encrypt.spi.context.EncryptContext;
+import org.apache.shardingsphere.encrypt.spi.EncryptAlgorithmMetaData;
+import org.apache.shardingsphere.infra.algorithm.core.config.AlgorithmConfiguration;
+import org.apache.shardingsphere.infra.algorithm.core.context.AlgorithmSQLContext;
 
-public final class MyAESEncryptAlgorithm implements EncryptAlgorithm<Object, String> {
+public final class MyAESEncryptAlgorithm implements EncryptAlgorithm {
     private static final String AES_KEY = "aes-key-value";
     private Properties props;
     private byte[] secretKey;
+    private final EncryptAlgorithmMetaData metaData = new EncryptAlgorithmMetaData(true, true, false);
 
     public MyAESEncryptAlgorithm() {
     }
@@ -40,7 +43,7 @@ public final class MyAESEncryptAlgorithm implements EncryptAlgorithm<Object, Str
     }
 
     @Override
-    public String encrypt(Object plainValue, EncryptContext encryptContext) {
+    public String encrypt(Object plainValue, AlgorithmSQLContext algorithmSQLContext) {
         try {
             if (null == plainValue) {
                 return null;
@@ -54,12 +57,12 @@ public final class MyAESEncryptAlgorithm implements EncryptAlgorithm<Object, Str
     }
 
     @Override
-    public Object decrypt(String cipherValue, EncryptContext encryptContext) {
+    public Object decrypt(Object cipherValue, AlgorithmSQLContext algorithmSQLContext) {
         try {
             if (null == cipherValue) {
                 return null;
             } else {
-                byte[] result = this.getCipher(2).doFinal(Base64.getDecoder().decode(cipherValue));
+                byte[] result = this.getCipher(2).doFinal(Base64.getDecoder().decode(String.valueOf(cipherValue)));
                 return new String(result, StandardCharsets.UTF_8);
             }
         } catch (GeneralSecurityException var4) {
@@ -80,7 +83,12 @@ public final class MyAESEncryptAlgorithm implements EncryptAlgorithm<Object, Str
     }
 
     @Override
-    public Properties getProps() {
-        return this.props;
+    public EncryptAlgorithmMetaData getMetaData() {
+        return metaData;
+    }
+
+    @Override
+    public AlgorithmConfiguration toConfiguration() {
+        return new AlgorithmConfiguration(getType(), props);
     }
 }

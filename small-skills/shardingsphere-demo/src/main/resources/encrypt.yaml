@@ -1,0 +1,61 @@
+databaseName: sharding_db
+
+dataSources:
+  m0:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    standardJdbcUrl: jdbc:mysql://localhost:3306/coursedb?serverTimezone=UTC&useSSL=false
+    username: root
+    password: root
+  m1:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    standardJdbcUrl: jdbc:mysql://localhost:3306/coursedb2?serverTimezone=UTC&useSSL=false
+    username: root
+    password: root
+
+rules:
+  - !SHARDING
+    tables:
+      user:
+        actualDataNodes: m$->{0..1}.user_$->{1..2}
+        databaseStrategy:
+          standard:
+            shardingColumn: userid
+            shardingAlgorithmName: user_db_alg
+        tableStrategy:
+          standard:
+            shardingColumn: userid
+            shardingAlgorithmName: user_tbl_alg
+        keyGenerateStrategy:
+          column: userid
+          keyGeneratorName: user_keygen
+    shardingAlgorithms:
+      user_db_alg:
+        type: INLINE
+        props:
+          algorithm-expression: m$->{Math.abs(userid.hashCode()%2)}
+      user_tbl_alg:
+        type: INLINE
+        props:
+          algorithm-expression: user_$->{Math.abs(userid.hashCode()%4).intdiv(2)+1}
+    keyGenerators:
+      user_keygen:
+        type: UUID
+  - !ENCRYPT
+    tables:
+      user:
+        columns:
+          password:
+            cipher:
+              name: password_cipher
+              encryptorName: user_password_encry
+    encryptors:
+      user_password_encry:
+        type: AES
+        props:
+          aes-key-value: 123456
+          digest-algorithm-name: SHA-1
+
+props:
+  sql-show: true

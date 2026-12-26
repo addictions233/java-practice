@@ -74,10 +74,6 @@ public class MyComplexAlgorithm implements ComplexKeysShardingAlgorithm<Long> {
         this.props = props;
     }
     @Override
-    public Properties getProps() {
-        return this.props;
-    }
-    @Override
     public String getType(){
         return "MYCOMPLEX";
     }

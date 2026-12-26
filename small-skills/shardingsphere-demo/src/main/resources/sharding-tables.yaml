@@ -1,0 +1,49 @@
+databaseName: sharding_db
+
+dataSources:
+  m0:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    standardJdbcUrl: jdbc:mysql://localhost:3306/coursedb?serverTimezone=UTC&useSSL=false
+    username: root
+    password: root
+  m1:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    standardJdbcUrl: jdbc:mysql://localhost:3306/coursedb2?serverTimezone=UTC&useSSL=false
+    username: root
+    password: root
+
+rules:
+  - !SHARDING
+    tables:
+      course:
+        actualDataNodes: m$->{0..1}.course_$->{1..2}
+        databaseStrategy:
+          standard:
+            shardingColumn: cid
+            shardingAlgorithmName: course_db_alg
+        tableStrategy:
+          standard:
+            shardingColumn: cid
+            shardingAlgorithmName: course_tbl_alg
+        keyGenerateStrategy:
+          column: cid
+          keyGeneratorName: alg_snowflake
+    shardingAlgorithms:
+      course_db_alg:
+        type: INLINE
+        props:
+          algorithm-expression: m$->{cid%2}
+      course_tbl_alg:
+        type: INLINE
+        props:
+          algorithm-expression: course_$->{cid%2+1}
+    keyGenerators:
+      alg_snowflake:
+        type: SNOWFLAKE
+        props:
+          worker-id: 1
+
+props:
+  sql-show: true

@@ -1,0 +1,26 @@
+databaseName: sharding_db
+
+dataSources:
+  m1:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    standardJdbcUrl: jdbc:mysql://localhost:3306/coursedb?serverTimezone=UTC&useSSL=false
+    username: root
+    password: root
+
+rules:
+  - !SHARDING
+    tables:
+      course:
+        actualDataNodes: m1.course
+        keyGenerateStrategy:
+          column: cid
+          keyGeneratorName: course_cid_alg
+    keyGenerators:
+      course_cid_alg:
+        type: SNOWFLAKE
+        props:
+          worker-id: 1
+
+props:
+  sql-show: true

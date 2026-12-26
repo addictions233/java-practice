@@ -1,19 +1,22 @@
 package com.one.sharding.algorithm;
 
 import com.google.common.base.Preconditions;
-import org.apache.shardingsphere.infra.instance.InstanceContext;
-import org.apache.shardingsphere.infra.instance.InstanceContextAware;
-import org.apache.shardingsphere.sharding.algorithm.keygen.TimeService;
-import org.apache.shardingsphere.sharding.spi.KeyGenerateAlgorithm;
+import org.apache.shardingsphere.infra.algorithm.core.context.AlgorithmSQLContext;
+import org.apache.shardingsphere.infra.algorithm.keygen.snowflake.TimeService;
+import org.apache.shardingsphere.infra.algorithm.keygen.spi.KeyGenerateAlgorithm;
+import org.apache.shardingsphere.infra.instance.ComputeNodeInstanceContext;
+import org.apache.shardingsphere.infra.instance.ComputeNodeInstanceContextAware;
 
 import java.util.Calendar;
+import java.util.Collection;
+import java.util.LinkedList;
 import java.util.Properties;
 
 /**
  * 改进雪花算法，让他能够 %4 均匀分布。
  * @auth roykingw
  */
-public final class MySnowFlakeAlgorithm implements KeyGenerateAlgorithm, InstanceContextAware {
+public final class MySnowFlakeAlgorithm implements KeyGenerateAlgorithm, ComputeNodeInstanceContextAware {
 
     public static final long EPOCH;
 
@@ -45,11 +48,6 @@ public final class MySnowFlakeAlgorithm implements KeyGenerateAlgorithm, Instanc
 
     private Properties props;
 
-    @Override
-    public Properties getProps() {
-        return props;
-    }
-
     private int maxVibrationOffset;
 
     private int maxTolerateTimeDifferenceMilliseconds;
@@ -60,7 +58,7 @@ public final class MySnowFlakeAlgorithm implements KeyGenerateAlgorithm, Instanc
 
     private volatile long lastMilliseconds;
 
-    private volatile InstanceContext instanceContext;
+    private volatile ComputeNodeInstanceContext instanceContext;
 
     static {
         Calendar calendar = Calendar.getInstance();
@@ -80,7 +78,7 @@ public final class MySnowFlakeAlgorithm implements KeyGenerateAlgorithm, Instanc
     }
 
     @Override
-    public void setInstanceContext(final InstanceContext instanceContext) {
+    public void setComputeNodeInstanceContext(final ComputeNodeInstanceContext instanceContext) {
         this.instanceContext = instanceContext;
         if (null != instanceContext) {
             instanceContext.generateWorkerId(props);
@@ -98,7 +96,15 @@ public final class MySnowFlakeAlgorithm implements KeyGenerateAlgorithm, Instanc
     }
 
     @Override
-    public synchronized Long generateKey() {
+    public Collection<Long> generateKeys(final AlgorithmSQLContext context, final int keyGenerateCount) {
+        Collection<Long> result = new LinkedList<>();
+        for (int i = 0; i < keyGenerateCount; i++) {
+            result.add(generateKey());
+        }
+        return result;
+    }
+
+    private synchronized Long generateKey() {
         long currentMilliseconds = timeService.getCurrentMillis();
         if (waitTolerateTimeDifferenceIfNeed(currentMilliseconds)) {
             currentMilliseconds = timeService.getCurrentMillis();

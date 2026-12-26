@@ -72,11 +72,13 @@ public class OtherTest {
     @Test
     public void addDict() {
         Dict dict = new Dict();
+        dict.setDictid(System.currentTimeMillis());
         dict.setDictkey("F");
         dict.setDictval("女");
         dictMapper.insert(dict);
 
         Dict dict2 = new Dict();
+        dict2.setDictid(System.currentTimeMillis() + 1);
         dict2.setDictkey("M");
         dict2.setDictval("男");
         dictMapper.insert(dict2);

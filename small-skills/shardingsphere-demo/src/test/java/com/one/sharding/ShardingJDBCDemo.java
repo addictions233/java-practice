@@ -2,7 +2,7 @@ package com.one.sharding;
 
 import com.zaxxer.hikari.HikariDataSource;
 import org.apache.shardingsphere.driver.api.ShardingSphereDataSourceFactory;
-import org.apache.shardingsphere.infra.config.algorithm.AlgorithmConfiguration;
+import org.apache.shardingsphere.infra.algorithm.core.config.AlgorithmConfiguration;
 import org.apache.shardingsphere.sharding.api.config.ShardingRuleConfiguration;
 import org.apache.shardingsphere.sharding.api.config.rule.ShardingTableRuleConfiguration;
 import org.apache.shardingsphere.sharding.api.config.strategy.keygen.KeyGenerateStrategyConfiguration;
@@ -69,9 +69,9 @@ public class ShardingJDBCDemo {
         ShardingTableRuleConfiguration courseTableRuleConfig = new ShardingTableRuleConfiguration("course",
                 "m$->{0..1}.course_$->{1..2}");
         //spring.shardingsphere.rules.sharding.key-generators.alg_snowflake.type=SNOWFLAKE
-        //spring.shardingsphere.rules.sharding.key-generators.alg_snowflake.props.worker.id=1
+        //spring.shardingsphere.rules.sharding.key-generators.alg_snowflake.props.worker-id=1
         Properties snowflakeprop = new Properties();
-        snowflakeprop.setProperty("worker.id", "123");
+        snowflakeprop.setProperty("worker-id", "123");
         result.getKeyGenerators().put("alg_snowflake", new AlgorithmConfiguration("SNOWFLAKE", snowflakeprop));
         //spring.shardingsphere.rules.sharding.tables.course.key-generate-strategy.column=cid
         //spring.shardingsphere.rules.sharding.tables.course.key-generate-strategy.key-generator-name=alg_snowflake
@@ -79,11 +79,11 @@ public class ShardingJDBCDemo {
         //spring.shardingsphere.rules.sharding.tables.course.database-strategy.standard.sharding-column=cid
         //spring.shardingsphere.rules.sharding.tables.course.database-strategy.standard.sharding-algorithm-name=course_db_alg
         courseTableRuleConfig.setDatabaseShardingStrategy(new StandardShardingStrategyConfiguration("cid","course_db_alg"));
-        //spring.shardingsphere.rules.sharding.sharding-algorithms.course_db_alg.type=MOD
-        //spring.shardingsphere.rules.sharding.sharding-algorithms.course_db_alg.props.sharding-count=2
-        Properties modProp = new Properties();
-        modProp.put("sharding-count",2);
-        result.getShardingAlgorithms().put("course_db_alg",new AlgorithmConfiguration("MOD",modProp));
+        //spring.shardingsphere.rules.sharding.sharding-algorithms.course_db_alg.type=INLINE
+        //spring.shardingsphere.rules.sharding.sharding-algorithms.course_db_alg.props.algorithm-expression=m$->{cid%2}
+        Properties dbInlineProp = new Properties();
+        dbInlineProp.setProperty("algorithm-expression", "m$->{cid%2}");
+        result.getShardingAlgorithms().put("course_db_alg",new AlgorithmConfiguration("INLINE",dbInlineProp));
         //spring.shardingsphere.rules.sharding.tables.course.table-strategy.standard.sharding-column=cid
         //spring.shardingsphere.rules.sharding.tables.course.table-strategy.standard.sharding-algorithm-name=course_tbl_alg
         courseTableRuleConfig.setTableShardingStrategy(new StandardShardingStrategyConfiguration("cid","course_tbl_alg"));

@@ -1,9 +1,12 @@
 package com.one.sharding.algorithm;
 
-import org.apache.shardingsphere.sharding.spi.KeyGenerateAlgorithm;
+import org.apache.shardingsphere.infra.algorithm.core.context.AlgorithmSQLContext;
+import org.apache.shardingsphere.infra.algorithm.keygen.spi.KeyGenerateAlgorithm;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Properties;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -17,15 +20,14 @@ public class MyKeyGeneratorAlgorithm implements KeyGenerateAlgorithm {
     private Properties props;
 
     @Override
-    public Comparable<?> generateKey() {
-        LocalDateTime ldt = LocalDateTime.now();
-        String timestampS = DateTimeFormatter.ofPattern("HHmmssSSS").format(ldt);
-        return Long.parseLong(""+timestampS+atom.incrementAndGet());
-    }
-
-    @Override
-    public Properties getProps() {
-        return this.props;
+    public Collection<? extends Comparable<?>> generateKeys(final AlgorithmSQLContext context, final int keyGenerateCount) {
+        Collection<Long> result = new ArrayList<>(keyGenerateCount);
+        for (int i = 0; i < keyGenerateCount; i++) {
+            LocalDateTime ldt = LocalDateTime.now();
+            String timestampS = DateTimeFormatter.ofPattern("HHmmssSSS").format(ldt);
+            result.add(Long.parseLong(timestampS + atom.incrementAndGet()));
+        }
+        return result;
     }
 
     public String getType() {

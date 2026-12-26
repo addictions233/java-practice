@@ -1,0 +1,41 @@
+databaseName: sharding_db
+
+dataSources:
+  m0:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    standardJdbcUrl: jdbc:mysql://localhost:3306/coursedb?serverTimezone=UTC&useSSL=false
+    username: root
+    password: root
+  m1:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    standardJdbcUrl: jdbc:mysql://localhost:3306/coursedb2?serverTimezone=UTC&useSSL=false
+    username: root
+    password: root
+
+rules:
+  - !SHARDING
+    tables:
+      user:
+        actualDataNodes: userdb.user
+        keyGenerateStrategy:
+          column: userid
+          keyGeneratorName: user_keygen
+    keyGenerators:
+      user_keygen:
+        type: UUID
+  - !READWRITE_SPLITTING
+    dataSourceGroups:
+      userdb:
+        writeDataSourceName: m0
+        readDataSourceNames:
+          - m1
+        transactionalReadQueryStrategy: PRIMARY
+        loadBalancerName: user_lb
+    loadBalancers:
+      user_lb:
+        type: ROUND_ROBIN
+
+props:
+  sql-show: true
