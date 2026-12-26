@@ -213,7 +213,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>com.one.sharding.ShardingsphereApplication</mainClass>
+                    <mainClass>com.one.sharding.ShardingJdbcApplication</mainClass>
                 </configuration>
                 <executions>
                     <execution>
