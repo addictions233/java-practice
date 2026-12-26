@@ -2,44 +2,61 @@ databaseName: sharding_db
 
 dataSources:
   m0:
+    # 必须指定具体的数据源实现类
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
     driverClassName: com.mysql.cj.jdbc.Driver
-    standardJdbcUrl: jdbc:mysql://localhost:3306/sharding_db1?serverTimezone=UTC&useSSL=false
+    # 注意：HikariDataSource 使用 jdbcUrl，而 Druid 使用 url
+    jdbcUrl: jdbc:mysql://localhost:3306/sharding_db1?serverTimezone=UTC&useSSL=false
     username: root
     password: root
   m1:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
     driverClassName: com.mysql.cj.jdbc.Driver
-    standardJdbcUrl: jdbc:mysql://localhost:3306/sharding_db2?serverTimezone=UTC&useSSL=false
+    jdbcUrl: jdbc:mysql://localhost:3306/sharding_db2?serverTimezone=UTC&useSSL=false
     username: root
     password: root
 
 rules:
   - !SHARDING
     tables:
+      # 对course表采用的分片策略
       course:
+        # 配置实际的分片节点 (使用的groovy表达式)
         # m0库 course_1表和course_2表 m1库 course_1表和course_2表
         actualDataNodes: m$->{0..1}.course_$->{1..2}
+        # 配置分库策略
         databaseStrategy:
           standard:
+            # 使用的分片键为 cid
             shardingColumn: cid
+            # 使用的分片算法名称
             shardingAlgorithmName: course_db_alg
+        # 配置分表策略
         tableStrategy:
           hint:
+            # 使用的分表算法名称
             shardingAlgorithmName: course_tbl_alg
+        # 配置主键生成策略
         keyGenerateStrategy:
+          # 生成列: cid
           column: cid
+          # 生成列使用的算法名称
           keyGeneratorName: alg_snowflake
     shardingAlgorithms:
+      # 定义上面使用的分库算法
       course_db_alg:
+        type: MOD
+        props:
+          # 必须配置 sharding-count，且数值需与实际分片数（库数或表数）一致
+          sharding-count: 2
+          algorithm-expression: m$->{cid%2}  # 取模
+      # 定义上面使用的分表算法
+      course_tbl_alg:
         type: INLINE
         props:
-          algorithm-expression: m$->{cid%2}
-      course_tbl_alg:
-        type: HINT_INLINE
-        props:
-          algorithm-expression: course_$->{value}
+          algorithm-expression: course_${cid%2+1}
     keyGenerators:
+      # 使用雪花算法生成主键ID
       alg_snowflake:
         type: SNOWFLAKE
         props:

@@ -93,30 +93,33 @@
             <artifactId>shardingsphere-encrypt-core</artifactId>
             <version>${shardingsphere.version}</version>
         </dependency>
+
         <!-- ZooKeeper 集群模式元数据仓库，仅在使用 cluster-zookeeper.yaml 时需要 -->
-        <dependency>
-            <groupId>org.apache.shardingsphere</groupId>
-            <artifactId>shardingsphere-cluster-mode-repository-zookeeper</artifactId>
-            <version>${shardingsphere.version}</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.apache.shardingsphere</groupId>-->
+<!--            <artifactId>shardingsphere-cluster-mode-repository-zookeeper</artifactId>-->
+<!--            <version>${shardingsphere.version}</version>-->
+<!--        </dependency>-->
+
         <!-- Atomikos XA 事务集成模块，为跨库 XA 分布式事务提供事务管理器实现 -->
-        <dependency>
-            <groupId>org.apache.shardingsphere</groupId>
-            <artifactId>shardingsphere-transaction-xa-atomikos</artifactId>
-            <version>${shardingsphere.version}</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.apache.shardingsphere</groupId>-->
+<!--            <artifactId>shardingsphere-transaction-xa-atomikos</artifactId>-->
+<!--            <version>${shardingsphere.version}</version>-->
+<!--        </dependency>-->
         <!-- Atomikos JTA/XA 事务实现，显式统一为 6.0.0，避免旧版传递依赖冲突 -->
-        <dependency>
-            <groupId>com.atomikos</groupId>
-            <artifactId>transactions-jta</artifactId>
-            <version>6.0.0</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.atomikos</groupId>-->
+<!--            <artifactId>transactions-jta</artifactId>-->
+<!--            <version>6.0.0</version>-->
+<!--        </dependency>-->
         <!-- Atomikos JDBC 事务资源支持，与 transactions-jta 保持相同版本 -->
-        <dependency>
-            <groupId>com.atomikos</groupId>
-            <artifactId>transactions-jdbc</artifactId>
-            <version>6.0.0</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.atomikos</groupId>-->
+<!--            <artifactId>transactions-jdbc</artifactId>-->
+<!--            <version>6.0.0</version>-->
+<!--        </dependency>-->
+
         <!-- 内置 SNOWFLAKE 分布式主键生成算法 -->
         <dependency>
             <groupId>org.apache.shardingsphere</groupId>
@@ -129,6 +132,7 @@
             <artifactId>shardingsphere-infra-algorithm-key-generator-uuid</artifactId>
             <version>${shardingsphere.version}</version>
         </dependency>
+
         <!-- Groovy 行表达式支持，用于解析 m$->{0..1}、course_$->{cid%2} 等配置 -->
         <dependency>
             <groupId>org.apache.shardingsphere</groupId>
@@ -164,6 +168,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-launcher</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
