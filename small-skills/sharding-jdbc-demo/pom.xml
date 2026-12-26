@@ -10,9 +10,9 @@
     </parent>
 
     <groupId>com.one</groupId>
-    <artifactId>shardingsphere-demo</artifactId>
+    <artifactId>sharding-jdbc-demo</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>shardingsphere-demo</name>
+    <name>sharding-jdbc-demo</name>
     <description>shardingsphere jdbc demo project</description>
 
     <properties>
