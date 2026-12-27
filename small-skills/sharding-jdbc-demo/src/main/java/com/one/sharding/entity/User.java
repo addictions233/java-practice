@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 
 /**
- * @author ：楼兰
+ * @author ：one
  * @description: 用户表，主要测试加密算法，绑定表
  **/
 @TableName("user")

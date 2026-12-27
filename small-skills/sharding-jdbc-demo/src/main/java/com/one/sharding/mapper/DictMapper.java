@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.one.sharding.entity.Dict;
 
 /**
- * @author ：楼兰
+ * @author ：one
  * @description:
  **/
 

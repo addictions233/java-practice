@@ -7,7 +7,7 @@ import org.apache.ibatis.annotations.Select;
 import java.util.List;
 
 /**
- * @auth roykingw
+ * @auth one
  */
 public interface UserCourseInfoMapper extends BaseMapper<UserCourseInfo> {
     @Select("select uci.* from user_course_info uci ,user u where uci.userid = u.userid")

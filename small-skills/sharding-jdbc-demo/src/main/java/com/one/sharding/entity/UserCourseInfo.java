@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 
 /**
- * @auth roykingw
+ * @auth one
  */
 @TableName("user_course_info")
 public class UserCourseInfo {

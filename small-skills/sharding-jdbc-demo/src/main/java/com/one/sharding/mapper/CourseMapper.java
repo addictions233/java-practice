@@ -7,7 +7,7 @@ import com.one.sharding.entity.Course;
 import java.util.List;
 
 /**
- * @author ：楼兰
+ * @author ：one
  * @description:
  **/
 public interface CourseMapper extends BaseMapper<Course> {

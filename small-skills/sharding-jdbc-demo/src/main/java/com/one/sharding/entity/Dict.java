@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 
 /**
- * @author ：楼兰
+ * @author ：one
  * @description: 字典表，主要测试广播表，绑定表
  **/
 @TableName("dict")

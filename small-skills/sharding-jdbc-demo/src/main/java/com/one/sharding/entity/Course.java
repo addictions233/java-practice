@@ -3,7 +3,7 @@ package com.one.sharding.entity;
 import com.baomidou.mybatisplus.annotation.TableId;
 
 /**
- * @author ：楼兰
+ * @author ：one
  * @description: 课程表，主要测试分库分表功能
  **/
 public class Course {
