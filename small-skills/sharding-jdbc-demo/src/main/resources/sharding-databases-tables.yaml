@@ -18,7 +18,7 @@ dataSources:
 
 # 即分库又分表的配置
 rules:
-  - !SHARDING
+  - !SHARDING # 数据分片
     tables:
       # 对course表采用的分片策略
       course:
@@ -53,11 +53,14 @@ rules:
           # 必须配置 sharding-count，且数值需与实际分片数（库数或表数）一致
           sharding-count: 2
           algorithm-expression: m$->{cid % 2}  # 取模
+          # 使用表达式控制时分片键，无法直接支持范围查询, 需要手动开启开关,否则执行sql报错
+          allow-range-query-with-inline-sharding: true
       # 定义上面使用的分表算法
       course_tbl_alg:
         type: INLINE
         props:
           algorithm-expression: course_$->{cid % 2 + 1}
+          allow-range-query-with-inline-sharding: true
     keyGenerators:
       # 使用雪花算法生成主键ID
       alg_snowflake:

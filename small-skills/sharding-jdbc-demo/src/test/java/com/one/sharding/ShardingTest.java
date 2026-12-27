@@ -39,14 +39,14 @@ public class ShardingTest {
 
     /**
      * 针对分片键进行精确查询，都可以使用表达式控制
-     * 对于in查询，4.x遇到混合分片结果，会直接走全分片路由。 新版本会进行精确分片
+     * 对于in查询，4.x遇到混合分片结果，会直接走全分片路由。 5.x新版本会进行精确分片
      * select * from course where cid=xxx
      */
     @Test
     public void queryCourse() {
         QueryWrapper<Course> wrapper = new QueryWrapper<Course>();
-//        wrapper.eq("cid",901136075815124993L);
-        wrapper.in("cid",901136075815124993L,901136075903205377L,901136075966119937L,5L);
+        wrapper.eq("cid",1343875959366881281L);
+//        wrapper.in("cid",1343875959366881281L,1343875958439940096L);
         //带上排序条件不影响分片逻辑
 //        wrapper.orderByDesc("user_id");
         List<Course> courses = courseMapper.selectList(wrapper);
@@ -81,7 +81,7 @@ public class ShardingTest {
         wrapper.in("cid",901136075815124993L,901136074338729984L);
         wrapper.eq("user_id",1001L);
         List<Course> course = courseMapper.selectList(wrapper);
-        //select * from couse where cid in (xxx) and user_id between(8,3)
+        //select * from course where cid in (xxx) and user_id between(8,3)
         System.out.println(course);
     }
 
@@ -93,13 +93,13 @@ public class ShardingTest {
      * 5.x版本中扩展分片算法的方式和4.x基本是差不多的。
      */
     @Test
-    public void queryCourdeComplex(){
+    public void queryCourseComplex(){
         QueryWrapper<Course> wrapper = new QueryWrapper<Course>();
         wrapper.in("cid",901136075815124993L,901136074338729984L);
         wrapper.between("user_id",3L,8L);
 //        wrapper.between("user_id",3L,3L);
         List<Course> course = courseMapper.selectList(wrapper);
-        //select * from couse where cid in (xxx) and user_id between(8,3)
+        //select * from course where cid in (xxx) and user_id between(8,3)
         System.out.println(course);
     }
 

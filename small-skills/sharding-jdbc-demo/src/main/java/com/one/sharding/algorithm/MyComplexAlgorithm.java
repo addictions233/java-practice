@@ -12,7 +12,7 @@ import java.util.*;
  * 声明算法时，ComplexKeysShardingAlgorithm接口可传入一个泛型，这个泛型就是分片键的数据类型。
  * 这个泛型只要实现了Comparable接口即可。
  * 但是官方不建议声明一个明确的泛型出来，建议是在doSharding中再做类型转换。这样是为了防止分片键类型与算法声明的类型不符合。
- * @auth roykingw
+ * @author one
  */
 public class MyComplexAlgorithm implements ComplexKeysShardingAlgorithm<Long> {
 
