@@ -16,6 +16,7 @@ dataSources:
     username: root
     password: root
 
+# 即分库又分表的配置
 rules:
   - !SHARDING
     tables:
