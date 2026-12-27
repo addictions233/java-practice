@@ -1,8 +1,8 @@
 -- 建库
-CREATE DATABASE `coursedb` CHARACTER SET 'utf8' COLLATE 'utf8_general_ci';
+CREATE DATABASE `course_db` CHARACTER SET 'utf8' COLLATE 'utf8_general_ci';
 
 -- course表
-CREATE TABLE `coursedb`.`course`  (
+CREATE TABLE `course_db`.`course`  (
 `cid` bigint(0) NOT NULL,
 `cname` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
 `user_id` bigint(0) NOT NULL,
@@ -10,7 +10,7 @@ CREATE TABLE `coursedb`.`course`  (
 PRIMARY KEY (`cid`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
-CREATE TABLE `coursedb`.`course_1`  (
+CREATE TABLE `course_db`.`course_1`  (
 `cid` bigint(0) NOT NULL,
 `cname` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
 `user_id` bigint(0) NOT NULL,
@@ -18,7 +18,7 @@ CREATE TABLE `coursedb`.`course_1`  (
 PRIMARY KEY (`cid`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
-CREATE TABLE `coursedb`.`course_2`  (
+CREATE TABLE `course_db`.`course_2`  (
 `cid` bigint(0) NOT NULL,
 `cname` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
 `user_id` bigint(0) NOT NULL,
@@ -27,7 +27,7 @@ PRIMARY KEY (`cid`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- user表
-CREATE TABLE `coursedb`.`user`  (
+CREATE TABLE `course_db`.`user`  (
 `userid` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
 `username` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
 `password` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
@@ -38,7 +38,7 @@ CREATE TABLE `coursedb`.`user`  (
 PRIMARY KEY (`userid`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
-CREATE TABLE `coursedb`.`user_1`  (
+CREATE TABLE `course_db`.`user_1`  (
 `userid` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
 `username` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
 `password` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
@@ -49,7 +49,7 @@ CREATE TABLE `coursedb`.`user_1`  (
 PRIMARY KEY (`userid`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
-CREATE TABLE `coursedb`.`user_2`  (
+CREATE TABLE `course_db`.`user_2`  (
 `userid` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
 `username` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
 `password` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
@@ -60,28 +60,28 @@ CREATE TABLE `coursedb`.`user_2`  (
 PRIMARY KEY (`userid`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 -- 用户信息表
-CREATE TABLE `coursedb`.`user_course_info`  (
+CREATE TABLE `course_db`.`user_course_info`  (
 `infoid` bigint(0) NOT NULL,
 `userid` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
 `courseid` bigint(0) DEFAULT NULL,
 PRIMARY KEY (`infoid`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 -- 字典表
-CREATE TABLE `coursedb`.`dict`  (
+CREATE TABLE `course_db`.`dict`  (
 `dictId` bigint(0) NOT NULL,
 `dictkey` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
 `dictVal` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
 PRIMARY KEY (`dictId`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
-CREATE TABLE `coursedb`.`dict_1`  (
+CREATE TABLE `course_db`.`dict_1`  (
 `dictId` bigint(0) NOT NULL,
 `dictkey` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
 `dictVal` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
 PRIMARY KEY (`dictId`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
-CREATE TABLE `coursedb`.`dict_2`  (
+CREATE TABLE `course_db`.`dict_2`  (
 `dictId` bigint(0) NOT NULL,
 `dictkey` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
 `dictVal` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,

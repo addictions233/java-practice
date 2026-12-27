@@ -33,7 +33,9 @@ rules:
             shardingAlgorithmName: course_db_alg
         # 配置分表策略
         tableStrategy:
-          hint:
+          standard:
+            # 使用的分片键为 cid
+            shardingColumn: cid
             # 使用的分表算法名称
             shardingAlgorithmName: course_tbl_alg
         # 配置主键生成策略
@@ -45,16 +47,16 @@ rules:
     shardingAlgorithms:
       # 定义上面使用的分库算法
       course_db_alg:
-        type: MOD
+        type: INLINE
         props:
           # 必须配置 sharding-count，且数值需与实际分片数（库数或表数）一致
           sharding-count: 2
-          algorithm-expression: m$->{cid%2}  # 取模
+          algorithm-expression: m$->{cid % 2}  # 取模
       # 定义上面使用的分表算法
       course_tbl_alg:
         type: INLINE
         props:
-          algorithm-expression: course_${cid%2+1}
+          algorithm-expression: course_$->{cid % 2 + 1}
     keyGenerators:
       # 使用雪花算法生成主键ID
       alg_snowflake:
