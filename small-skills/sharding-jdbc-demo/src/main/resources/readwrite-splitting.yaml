@@ -4,13 +4,13 @@ dataSources:
   m0:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
     driverClassName: com.mysql.cj.jdbc.Driver
-    standardJdbcUrl: jdbc:mysql://localhost:3306/sharding_db1?serverTimezone=UTC&useSSL=false
+    standardJdbcUrl: jdbc:mysql://localhost:3306/db_master?serverTimezone=UTC&useSSL=false
     username: root
     password: root
   m1:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
     driverClassName: com.mysql.cj.jdbc.Driver
-    standardJdbcUrl: jdbc:mysql://localhost:3306/sharding_db2?serverTimezone=UTC&useSSL=false
+    standardJdbcUrl: jdbc:mysql://localhost:3306/db_slave?serverTimezone=UTC&useSSL=false
     username: root
     password: root
 
@@ -18,7 +18,7 @@ rules:
   - !SHARDING
     tables:
       user:
-        actualDataNodes: userdb.user
+        actualDataNodes: user_db.user
         keyGenerateStrategy:
           column: userid
           keyGeneratorName: user_keygen
@@ -27,7 +27,7 @@ rules:
         type: UUID
   - !READWRITE_SPLITTING
     dataSourceGroups:
-      userdb:
+      user_db:
         writeDataSourceName: m0
         readDataSourceNames:
           - m1

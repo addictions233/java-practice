@@ -127,6 +127,7 @@ public class ShardingTest {
         //注意这两个属性，dataSourceBaseShardingValue用于强制分库
         // 强制查course_1表
 //        hintManager.setDatabaseShardingValue(1L);
+        // hintManager存在线程安全的问题,使用完需要close清空threadLocal
         hintManager.addTableShardingValue("course","1");
         //select * from course;
         List<Course> courses = courseMapper.selectList(null);
