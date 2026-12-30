@@ -25,20 +25,30 @@ import static com.mongodb.client.model.Updates.*;
 import static com.mongodb.client.model.Filters.*;
 import static com.mongodb.client.model.Updates.addEachToSet;
 
-//原生java驱动 document的操作方式
+/**
+ * 使用 java 客户端操作 mongodb
+ */
 public class QuickStartJavaDocTest {
-    //数据库
+    /**
+     * 数据库
+     */
     private MongoDatabase db;
-    //文档集合
+
+    /**
+     * 文档集合: 集合相当于表, 文档相当于一条数据
+     */
     private MongoCollection<Document> doc;
-    //连接客户端（内置连接池）
+
+    /**
+     * 连接客户端（内置连接池）
+     */
     private MongoClient client;
 
 
     @Before
     public void init() {
         client = MongoClientUtil.getClient();
-        db = client.getDatabase("lijin");
+        db = client.getDatabase("test_db");
         doc = db.getCollection("users");
     }
 
@@ -49,13 +59,16 @@ public class QuickStartJavaDocTest {
         doc1.append("username", "lijin");
         doc1.append("country", "China");
         doc1.append("age", 36);
-        doc1.append("lenght", 178.75f);
-        doc1.append("salary", new BigDecimal("16565.22"));//存金额，使用bigdecimal这个数据类型
-        Map<String, String> address1 = new HashMap<String, String>();       //添加“address”子文档
+        doc1.append("length", 178.75f);
+        //存金额，使用BigDecimal这个数据类型
+        doc1.append("salary", new BigDecimal("16565.22"));
+        //添加“address”子文档
+        Map<String, String> address1 = new HashMap<String, String>();
         address1.put("aCode", "0000");
         address1.put("add", "xxx000");
         doc1.append("address", address1);
-        Map<String, Object> favorites1 = new HashMap<String, Object>();        //添加“favorites”子文档，其中两个属性是数组
+        //添加“favorites”子文档，其中两个属性是数组
+        Map<String, Object> favorites1 = new HashMap<String, Object>();
         favorites1.put("movies", Arrays.asList("爱死机", "光环"));
         favorites1.put("cites", Arrays.asList("北京", "南京"));
         doc1.append("favorites", favorites1);
@@ -64,7 +77,7 @@ public class QuickStartJavaDocTest {
         doc2.append("username", "yan");
         doc2.append("country", "China");
         doc2.append("age", 30);
-        doc2.append("lenght", 185.75f);
+        doc2.append("length", 185.75f);
         doc2.append("salary", new BigDecimal("38888.22"));
         Map<String, String> address2 = new HashMap<>();
         address2.put("aCode", "411000");
@@ -79,7 +92,7 @@ public class QuickStartJavaDocTest {
         doc3.append("username", "mic");
         doc3.append("country", "USA");
         doc3.append("age", 60);
-        doc3.append("lenght", 180.75f);
+        doc3.append("length", 180.75f);
         doc3.append("salary", new BigDecimal("3008888.22"));
         Map<String, String> address3 = new HashMap<>();
         address3.put("aCode", "411000");
@@ -204,17 +217,17 @@ public class QuickStartJavaDocTest {
     @Test
     public void testTransaction() {
 //		begin
-//		update  users  set lenght= lenght-1  where username = ‘james’
-//		update  users  set lenght= lenght+1  where username = ‘lison’
+//		update  users  set length= length-1  where username = ‘james’
+//		update  users  set length= length+1  where username = ‘lison’
 //		commit
         ClientSession clientSession = client.startSession();
         clientSession.startTransaction();
         Bson eq = eq("username", "james");
-        Bson inc = inc("lenght", -1);
+        Bson inc = inc("length", -1);
         doc.updateOne(clientSession, eq, inc);
 
         Bson eq2 = eq("username", "lison");
-        Bson inc2 = inc("lenght", 1);
+        Bson inc2 = inc("length", 1);
 
         doc.updateOne(clientSession, eq2, inc2);
 
