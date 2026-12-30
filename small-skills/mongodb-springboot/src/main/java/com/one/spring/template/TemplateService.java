@@ -23,8 +23,6 @@ public class TemplateService {
     @Autowired
     private MongoTemplate mongoTemplate;
 
-
-
     /**
      * 保存一个评论
      * @param comment
@@ -56,7 +54,6 @@ public class TemplateService {
 
     /**
      * 查询所有评论
-     * @return
      */
     public List<Comment> findCommentList(){
         //调用dao
@@ -65,8 +62,7 @@ public class TemplateService {
 
     /**
      * 根据id查询评论
-     * @param id
-     * @return
+     * @param id 文档ID
      */
     public Comment findCommentById(String id){
         //调用dao
@@ -87,10 +83,4 @@ public class TemplateService {
         update.inc("likenum");
         mongoTemplate.updateFirst(query,update,Comment.class);
     }
-
-
-
-
-
-
 }

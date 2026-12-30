@@ -16,6 +16,9 @@ import java.util.List;
 @Repository("commentDao")
 public class CommentDaoImpl implements CommentDao {
 
+    /**
+     * 注入 mongoTemplate 来进行文档操作
+     */
     @Autowired
     private MongoTemplate mongoTemplate;
 
