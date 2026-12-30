@@ -1,7 +1,6 @@
-package com.one.comment.controller;
+package com.one.spring.controller;
 
-import com.one.comment.entity.Comment;
-import com.one.comment.service.CommentService;
+import com.one.spring.service.CommentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -9,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import java.text.SimpleDateFormat;
+import com.one.spring.entity.Comment;
 import java.util.Date;
 import java.util.List;
 
@@ -27,11 +27,11 @@ public class CommentController {
         //这里模拟页面信息
         Date date = new Date();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy年MM月dd日 HH:mm:ss");
-        comment.setCreatedatetime(sdf.format(date));
+//        comment.setCreatedatetime(sdf.format(date));
         comment.setArticleid("119");
         comment.setState(1);
         comment.setLikenum(1);
-        comment.setNickname("lijin");
+        comment.setNickName("lijin");
         comment.setReplynum(1);
         commentService.insert(comment);
         return "redirect:/list";

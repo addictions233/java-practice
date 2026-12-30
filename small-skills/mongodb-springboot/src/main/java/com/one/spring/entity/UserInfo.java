@@ -1,4 +1,4 @@
-package com.one.mongo.entity;
+package com.one.spring.entity;
 
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;

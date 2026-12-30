@@ -1,8 +1,8 @@
-package com.one.mongo.service;
+package com.one.spring.template;
 
 
-import com.one.mongo.dao.Comment;
-import com.one.mongo.dao.CommentRepository;
+import com.one.spring.entity.Comment;
+import com.one.spring.dao.CommentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

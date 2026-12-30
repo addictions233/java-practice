@@ -1,29 +1,23 @@
-package com.one;
+package com.one.mongo;
 
 
 import static com.mongodb.client.model.Updates.*;
 import static com.mongodb.client.model.Filters.*;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import java.util.function.Consumer;
 
-import com.one.mongo.entity.Address;
-import com.one.mongo.entity.Favorites;
-import com.one.mongo.entity.User;
-import org.bson.codecs.configuration.CodecRegistries;
-import org.bson.codecs.configuration.CodecRegistry;
-import org.bson.codecs.pojo.PojoCodecProvider;
+import com.mongodb.client.MongoClient;
+import com.one.mongo.client.MongoClientUtil;
+import com.one.spring.entity.Address;
+import com.one.spring.entity.Favorites;
+import com.one.spring.entity.User;
 import org.bson.conversions.Bson;
 import org.junit.Before;
 import org.junit.Test;
 
 
-import com.mongodb.MongoClient;
-import com.mongodb.MongoClientOptions;
-import com.mongodb.ServerAddress;
 import com.mongodb.client.FindIterable;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
@@ -39,33 +33,15 @@ public class QuickStartJavaPojoTest {
     private MongoClient client;
 
     @Before
-    public void init(){
-        //编解码器的list
-        List<CodecRegistry> codecResgistes = new ArrayList<>();
-        //list加入默认的编解码器集合
-        codecResgistes.add(MongoClient.getDefaultCodecRegistry());
-        //生成一个pojo的编解码器
-        CodecRegistry pojoCodecRegistry = CodecRegistries.
-                fromProviders(PojoCodecProvider.builder().automatic(true).build());
-        //list加入pojo的编解码器
-        codecResgistes.add(pojoCodecRegistry);
-        //通过编解码器的list生成编解码器注册中心
-        CodecRegistry registry = CodecRegistries.fromRegistries(codecResgistes);
-        //把编解码器注册中心放入MongoClientOptions
-        //MongoClientOptions相当于连接池的配置信息
-        MongoClientOptions build = MongoClientOptions.builder().codecRegistry(registry).build();
-
-        ServerAddress serverAddress = new ServerAddress("127.0.0.1", 27017);
-
-        client = new MongoClient(serverAddress, build);
-        db =client.getDatabase("lijin");
-        doc = db.getCollection("users",User.class);
+    public void init() {
+        client = MongoClientUtil.getClient();
+        db = client.getDatabase("lijin");
+        doc = db.getCollection("users", User.class);
     }
 
 
-
     @Test
-    public void insertDemo(){
+    public void insertDemo() {
         User user1 = new User();
         user1.setUsername("lijin");
         user1.setCountry("China");
@@ -118,7 +94,7 @@ public class QuickStartJavaPojoTest {
 
 
         //使用insertMany插入多条数据
-        doc.insertMany(Arrays.asList(user1,user2,user3));
+        doc.insertMany(Arrays.asList(user1, user2, user3));
 
     }
 
@@ -134,6 +110,7 @@ public class QuickStartJavaPojoTest {
         FindIterable<User> find = doc.find();
         find.forEach(printDocument);
     }
+
     //查询出文档集合中的记录（过滤1）
     @Test
     public void testFindFilter1() {

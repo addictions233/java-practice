@@ -1,4 +1,4 @@
-package com.one.mongo.entity;
+package com.one.spring.entity;
 
 import java.math.BigDecimal;
 

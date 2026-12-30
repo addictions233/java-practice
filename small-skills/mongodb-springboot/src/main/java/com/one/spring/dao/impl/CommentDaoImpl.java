@@ -1,9 +1,9 @@
-package com.one.comment.dao.impl;
+package com.one.spring.dao.impl;
 
 
 
-import com.one.comment.dao.CommentDao;
-import com.one.comment.entity.Comment;
+import com.one.spring.dao.CommentDao;
+import com.one.spring.entity.Comment;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -29,7 +29,7 @@ public class CommentDaoImpl implements CommentDao {
 
     @Override
     public void update(Comment comment) {
-       Criteria criteria = Criteria.where("_id").is(comment.get_id());
+       Criteria criteria = Criteria.where("_id").is(comment.getId());
        Query query = new Query(criteria);
         Update update = Update.update("content",comment.getContent());
         mongoTemplate.updateMulti(query,update,Comment.class);

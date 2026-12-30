@@ -1,33 +1,28 @@
-package com.one;
+package com.one.mongo;
 
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
-import com.jayway.jsonpath.Criteria;
 import com.mongodb.client.ClientSession;
-import net.minidev.json.JSONObject;
+import com.mongodb.client.FindIterable;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.MongoDatabase;
+import com.one.mongo.client.MongoClientUtil;
 import org.bson.Document;
 import org.bson.conversions.Bson;
 import org.junit.Before;
 import org.junit.Test;
 
 
-import com.mongodb.MongoClient;
-import com.mongodb.client.FindIterable;
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.result.DeleteResult;
 import com.mongodb.client.result.UpdateResult;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.aggregation.Aggregation;
-import org.springframework.data.mongodb.core.aggregation.AggregationResults;
 
 import static com.mongodb.client.model.Updates.*;
 import static com.mongodb.client.model.Filters.*;
@@ -48,9 +43,7 @@ public class QuickStartJavaDocTest {
 
     @Before
     public void init() {
-        client = new MongoClient("127.0.0.1", 27017);
-        db = client.getDatabase("lijin");
-        doc = db.getCollection("users");
+        client = MongoClientUtil.getClient();
     }
 
     //三条数据
