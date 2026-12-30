@@ -6,11 +6,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 /**
- * 直接继承 MongoRepository类来操作文档
+ * 直接继承 MongoRepository类来操作文档: 适合简单 CRUD 与固定查询
  * @author one
  */
 public interface CommentRepository extends MongoRepository<Comment,String> {
 
-    Page<Comment> findByParentid(String parentid, Pageable pageable);
+    Page<Comment> findCommentsByParentId(String parentId, Pageable pageable);
 
 }

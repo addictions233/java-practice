@@ -78,11 +78,13 @@ public class QuickStartSpringPojoTest {
         template.insertAll(Arrays.asList(user,user1));
     }
 
-    //查
+    /**
+     * 复杂统计分析（Aggregation 聚合管道）
+     */
     @Test
     public void testFindAll222() {
         String userId = "1001";
-
+        // 构建 Aggregation 聚合管道
         Aggregation agg = Aggregation.newAggregation(
                 Aggregation.project("begin", "end", "userId", "distance"),
                 Aggregation.match(Criteria.where("userId").is(userId)),

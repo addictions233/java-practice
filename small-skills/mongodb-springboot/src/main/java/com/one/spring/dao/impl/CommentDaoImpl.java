@@ -17,7 +17,7 @@ import java.util.List;
 public class CommentDaoImpl implements CommentDao {
 
     /**
-     * 注入 mongoTemplate 来进行文档操作
+     * 注入 mongoTemplate 来进行文档操作: 适合 复杂动态查询、聚合管道与局部更新
      */
     @Autowired
     private MongoTemplate mongoTemplate;

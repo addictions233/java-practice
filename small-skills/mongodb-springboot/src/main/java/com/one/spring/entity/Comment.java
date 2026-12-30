@@ -16,12 +16,12 @@ import java.util.Date;
  */
 //@Document(collection="mongodb 对应 collection 名")
 @Data
-@Document(collection="comment")
-//复合索引
-@CompoundIndex( def = "{'nickname': 1, 'createdatetime': 1}")
+@Document(collection="comment") // 显式指定集合名，避免类名重构导致集合名变化
+@CompoundIndex( def = "{'nickname': 1, 'createdatetime': 1}") //复合索引
 public class Comment implements Serializable {
     /**
      * 主键标识，自动对应mongodb的主键字段"_id"
+     * 业务层用 String 接收，底层自动映射为 ObjectId（最通用）
      */
     private String id;
 
@@ -51,6 +51,7 @@ public class Comment implements Serializable {
 
     /**
      * 评论的日期时间
+     * 底层 BSON Date 永远存 UTC 时间戳，Java 实体推荐用 Instant 或 LocalDateTime（UTC 存储）（无时区歧义），避免不同服务器时区引发混乱
      */
     private LocalDateTime createdatetime;
 
@@ -72,7 +73,7 @@ public class Comment implements Serializable {
     /**
      * 上级ID
      */
-    private String parentid;
+    private String parentId;
 
     /**
      * 文章ID
