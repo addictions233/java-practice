@@ -13,6 +13,9 @@ import org.bson.codecs.pojo.PojoCodecProvider;
 
 import java.util.concurrent.TimeUnit;
 
+/**
+ * 构造 mongo 客户端的工具类
+ */
 public final class MongoClientUtil {
 
     // 实际项目中建议从配置文件或环境变量读取
@@ -28,41 +31,6 @@ public final class MongoClientUtil {
      */
     private static class Holder {
         private static final MongoClient INSTANCE = createClient(DEFAULT_URI);
-    }
-
-    /**
-     * 获取全局唯一的 MongoClient 实例
-     */
-    public static MongoClient getClient() {
-        return Holder.INSTANCE;
-    }
-
-    /**
-     * 获取默认数据库实例
-     */
-    public static MongoDatabase getDatabase() {
-        return getClient().getDatabase(DEFAULT_DATABASE);
-    }
-
-    /**
-     * 获取指定名称的数据库实例
-     */
-    public static MongoDatabase getDatabase(String databaseName) {
-        return getClient().getDatabase(databaseName);
-    }
-
-    /**
-     * 获取默认数据库下的 Document 集合
-     */
-    public static MongoCollection<Document> getCollection(String collectionName) {
-        return getDatabase().getCollection(collectionName);
-    }
-
-    /**
-     * 获取默认数据库下的 POJO 映射集合（支持直接读写 Java Bean）
-     */
-    public static <T> MongoCollection<T> getCollection(String collectionName, Class<T> clazz) {
-        return getDatabase().getCollection(collectionName, clazz);
     }
 
     /**
@@ -99,5 +67,40 @@ public final class MongoClientUtil {
         }, "mongo-client-shutdown-hook"));
 
         return client;
+    }
+
+    /**
+     * 获取全局唯一的 MongoClient 实例
+     */
+    public static MongoClient getClient() {
+        return Holder.INSTANCE;
+    }
+
+    /**
+     * 获取默认数据库实例
+     */
+    public static MongoDatabase getDatabase() {
+        return getClient().getDatabase(DEFAULT_DATABASE);
+    }
+
+    /**
+     * 获取指定名称的数据库实例
+     */
+    public static MongoDatabase getDatabase(String databaseName) {
+        return getClient().getDatabase(databaseName);
+    }
+
+    /**
+     * 获取默认数据库下的 Document 集合
+     */
+    public static MongoCollection<Document> getCollection(String collectionName) {
+        return getDatabase().getCollection(collectionName);
+    }
+
+    /**
+     * 获取默认数据库下的 POJO 映射集合（支持直接读写 Java Bean）
+     */
+    public static <T> MongoCollection<T> getCollection(String collectionName, Class<T> clazz) {
+        return getDatabase().getCollection(collectionName, clazz);
     }
 }

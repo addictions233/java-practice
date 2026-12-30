@@ -10,9 +10,9 @@ import java.util.function.Consumer;
 
 import com.mongodb.client.MongoClient;
 import com.one.mongo.client.MongoClientUtil;
-import com.one.spring.entity.Address;
-import com.one.spring.entity.Favorites;
-import com.one.spring.entity.User;
+import com.one.mongo.entity.Address;
+import com.one.mongo.entity.Favorites;
+import com.one.mongo.entity.User;
 import org.bson.conversions.Bson;
 import org.junit.Before;
 import org.junit.Test;
@@ -24,11 +24,25 @@ import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.result.DeleteResult;
 import com.mongodb.client.result.UpdateResult;
 
-//原生java驱动 Pojo的操作方式
+/**
+ * 使用 mongo 客户端进行 Pojo的操作方式
+ */
 public class QuickStartJavaPojoTest {
-    private MongoDatabase db;
-    private MongoCollection<User> doc;
+    /**
+     * 客户端
+     */
     private MongoClient client;
+
+    /**
+     * 数据库
+     */
+    private MongoDatabase db;
+
+    /**
+     * 文档对应的 POJO, 泛型变成了 POJO 对象
+     */
+    private MongoCollection<User> doc;
+
 
     @Before
     public void init() {
@@ -44,12 +58,12 @@ public class QuickStartJavaPojoTest {
         user1.setUsername("lijin");
         user1.setCountry("China");
         user1.setAge(36);
-        user1.setLenght(178.75f);
+        user1.setLength(178.75f);
         user1.setSalary(new BigDecimal("16565.22"));
 
         //添加“address”子文档
         Address address1 = new Address();
-        address1.setaCode("0000");
+        address1.setACode("0000");
         address1.setAdd("xxx000");
         user1.setAddress(address1);
 
@@ -64,10 +78,10 @@ public class QuickStartJavaPojoTest {
         user2.setUsername("yan");
         user2.setCountry("China");
         user2.setAge(30);
-        user2.setLenght(185.75f);
+        user2.setLength(185.75f);
         user2.setSalary(new BigDecimal("38888.22"));
         Address address2 = new Address();
-        address2.setaCode("411000");
+        address2.setACode("411000");
         address2.setAdd("我的地址2");
         user2.setAddress(address2);
         Favorites favorites2 = new Favorites();
@@ -79,10 +93,10 @@ public class QuickStartJavaPojoTest {
         user3.setUsername("mic");
         user3.setCountry("USA");
         user3.setAge(60);
-        user3.setLenght(180.75f);
+        user3.setLength(180.75f);
         user3.setSalary(new BigDecimal("3008888.22"));
         Address address3 = new Address();
-        address3.setaCode("411000");
+        address3.setACode("411000");
         address3.setAdd("我的地址3");
         user3.setAddress(address3);
         Favorites favorites3 = new Favorites();
@@ -96,7 +110,9 @@ public class QuickStartJavaPojoTest {
 
     }
 
-    //查询出文档集合中所有记录  select * from  table
+    /**
+     * 查询出文档集合中所有记录  select * from  table
+     */
     @Test
     public void testFindAll() {
         Consumer<User> printDocument = new Consumer<User>() {

@@ -15,10 +15,11 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class CommentService {
+public class TemplateService {
 
     @Autowired
     private CommentRepository commentRepository;
+
     @Autowired
     private MongoTemplate mongoTemplate;
 

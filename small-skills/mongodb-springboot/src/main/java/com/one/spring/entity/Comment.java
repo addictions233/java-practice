@@ -1,7 +1,6 @@
 package com.one.spring.entity;
 
 import lombok.Data;
-import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -22,9 +21,11 @@ import java.util.Date;
 public class Comment implements Serializable {
     //主键标识，自动对应mongodb的主键字段"_id"
     private String id;//主键
+
     //该属性对应mongodb的字段的名字，如果一致，则无需该注解
     @Field("content")
     private String content;//评论内容
+
     private Date publishtime;//发布日期
     //添加了一个单字段的索引
     @Indexed
@@ -32,7 +33,7 @@ public class Comment implements Serializable {
 
     private String name;//昵称
 
-    private String nickName;
+    private String nickname;
     private LocalDateTime createdatetime;//评论的日期时间
     private Integer likenum;//点赞数
     private Integer replynum;//回复数

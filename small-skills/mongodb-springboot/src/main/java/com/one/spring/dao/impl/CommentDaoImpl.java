@@ -15,8 +15,10 @@ import java.util.List;
 
 @Repository("commentDao")
 public class CommentDaoImpl implements CommentDao {
+
     @Autowired
     private MongoTemplate mongoTemplate;
+
     @Override
     public List<Comment> findAll() {
         return mongoTemplate.findAll(Comment.class);

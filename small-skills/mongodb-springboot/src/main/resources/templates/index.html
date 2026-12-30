@@ -58,7 +58,7 @@
     <div th:text="${comment.articleid}" style="display: none"></div>
     <div th:text="${comment.userid}" style="display: none"></div>
     <div style="border:3px solid black; width:400px">
-        <p> 留言人：<span th:text="${comment.nickName}"></span> 留言时间：<span
+        <p> 留言人：<span th:text="${comment.getNickname}"></span> 留言时间：<span
                 th:text="${comment.createdatetime}"></span></p>
         <div th:text="${comment.content}"></div>
         点赞人数<span th:text="${comment.likenum}"></span>
@@ -80,7 +80,7 @@
                 </div>
                 <hr>
                 <div id="show" style="display: none;text-indent: 4em">
-                    <p>回复人：<span th:text="${comment.nickName}"></span> 回复时间：<span
+                    <p>回复人：<span th:text="${comment.getNickname}"></span> 回复时间：<span
                             th:text="${comment.createdatetime}"></span></p>
                     <div th:text="${comment.content}"></div>
                     <button>

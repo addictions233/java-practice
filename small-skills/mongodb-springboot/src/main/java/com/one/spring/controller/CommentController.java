@@ -14,8 +14,10 @@ import java.util.List;
 
 @Controller
 public class CommentController {
+
     @Autowired
     private CommentService commentService;
+
     @GetMapping("/list")
     public String findAll(Model model){
         List<Comment> all = commentService.findAll();
@@ -31,7 +33,7 @@ public class CommentController {
         comment.setArticleid("119");
         comment.setState(1);
         comment.setLikenum(1);
-        comment.setNickName("lijin");
+        comment.setNickname("lijin");
         comment.setReplynum(1);
         commentService.insert(comment);
         return "redirect:/list";

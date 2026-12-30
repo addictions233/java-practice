@@ -10,27 +10,33 @@ import java.util.List;
 
 import javax.annotation.Resource;
 
-import com.one.spring.entity.Address;
-import com.one.spring.entity.Favorites;
-import com.one.spring.entity.User;
+import com.one.mongo.entity.Address;
+import com.one.mongo.entity.Favorites;
+import com.one.mongo.entity.User;
 import com.mongodb.client.result.DeleteResult;
 import com.mongodb.client.result.UpdateResult;
+import org.bson.Document;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.aggregation.Aggregation;
+import org.springframework.data.mongodb.core.aggregation.AggregationResults;
 import org.springframework.test.context.junit4.SpringRunner;
-import org.springframework.data.mongodb.core.MongoOperations;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 
-//spring Pojo的操作方式
+/**
+ * spring data mongo 进行 Pojo的操作方式
+ */
 @RunWith(SpringRunner.class)
 @SpringBootTest
 public class QuickStartSpringPojoTest {
 
     @Resource
-    private MongoOperations tempelate;
+    private MongoTemplate template;
 
     @Test
     public void insertDemo(){
@@ -38,12 +44,12 @@ public class QuickStartSpringPojoTest {
         user.setUsername("cang");
         user.setCountry("USA");
         user.setAge(20);
-        user.setLenght(1.77f);
+        user.setLength(1.77f);
         user.setSalary(new BigDecimal("6265.22"));
 
         //添加“address”子文档
         Address address1 = new Address();
-        address1.setaCode("411222");
+        address1.setACode("411222");
         address1.setAdd("sdfsdf");
         user.setAddress(address1);
 
@@ -58,10 +64,10 @@ public class QuickStartSpringPojoTest {
         user1.setUsername("chen");
         user1.setCountry("China");
         user1.setAge(30);
-        user1.setLenght(1.77f);
+        user1.setLength(1.77f);
         user1.setSalary(new BigDecimal("6885.22"));
         Address address2 = new Address();
-        address2.setaCode("411000");
+        address2.setACode("411000");
         address2.setAdd("我的地址2");
         user1.setAddress(address2);
         Favorites favorites2 = new Favorites();
@@ -69,7 +75,27 @@ public class QuickStartSpringPojoTest {
         favorites2.setMovies(Arrays.asList("东游记","一路向东"));
         user1.setFavorites(favorites2);
 
-        tempelate.insertAll(Arrays.asList(user,user1));
+        template.insertAll(Arrays.asList(user,user1));
+    }
+
+    //查
+    @Test
+    public void testFindAll222() {
+        String userId = "1001";
+
+        Aggregation agg = Aggregation.newAggregation(
+                Aggregation.project("begin", "end", "userId", "distance"),
+                Aggregation.match(Criteria.where("userId").is(userId)),
+                Aggregation.group("userId").sum("distance").as("distance"),
+                Aggregation.sort(Sort.Direction.DESC, "distance"),
+                Aggregation.project("distance").and("_id").as("userId")
+        );
+
+        AggregationResults<Document> results = template.aggregate(
+                agg, "collectionName", Document.class);
+
+        List<Document> mappedResults = results.getMappedResults();
+        mappedResults.forEach(System.out::println);
     }
 
     @Test
@@ -78,7 +104,7 @@ public class QuickStartSpringPojoTest {
         //select * from users  where favorites.cites has "东莞"、"东京"
         //db.users.find({ "favorites.cites" : { "$all" : [ "东莞" , "东京"]}})
         Criteria all = where("favorites.cites").all(Arrays.asList("东莞","东京"));
-        List<User> find = tempelate.find(query(all), User.class);
+        List<User> find = template.find(query(all), User.class);
         System.out.println(find.size());
         for (User user : find) {
             System.out.println(user.toString());
@@ -90,16 +116,16 @@ public class QuickStartSpringPojoTest {
         String regexStr = ".*c.*";
         //username like '%s%'
         Criteria regex = where("username").regex(regexStr);
-        //contry= EngLish
+        // country= English
         Criteria or1 = where("country").is("English");
-        //contry= USA
+        // country= USA
         Criteria or2 = where("country").is("USA");
 
         Criteria or = new Criteria().orOperator(or1,or2);
 
         Query query = query(new Criteria().andOperator(regex,or));
 
-        List<User> find2 = tempelate.find(query, User.class);
+        List<User> find2 = template.find(query, User.class);
 
         System.out.println(find2.size());
         for (User user : find2) {
@@ -114,14 +140,14 @@ public class QuickStartSpringPojoTest {
         //db.users.updateMany({ "username" : "lison"},{ "$set" : { "age" : 6}},true)
         Query query = query(where("username").is("lison"));
         Update update = update("age", 6);
-        UpdateResult updateFirst = tempelate.updateMulti(query, update, User.class);
+        UpdateResult updateFirst = template.updateMulti(query, update, User.class);
         System.out.println(updateFirst.getModifiedCount());
 
         //update users  set favorites.movies add "小电影2 ", "小电影3" where favorites.cites  has "东莞"
         //db.users.updateMany({ "favorites.cites" : "东莞"}, { "$addToSet" : { "favorites.movies" : { "$each" : [ "小电影2 " , "小电影3"]}}},true)
         query = query(where("favorites.cites").is("东莞"));
         update = new Update().addToSet("favorites.movies").each("小电影2 ", "小电影3");
-        UpdateResult updateMulti = tempelate.updateMulti(query, update, User.class);
+        UpdateResult updateMulti = template.updateMulti(query, update, User.class);
         System.out.println("--------------------->"+updateMulti.getModifiedCount());
     }
 
@@ -131,13 +157,13 @@ public class QuickStartSpringPojoTest {
         //delete from users where username = ‘lison’
         //db.users.deleteMany({ "username" : "lison"} )
         Query query = query(where("username").is("lison"));
-        DeleteResult remove = tempelate.remove(query, User.class);
+        DeleteResult remove = template.remove(query, User.class);
         System.out.println("--------------------->"+remove.getDeletedCount());
 
         //delete from users where age >8 and age <25
         //db.users.deleteMany({"$and" : [ {"age" : {"$gt": 8}} , {"age" : {"$lt" : 25}}]})
         query = query(new Criteria().andOperator(where("age").gt(8),where("age").lt(25)));
-        DeleteResult remove2 = tempelate.remove(query, User.class);
+        DeleteResult remove2 = template.remove(query, User.class);
         System.out.println("--------------------->"+remove2.getDeletedCount());
     }
 
