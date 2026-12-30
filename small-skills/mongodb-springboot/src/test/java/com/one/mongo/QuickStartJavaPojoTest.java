@@ -23,10 +23,8 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.result.DeleteResult;
 import com.mongodb.client.result.UpdateResult;
-import org.springframework.boot.test.context.SpringBootTest;
 
 //原生java驱动 Pojo的操作方式
-@SpringBootTest
 public class QuickStartJavaPojoTest {
     private MongoDatabase db;
     private MongoCollection<User> doc;
@@ -35,7 +33,7 @@ public class QuickStartJavaPojoTest {
     @Before
     public void init() {
         client = MongoClientUtil.getClient();
-        db = client.getDatabase("lijin");
+        db = client.getDatabase("test");
         doc = db.getCollection("users", User.class);
     }
 

@@ -20,16 +20,12 @@ import org.junit.Test;
 
 import com.mongodb.client.result.DeleteResult;
 import com.mongodb.client.result.UpdateResult;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.data.mongodb.core.MongoTemplate;
 
 import static com.mongodb.client.model.Updates.*;
 import static com.mongodb.client.model.Filters.*;
 import static com.mongodb.client.model.Updates.addEachToSet;
 
 //原生java驱动 document的操作方式
-@SpringBootTest
 public class QuickStartJavaDocTest {
     //数据库
     private MongoDatabase db;
@@ -38,12 +34,12 @@ public class QuickStartJavaDocTest {
     //连接客户端（内置连接池）
     private MongoClient client;
 
-    @Autowired
-    private MongoTemplate mongoTemplate;
 
     @Before
     public void init() {
         client = MongoClientUtil.getClient();
+        db = client.getDatabase("lijin");
+        doc = db.getCollection("users");
     }
 
     //三条数据

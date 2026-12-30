@@ -20,7 +20,8 @@ public class MongoSyncDemo {
 
     public static void main(String[] args) {
         // 1. 连接字符串（带账号密码及 authSource 示例）
-        String uri = "mongodb://root:123456@127.0.0.1:27017/test_db?authSource=admin";
+        String uri = System.getenv().getOrDefault(
+                "MONGODB_URI", "mongodb://127.0.0.1:27017/test_db");
 
         // 2. 配置连接池与超时参数（生产环境推荐显式配置）
         MongoClientSettings settings = MongoClientSettings.builder()

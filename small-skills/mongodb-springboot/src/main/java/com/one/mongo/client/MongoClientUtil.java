@@ -16,7 +16,8 @@ import java.util.concurrent.TimeUnit;
 public final class MongoClientUtil {
 
     // 实际项目中建议从配置文件或环境变量读取
-    private static final String DEFAULT_URI = "mongodb://root:123456@127.0.0.1:27017/test_db?authSource=admin";
+    private static final String DEFAULT_URI = System.getenv().getOrDefault(
+            "MONGODB_URI", "mongodb://127.0.0.1:27017/test_db");
     private static final String DEFAULT_DATABASE = "test_db";
 
     private MongoClientUtil() {
