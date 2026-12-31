@@ -49,7 +49,7 @@ public class ShardingJDBCDemo {
         //打开日志输出 4.x版本是sql.show，5.x版本变成了sql-show
         properties.setProperty("sql-show", "true");
         //K1 创建ShardingSphere的数据源 ShardingDataSource
-        DataSource dataSource = ShardingSphereDataSourceFactory.createDataSource(dataSourceMap,Collections.singleton(shardingRuleConfig), properties);
+        DataSource dataSource = ShardingSphereDataSourceFactory.createDataSource(dataSourceMap, Collections.singleton(shardingRuleConfig), properties);
 
         //-------------测试部分-----------------//
         ShardingJDBCDemo test = new ShardingJDBCDemo();
@@ -63,7 +63,7 @@ public class ShardingJDBCDemo {
         test.querycourse(dataSource);
     }
 
-    private static ShardingRuleConfiguration createRuleConfig(){
+    private static ShardingRuleConfiguration createRuleConfig() {
         ShardingRuleConfiguration result = new ShardingRuleConfiguration();
         //spring.shardingsphere.rules.sharding.tables.course.actual-data-nodes=m$->{0..1}.course_$->{1..2}
         ShardingTableRuleConfiguration courseTableRuleConfig = new ShardingTableRuleConfiguration("course",
@@ -75,23 +75,23 @@ public class ShardingJDBCDemo {
         result.getKeyGenerators().put("alg_snowflake", new AlgorithmConfiguration("SNOWFLAKE", snowflakeprop));
         //spring.shardingsphere.rules.sharding.tables.course.key-generate-strategy.column=cid
         //spring.shardingsphere.rules.sharding.tables.course.key-generate-strategy.key-generator-name=alg_snowflake
-        courseTableRuleConfig.setKeyGenerateStrategy(new KeyGenerateStrategyConfiguration("cid","alg_snowflake"));
+        courseTableRuleConfig.setKeyGenerateStrategy(new KeyGenerateStrategyConfiguration("cid", "alg_snowflake"));
         //spring.shardingsphere.rules.sharding.tables.course.database-strategy.standard.sharding-column=cid
         //spring.shardingsphere.rules.sharding.tables.course.database-strategy.standard.sharding-algorithm-name=course_db_alg
-        courseTableRuleConfig.setDatabaseShardingStrategy(new StandardShardingStrategyConfiguration("cid","course_db_alg"));
+        courseTableRuleConfig.setDatabaseShardingStrategy(new StandardShardingStrategyConfiguration("cid", "course_db_alg"));
         //spring.shardingsphere.rules.sharding.sharding-algorithms.course_db_alg.type=INLINE
         //spring.shardingsphere.rules.sharding.sharding-algorithms.course_db_alg.props.algorithm-expression=m$->{cid%2}
         Properties dbInlineProp = new Properties();
         dbInlineProp.setProperty("algorithm-expression", "m$->{cid%2}");
-        result.getShardingAlgorithms().put("course_db_alg",new AlgorithmConfiguration("INLINE",dbInlineProp));
+        result.getShardingAlgorithms().put("course_db_alg", new AlgorithmConfiguration("INLINE", dbInlineProp));
         //spring.shardingsphere.rules.sharding.tables.course.table-strategy.standard.sharding-column=cid
         //spring.shardingsphere.rules.sharding.tables.course.table-strategy.standard.sharding-algorithm-name=course_tbl_alg
-        courseTableRuleConfig.setTableShardingStrategy(new StandardShardingStrategyConfiguration("cid","course_tbl_alg"));
+        courseTableRuleConfig.setTableShardingStrategy(new StandardShardingStrategyConfiguration("cid", "course_tbl_alg"));
         //#spring.shardingsphere.rules.sharding.sharding-algorithms.course_tbl_alg.type=INLINE
         //#spring.shardingsphere.rules.sharding.sharding-algorithms.course_tbl_alg.props.algorithm-expression=course_$->{cid%2+1}
         Properties inlineProp = new Properties();
         inlineProp.setProperty("algorithm-expression", "course_$->{((cid+1)%4).intdiv(2)+1}");
-        result.getShardingAlgorithms().put("course_tbl_alg",new AlgorithmConfiguration("INLINE",inlineProp));
+        result.getShardingAlgorithms().put("course_tbl_alg", new AlgorithmConfiguration("INLINE", inlineProp));
 
         result.getTables().add(courseTableRuleConfig);
         return result;
@@ -128,18 +128,16 @@ public class ShardingJDBCDemo {
     }
 
     private void execute(final DataSource dataSource, final String sql) throws SQLException {
-        try (
-                Connection conn = dataSource.getConnection();
-                Statement statement = conn.createStatement()) {
+        try (Connection conn = dataSource.getConnection();
+             Statement statement = conn.createStatement()) {
             statement.execute(sql);
         }
     }
 
     private long executeAndGetGeneratedKey(final DataSource dataSource, final String sql) throws SQLException {
         long result = -1;
-        try (
-                Connection conn = dataSource.getConnection();
-                Statement statement = conn.createStatement()) {
+        try (Connection conn = dataSource.getConnection();
+             Statement statement = conn.createStatement()) {
             statement.executeUpdate(sql, Statement.RETURN_GENERATED_KEYS);
             ResultSet resultSet = statement.getGeneratedKeys();
             if (resultSet.next()) {
