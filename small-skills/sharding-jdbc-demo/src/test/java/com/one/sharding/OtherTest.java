@@ -16,7 +16,7 @@ import java.util.List;
 
 /**
  * 其他测试案例。主要包含主键生成算法、数据加密算法、广播表、绑定表
- * @auth roykingw
+ * @auth one
  */
 @SpringBootTest
 public class OtherTest {

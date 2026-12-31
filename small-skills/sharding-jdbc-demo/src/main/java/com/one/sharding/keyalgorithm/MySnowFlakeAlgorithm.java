@@ -1,4 +1,4 @@
-package com.one.sharding.algorithm;
+package com.one.sharding.keyalgorithm;
 
 import com.google.common.base.Preconditions;
 import org.apache.shardingsphere.infra.algorithm.core.context.AlgorithmSQLContext;

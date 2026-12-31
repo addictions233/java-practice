@@ -27,14 +27,14 @@ rules:
         actualDataNodes: m$->{0..1}.course_$->{1..2}
         # 配置分库策略
         databaseStrategy:
-          standard:
+          standard: # 可选值：STANDARD、COMPLEX、HINT
             # 使用的分片键为 cid
             shardingColumn: cid
             # 使用的分片算法名称
             shardingAlgorithmName: course_db_alg
         # 配置分表策略
         tableStrategy:
-          standard:
+          standard: # 可选值：STANDARD、COMPLEX、HINT
             # 使用的分片键为 cid
             shardingColumn: cid
             # 使用的分表算法名称
@@ -48,6 +48,7 @@ rules:
     shardingAlgorithms:
       # 定义上面使用的分库算法
       course_db_alg:
+        # 通过 Groovy 行表达式（Inline Expression）直接配置路由规则，无需编写 Java 代码的内置算法，
         type: INLINE
         props:
           # 必须配置 sharding-count，且数值需与实际分片数（库数或表数）一致
@@ -57,10 +58,16 @@ rules:
           allow-range-query-with-inline-sharding: true
       # 定义上面使用的分表算法
       course_tbl_alg:
+        # 通过 Groovy 行表达式（Inline Expression）直接配置路由规则，无需编写 Java 代码的内置算法
         type: INLINE
         props:
-          algorithm-expression: course_$->{cid % 2 + 1}
+          algorithm-expression: course_$->{cid % 2 + 1} # 可以使用字段 cid
           allow-range-query-with-inline-sharding: true
+      course_hint_inline:
+        type: HINT_INLINE
+        props:
+          # 重点：这里变量名固定写死为 value，不能写表字段名！
+          algorithm-expression: course_$->{value % 2} # 不能使用字段 cid
     keyGenerators:
       # 使用雪花算法生成主键ID
       alg_snowflake:

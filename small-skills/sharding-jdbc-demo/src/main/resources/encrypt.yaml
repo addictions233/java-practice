@@ -4,13 +4,13 @@ dataSources:
   m0:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
     driverClassName: com.mysql.cj.jdbc.Driver
-    standardJdbcUrl: jdbc:mysql://localhost:3306/sharding_db1?serverTimezone=UTC&useSSL=false
+    jdbcUrl: jdbc:mysql://localhost:3306/sharding_db1?serverTimezone=UTC&useSSL=false
     username: root
     password: root
   m1:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
     driverClassName: com.mysql.cj.jdbc.Driver
-    standardJdbcUrl: jdbc:mysql://localhost:3306/sharding_db2?serverTimezone=UTC&useSSL=false
+    jdbcUrl: jdbc:mysql://localhost:3306/sharding_db2?serverTimezone=UTC&useSSL=false
     username: root
     password: root
 
@@ -40,6 +40,7 @@ rules:
         props:
           algorithm-expression: user_$->{Math.abs(userid.hashCode()%4).intdiv(2)+1}
     keyGenerators:
+      # 使用 UUID 来生成主键ID
       user_keygen:
         type: UUID
   - !ENCRYPT
@@ -48,12 +49,16 @@ rules:
         columns:
           password:
             cipher:
+              # 指定密文列名称
               name: password_cipher
-              encryptorName: user_password_encry
+              # 指定加密算法
+              encryptorName: user_password_encrypt
     encryptors:
-      user_password_encry:
+      user_password_encrypt:
+        # AES 是对称加密
         type: AES
         props:
+          # 通过秘钥进行加解密
           aes-key-value: 123456
           digest-algorithm-name: SHA-1
 

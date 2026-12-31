@@ -59,6 +59,7 @@ CREATE TABLE `course_db`.`user_2`  (
 `sex` varchar(2) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT 'F or M',
 PRIMARY KEY (`userid`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+
 -- 用户信息表
 CREATE TABLE `course_db`.`user_course_info`  (
 `infoid` bigint(0) NOT NULL,
@@ -66,6 +67,7 @@ CREATE TABLE `course_db`.`user_course_info`  (
 `courseid` bigint(0) DEFAULT NULL,
 PRIMARY KEY (`infoid`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+
 -- 字典表
 CREATE TABLE `course_db`.`dict`  (
 `dictId` bigint(0) NOT NULL,

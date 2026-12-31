@@ -1,4 +1,4 @@
-package com.one.sharding.algorithm;
+package com.one.sharding.keyalgorithm;
 
 import org.apache.shardingsphere.infra.algorithm.core.context.AlgorithmSQLContext;
 import org.apache.shardingsphere.infra.algorithm.keygen.spi.KeyGenerateAlgorithm;

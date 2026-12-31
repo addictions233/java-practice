@@ -1,2 +1,2 @@
-com.one.sharding.algorithm.MyKeyGeneratorAlgorithm
-com.one.sharding.algorithm.MySnowFlakeAlgorithm
+com.one.sharding.keyalgorithm.MyKeyGeneratorAlgorithm
+com.one.sharding.keyalgorithm.MySnowFlakeAlgorithm

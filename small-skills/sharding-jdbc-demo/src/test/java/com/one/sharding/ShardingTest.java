@@ -110,7 +110,8 @@ public class ShardingTest {
      */
     @Test
     public void unsupportTest(){
-        //select * from course where mod(cid,2)=1
+        // select * from course where mod(cid,2)=1   对分片键进行函数计算,会导致全表查询
+        // 实际执行sql: select * from course_1 where MOD(cid,2)=1 UNION ALL select * from course_2 where MOD(cid,2)=1
         List<Course> res = courseMapper.unsupportSql();
         res.forEach(System.out::println);
     }
@@ -122,20 +123,24 @@ public class ShardingTest {
      */
     @Test
     public void queryCourseByHint(){
-        //强制只查course_1表
-        HintManager hintManager = HintManager.getInstance();
-        //注意这两个属性，dataSourceBaseShardingValue用于强制分库
-        // 强制查course_1表
+        // 强制只查course_1表
+        // HintManager实现了AutoCloseable接口，所以建议使用try-resource的方式，用完自动关闭。
+        try (HintManager hintManager = HintManager.getInstance()) {
+            // 注意这两个属性，dataSourceBaseShardingValue用于强制分库
+            // 强制查course_1表
 //        hintManager.setDatabaseShardingValue(1L);
-        // hintManager存在线程安全的问题,使用完需要close清空threadLocal
-        hintManager.addTableShardingValue("course","1");
-        //select * from course;
-        List<Course> courses = courseMapper.selectList(null);
-        courses.forEach(course -> System.out.println(course));
-        //线程安全，所有用完要注意关闭。
-        hintManager.close();
-        //hintManager关闭的主要作用是清除ThreadLocal，释放内存。HintManager实现了AutoCloseable接口，所以建议使用try-resource的方式，用完自动关闭。
-        //try(HintManager hintManager = HintManager.getInstance()){ xxxx }
+            // 设置逻辑表 course 对应的 实际表值
+            hintManager.addTableShardingValue("course","1");
+            // select * from course;
+            // 即使 SQL 无 WHERE 条件，也会直接路由到 course_1
+            List<Course> courses = courseMapper.selectList(null);
+            courses.forEach(System.out::println);
+
+            // Hint 业务代码调用方式（必须在执行 SQL 前设置，并在 try-with-resources 中自动清理线程上下文
+            // hintManager存在线程安全的问题,使用完需要close清空threadLocal
+            // hintManager.close();
+            // hintManager关闭的主要作用是清除ThreadLocal，释放内存。
+        }
     }
 
 
