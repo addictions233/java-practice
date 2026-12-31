@@ -16,6 +16,7 @@ import java.util.List;
 
 /**
  * 其他测试案例。主要包含主键生成算法、数据加密算法、广播表、绑定表
+ *
  * @auth one
  */
 @SpringBootTest
@@ -35,15 +36,15 @@ public class OtherTest {
      * 读写分离测试
      */
     @Test
-    public void addUser(){
-        for (int i = 0; i < 10; i++) {
+    public void addUser() {
+        for (int i = 10; i < 20; i++) {
             User user = new User();
 //            user.setUserid();
-            user.setUsername("user"+i);
-            user.setPassword("123qweasd");
+            user.setUsername("user" + i);
+            user.setPassword("password" + i);
             user.setUserstatus("NORMAL");
-            user.setAge(30+i);
-            user.setSex(i%2==0?"F":"M");
+            user.setAge(30 + i);
+            user.setSex(i % 2 == 0 ? "F" : "M");
 
             userMapper.insert(user);
         }
@@ -51,17 +52,17 @@ public class OtherTest {
 
     /**
      * 查询用户测试：
-     *  根据userid进行SQL路由
-     *  对password，会转为按照加密后的passowrd_cipher字段进行查询。
-     *  读写分离测试
+     * 根据userid进行SQL路由
+     * 对password，会转为按照加密后的password_cipher字段进行查询。
+     * 读写分离测试
      */
     @Test
     public void queryUser() {
         QueryWrapper<User> queryWrapper = new QueryWrapper<>();
 //        queryWrapper.eq("userid","1644954727911317506");
-        queryWrapper.eq("password","123qweasd");
+        queryWrapper.eq("password", "password5");
         List<User> users = userMapper.selectList(queryWrapper);
-        for(User user : users){
+        for (User user : users) {
             System.out.println(user);
         }
     }
@@ -102,24 +103,24 @@ public class OtherTest {
      * user表没有使用序列化生成器，后面的user_course_info表也就不能用序列化生成器。
      */
     @Test
-    public void addUserCourseInfo(){
+    public void addUserCourseInfo() {
         for (int i = 0; i < 10; i++) {
             String userId = NanoIdUtils.randomNanoId();
             User user = new User();
             user.setUserid(userId);
-            user.setUsername("user"+i);
+            user.setUsername("user" + i);
             user.setPassword("123qweasd");
             user.setUserstatus("NORMAL");
-            user.setAge(30+i);
-            user.setSex(i%2==0?"F":"M");
+            user.setAge(30 + i);
+            user.setSex(i % 2 == 0 ? "F" : "M");
 
-            System.out.println("userId:"+userMapper.insert(user));
+            System.out.println("userId:" + userMapper.insert(user));
             for (int j = 0; j < 5; j++) {
                 UserCourseInfo userCourseInfo = new UserCourseInfo();
-                userCourseInfo.setInfoid(System.currentTimeMillis()+j);
+                userCourseInfo.setInfoid(System.currentTimeMillis() + j);
                 userCourseInfo.setUserid(userId);
-                userCourseInfo.setCourseid(10000+j);
-                System.out.println("userCourseInfo Id:"+userCourseInfoMapper.insert(userCourseInfo));
+                userCourseInfo.setCourseid(10000 + j);
+                System.out.println("userCourseInfo Id:" + userCourseInfoMapper.insert(userCourseInfo));
             }
         }
     }
@@ -131,7 +132,7 @@ public class OtherTest {
      * 配置绑定表后，两张表的联合查询就可以按相同的分片键进行关联。就只需要查询两次了
      */
     @Test
-    public void queryUserCourseInfo(){
+    public void queryUserCourseInfo() {
         List<UserCourseInfo> userCourseInfos = userCourseInfoMapper.queryUserCourse();
         for (UserCourseInfo userCourseInfo : userCourseInfos) {
             System.out.println(userCourseInfo);

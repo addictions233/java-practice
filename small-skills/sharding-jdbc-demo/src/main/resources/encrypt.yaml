@@ -47,6 +47,7 @@ rules:
     tables:
       user:
         columns:
+          # 指定字段名称
           password:
             cipher:
               # 指定密文列名称
