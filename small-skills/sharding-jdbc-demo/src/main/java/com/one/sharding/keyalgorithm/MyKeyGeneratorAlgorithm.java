@@ -11,7 +11,8 @@ import java.util.Properties;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * @auth roykingw
+ * 自定义的主键生成算法, 需要在SPI中配置加载, 然后才能使用
+ * @author one
  */
 public class MyKeyGeneratorAlgorithm implements KeyGenerateAlgorithm {
 

@@ -14,7 +14,7 @@ import java.util.Properties;
 
 /**
  * 改进雪花算法，让他能够 %4 均匀分布。
- * @auth roykingw
+ * @author one
  */
 public final class MySnowFlakeAlgorithm implements KeyGenerateAlgorithm, ComputeNodeInstanceContextAware {
 

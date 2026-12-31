@@ -1,0 +1,44 @@
+databaseName: sharding_db
+
+dataSources:
+  ds_0:
+    url: jdbc:mysql://127.0.0.1:3306/sharding_db1?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+  ds_1:
+    url: jdbc:mysql://127.0.0.1:3306/sharding_db2?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+
+rules:
+  - !SHARDING
+    tables:
+      course:
+        actualDataNodes: ds_$->{0..1}.course_$->{1..2}
+        databaseStrategy:
+          standard:
+            shardingColumn: cid
+            shardingAlgorithmName: course_db_inline
+        tableStrategy:
+          standard:
+            shardingColumn: cid
+            shardingAlgorithmName: course_table_inline
+        keyGenerateStrategy:
+          column: cid
+          keyGeneratorName: course_snowflake
+    shardingAlgorithms:
+      course_db_inline:
+        type: INLINE
+        props:
+          algorithm-expression: ds_$->{cid % 2}
+          allow-range-query-with-inline-sharding: true
+      course_table_inline:
+        type: INLINE
+        props:
+          algorithm-expression: course_$->{cid % 2 + 1}
+          allow-range-query-with-inline-sharding: true
+    keyGenerators:
+      course_snowflake:
+        type: SNOWFLAKE
+        props:
+          worker-id: 1

@@ -1,1 +1,3 @@
 com.one.sharding.algorithm.MyComplexAlgorithm
+com.one.sharding.algorithm.MyHintShardingAlgorithm
+com.one.sharding.algorithm.MyStandardShardingAlgorithm
