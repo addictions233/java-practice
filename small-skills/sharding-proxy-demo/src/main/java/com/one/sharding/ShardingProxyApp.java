@@ -2,6 +2,10 @@ package com.one.sharding;
 
 import org.apache.shardingsphere.proxy.Bootstrap;
 
+/**
+ * 包装 sharding proxy 的启动类, 在idea中手动启动sharding proxy服务
+ * @author one
+ */
 public final class ShardingProxyApp {
 
     private ShardingProxyApp() {
