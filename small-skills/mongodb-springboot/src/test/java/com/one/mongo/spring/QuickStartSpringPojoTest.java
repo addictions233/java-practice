@@ -1,4 +1,4 @@
-package com.one.spring;
+package com.one.mongo.spring;
 
 import static org.springframework.data.mongodb.core.query.Criteria.where;
 import static org.springframework.data.mongodb.core.query.Query.query;
@@ -10,9 +10,9 @@ import java.util.List;
 
 import javax.annotation.Resource;
 
-import com.one.mongo.entity.Address;
-import com.one.mongo.entity.Favorites;
-import com.one.mongo.entity.User;
+import com.one.mongo.client.entity.Address;
+import com.one.mongo.client.entity.Favorites;
+import com.one.mongo.client.entity.User;
 import com.mongodb.client.result.DeleteResult;
 import com.mongodb.client.result.UpdateResult;
 import org.bson.Document;

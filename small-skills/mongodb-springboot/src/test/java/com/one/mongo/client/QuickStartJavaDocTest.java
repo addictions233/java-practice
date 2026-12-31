@@ -1,4 +1,4 @@
-package com.one.mongo;
+package com.one.mongo.client;
 
 import com.mongodb.client.*;
 import com.mongodb.client.model.Accumulators;

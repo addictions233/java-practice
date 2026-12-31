@@ -1,4 +1,4 @@
-package com.one.mongo;
+package com.one.mongo.client;
 
 
 import static com.mongodb.client.model.Updates.*;
@@ -10,9 +10,9 @@ import java.util.function.Consumer;
 
 import com.mongodb.client.MongoClient;
 import com.one.mongo.client.MongoClientUtil;
-import com.one.mongo.entity.Address;
-import com.one.mongo.entity.Favorites;
-import com.one.mongo.entity.User;
+import com.one.mongo.client.entity.Address;
+import com.one.mongo.client.entity.Favorites;
+import com.one.mongo.client.entity.User;
 import org.bson.conversions.Bson;
 import org.junit.Before;
 import org.junit.Test;

@@ -1,4 +1,4 @@
-package com.one.spring.entity;
+package com.one.mongo.spring.entity;
 
 import lombok.Data;
 import org.springframework.data.mongodb.core.index.CompoundIndex;

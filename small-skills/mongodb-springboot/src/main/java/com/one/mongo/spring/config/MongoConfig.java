@@ -1,4 +1,4 @@
-package com.one.spring.config;
+package com.one.mongo.spring.config;
 
 import org.bson.types.Decimal128;
 import org.springframework.context.annotation.Bean;

@@ -1,6 +1,6 @@
-package com.one.spring.repository;
+package com.one.mongo.spring.repository;
 
-import com.one.spring.entity.Comment;
+import com.one.mongo.spring.entity.Comment;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;

@@ -1,9 +1,9 @@
-package com.one.spring.dao.impl;
+package com.one.mongo.spring.dao.impl;
 
 
 
-import com.one.spring.dao.CommentDao;
-import com.one.spring.entity.Comment;
+import com.one.mongo.spring.dao.CommentDao;
+import com.one.mongo.spring.entity.Comment;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;

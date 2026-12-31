@@ -1,8 +1,8 @@
-package com.one.spring.service.impl;
+package com.one.mongo.spring.service.impl;
 
-import com.one.spring.dao.CommentDao;
-import com.one.spring.entity.Comment;
-import com.one.spring.service.CommentService;
+import com.one.mongo.spring.dao.CommentDao;
+import com.one.mongo.spring.service.CommentService;
+import com.one.mongo.spring.entity.Comment;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

@@ -1,6 +1,6 @@
-package com.one.spring.repository;
+package com.one.mongo.spring.repository;
 
-import com.one.mongo.entity.User;
+import com.one.mongo.client.entity.User;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 

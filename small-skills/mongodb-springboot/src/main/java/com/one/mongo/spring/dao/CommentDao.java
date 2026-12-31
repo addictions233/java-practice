@@ -1,7 +1,7 @@
-package com.one.spring.dao;
+package com.one.mongo.spring.dao;
 
 
-import com.one.spring.entity.Comment;
+import com.one.mongo.spring.entity.Comment;
 
 import java.util.List;
 

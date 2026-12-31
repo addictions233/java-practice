@@ -90,7 +90,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>com.one.spring.MongoApplication</mainClass>
+                    <mainClass>com.one.mongo.spring.MongoApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>

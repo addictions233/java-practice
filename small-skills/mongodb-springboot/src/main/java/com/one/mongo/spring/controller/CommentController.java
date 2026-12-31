@@ -1,6 +1,6 @@
-package com.one.spring.controller;
+package com.one.mongo.spring.controller;
 
-import com.one.spring.service.CommentService;
+import com.one.mongo.spring.service.CommentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import java.text.SimpleDateFormat;
-import com.one.spring.entity.Comment;
+import com.one.mongo.spring.entity.Comment;
 import java.util.Date;
 import java.util.List;
 
