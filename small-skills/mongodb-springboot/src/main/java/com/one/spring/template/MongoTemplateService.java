@@ -2,7 +2,7 @@ package com.one.spring.template;
 
 
 import com.one.spring.entity.Comment;
-import com.one.spring.dao.CommentRepository;
+import com.one.spring.repository.CommentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

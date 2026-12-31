@@ -1,4 +1,4 @@
-package com.one.spring.dao;
+package com.one.spring.repository;
 
 import com.one.spring.entity.Comment;
 import org.springframework.data.domain.Page;
