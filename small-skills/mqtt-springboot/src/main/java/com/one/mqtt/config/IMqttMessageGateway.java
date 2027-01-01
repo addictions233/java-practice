@@ -1,4 +1,4 @@
-package com.one.mqtt.service;
+package com.one.mqtt.config;
 
 import com.one.mqtt.channal.ChannelName;
 import org.springframework.integration.annotation.MessagingGateway;

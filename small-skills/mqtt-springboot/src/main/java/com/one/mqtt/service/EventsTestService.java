@@ -9,7 +9,7 @@ import org.springframework.messaging.MessageHeaders;
  * @version 1.2
  * @date 2022/7/29
  */
-public interface EnventsTestService {
+public interface EventsTestService {
 
     CommonTopicReceiver handleInboundTest1(CommonTopicReceiver receiver, MessageHeaders headers);
 

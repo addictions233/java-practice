@@ -5,7 +5,7 @@ import com.one.mqtt.model.response.CommonTopicResponse;
 import com.one.mqtt.model.response.ServiceReply;
 import com.one.mqtt.model.TopicConst;
 import com.one.mqtt.service.IMessageSenderService;
-import com.one.mqtt.service.IMqttMessageGateway;
+import com.one.mqtt.config.IMqttMessageGateway;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;

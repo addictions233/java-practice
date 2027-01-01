@@ -6,7 +6,7 @@ import com.one.mqtt.model.request.RequestsReply;
 import com.one.mqtt.model.response.CommonTopicResponse;
 import com.one.mqtt.model.TopicConst;
 import com.one.mqtt.service.IMessageSenderService;
-import com.one.mqtt.service.EnventsTestService;
+import com.one.mqtt.service.EventsTestService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +23,7 @@ import org.springframework.stereotype.Service;
  */
 @Service
 @Slf4j
-public class EnventsTestServiceImpl implements EnventsTestService {
+public class EventsTestServiceImpl implements EventsTestService {
 
     @Autowired
     private IMessageSenderService messageSenderService;
