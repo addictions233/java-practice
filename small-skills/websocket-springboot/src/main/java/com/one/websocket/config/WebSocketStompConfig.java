@@ -7,10 +7,15 @@ import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
 import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer;
 
 /**
- * @ClassName: WebSocketConfig
- * @Description: Spring支持STOMP协议的WebSocket通信，可以实现订阅和广播，采用STOMP格式协议
- * @Author: one
- * @Date: 2021/12/15
+ * Spring支持STOMP协议的WebSocket通信，可以实现订阅和广播，采用STOMP格式协议
+ *
+ * WebSocket 是底层的全双工通信通道，STOMP 是跑在它上面的子协议（消息语义层）——就像 TCP 与 HTTP 的关系一样，
+ * WebSocket 负责“把数据发过去/收回来”，STOMP 负责规定“发的是什么指令、往哪路由、怎么确认
+ * WebSocket（RFC 6455）只管建连、保活和收发文本/二进制帧，不规定业务消息格式。
+ * STOMP（Simple Text Oriented Messaging Protocol）是面向帧的消息协议，不绑定 WebSocket（也能跑在普通 TCP 上），
+ * 但在浏览器实时场景里最常承载在 WebSocket 之上
+ *
+ * @author: one
  */
 @Configuration
 @EnableWebSocketMessageBroker //开启webSocket over stomp, 这样才能在Controller中使用MessageMapping和template这些
