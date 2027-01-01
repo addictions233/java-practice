@@ -1,7 +1,9 @@
 package com.one.websocket.handler;
 
 import java.io.IOException;
-import java.util.ArrayList;
+import java.util.Objects;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.socket.CloseStatus;
@@ -13,7 +15,7 @@ public class ChatMessageHandler extends TextWebSocketHandler {
     /**
      * 存储用户
      */
-    private static final ArrayList<WebSocketSession> USER_LIST = new ArrayList<>();
+    private static final Set<WebSocketSession> USER_LIST = ConcurrentHashMap.newKeySet();
 
     private SimpMessagingTemplate messagingTemplate;
 
@@ -50,7 +52,7 @@ public class ChatMessageHandler extends TextWebSocketHandler {
      */
     public void sendMessageToUser(String userName, TextMessage message) {
         for (WebSocketSession user : USER_LIST) {
-            if (user.getAttributes().get("websocket_username").equals(userName)) {
+            if (Objects.equals(user.getAttributes().get("websocket_username"), userName)) {
                 try {
                     if (user.isOpen()) {
                         user.sendMessage(message);

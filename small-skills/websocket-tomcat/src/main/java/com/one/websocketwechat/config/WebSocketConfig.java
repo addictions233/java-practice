@@ -5,9 +5,11 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.socket.server.standard.ServerEndpointExporter;
 
 /**
- * @ClassName: WebSocketConfig
- * @Description: 使用SpringBoot内嵌的tomcat容器提供的websocket并不能自动加载@ServerEndpoint注解声明的对象,
+ * 不建议新业务优先采用 @ServerEndpoint。
+ * 不是 Tomcat 性能不行，而是连接实例由容器创建，@Autowired 不能按普通 Spring Bean 使用，会话、鉴权、集群和异常处理都要自己维护
+ * 使用SpringBoot内嵌的tomcat容器提供的websocket并不能自动加载@ServerEndpoint注解声明的对象,
  * 应该是无法使用tomcat提供的SPI机制
+ *
  * @Author: one
  * @Date: 2021/05/16
  */

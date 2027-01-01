@@ -54,19 +54,21 @@ public class ChatEndpoint {
      * @param session websocket建立连接时就会自动创建Session对象
      */
     @OnOpen
-    public void onOpen(Session session, EndpointConfig config){
+    public void onOpen(Session session, EndpointConfig config) throws IOException {
         this.session = session;
-        HttpSession httpSession = (HttpSession)config.getUserProperties().get(HttpSession.class.getName());
-        this.httpSession = httpSession;
+        this.httpSession = (HttpSession) config.getUserProperties().get(HttpSession.class.getName());
+        if (httpSession == null || httpSession.getAttribute("user") == null) {
+            session.close(new CloseReason(CloseReason.CloseCodes.VIOLATED_POLICY, "请先登录"));
+            return;
+        }
 
-        //从httpSession对象中获取我们存储的用户名
-        String username = (String)httpSession.getAttribute("user");
-        // 将当前对象(ChatEndpoint对象)存储在容器中, key=username , value=ChatEndpoint对象
-        ONLINE_USERS.put(username,this);
+        String username = (String) httpSession.getAttribute("user");
+        ChatEndpoint oldEndpoint = ONLINE_USERS.put(username, this);
+        if (oldEndpoint != null && oldEndpoint != this && oldEndpoint.session.isOpen()) {
+            oldEndpoint.session.close(new CloseReason(CloseReason.CloseCodes.NORMAL_CLOSURE, "该账号已在其他页面登录"));
+        }
 
-        // 将当前在线的所有的用户的用户名都广播推送给所有的  用户
         String message = MessageUtil.getMessage(true, null, getNames());
-        // 向所有的用户广播消息
         broadcastAllUsers(message);
     }
 
@@ -81,19 +83,17 @@ public class ChatEndpoint {
      * 将在线的用户的用户名称广播给所有的用户
      */
     private void broadcastAllUsers(String message){
-        try {
-            // 将消息发送到所有的客户端, 消息内容为所有的在线用户名称
-            Set<String> names = ONLINE_USERS.keySet();
-            for (String name : names) {
-                // 通过用户的用户名,获取每一个用户对应的ChatEndpoint对象
-                ChatEndpoint chatEndpoint = ONLINE_USERS.get(name);
-                // 通过ChatEndpoint类的session属性将消息发送到指定的客户端,循环一次发送给一个客户端
-                chatEndpoint.session.getBasicRemote().sendText(message);
+        for (Map.Entry<String, ChatEndpoint> entry : ONLINE_USERS.entrySet()) {
+            ChatEndpoint chatEndpoint = entry.getValue();
+            if (chatEndpoint == null || chatEndpoint.session == null || !chatEndpoint.session.isOpen()) {
+                continue;
             }
-        } catch (IOException e) {
-            e.printStackTrace();
+            try {
+                chatEndpoint.session.getBasicRemote().sendText(message);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
-
     }
 
     /**
@@ -102,25 +102,26 @@ public class ChatEndpoint {
     @OnMessage
     public void onMessage(String message, Session session){
         try {
-            // 首先使用Jackson解析客户端发送过来的message对象
-            ObjectMapper mapper =  new ObjectMapper();
+            ObjectMapper mapper = new ObjectMapper();
             Message mess = mapper.readValue(message, Message.class);
-            // 获取message中消息内容和发送对象
             String sendMessage = mess.getMessage();
-            // 消息要发给谁
             String sendTarget = mess.getToName();
-            // 获取想要发送消息的用户(即消息是谁发的)
-            String username = (String)this.httpSession.getAttribute("user");
-            // 服务端创建要发送的消息的消息对象
-            String resultMessage = MessageUtil.getMessage(false, username, sendMessage);
-            // 发送消息, 获取目标对象的chatEndpoint对象
+            String username = (String) this.httpSession.getAttribute("user");
+            if (username == null || sendTarget == null || sendTarget.trim().isEmpty()) {
+                return;
+            }
+
             ChatEndpoint chatEndpoint = ONLINE_USERS.get(sendTarget);
-            // 用目标对象的chatEndpoint对象发送消息给目标对象
+            if (chatEndpoint == null || chatEndpoint.session == null || !chatEndpoint.session.isOpen()) {
+                session.getBasicRemote().sendText(MessageUtil.getMessage(true, null, "目标用户不在线"));
+                return;
+            }
+
+            String resultMessage = MessageUtil.getMessage(false, username, sendMessage);
             chatEndpoint.session.getBasicRemote().sendText(resultMessage);
         } catch (IOException e) {
             e.printStackTrace();
         }
-
     }
 
     /**
@@ -128,12 +129,14 @@ public class ChatEndpoint {
      */
     @OnClose
     public void onClose(Session session){
-        // 关闭连接时,要将该会话的ChatEndpoint对象从集合中删除,并发送广播消息更新在线人数
-        String username = (String)this.httpSession.getAttribute("user");
-        ONLINE_USERS.remove(username);
-        String message = MessageUtil.getMessage(true, null, getNames());
-        // 将更新后的在线用户名称广播给所有的客户端
-        broadcastAllUsers(message);
+        if (httpSession == null || httpSession.getAttribute("user") == null) {
+            return;
+        }
+        String username = (String) httpSession.getAttribute("user");
+        if (ONLINE_USERS.remove(username, this)) {
+            String message = MessageUtil.getMessage(true, null, getNames());
+            broadcastAllUsers(message);
+        }
     }
 
     @OnError

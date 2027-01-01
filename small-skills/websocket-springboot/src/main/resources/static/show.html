@@ -17,7 +17,7 @@
 
         function send() {
             var msg = $("#msg").val();
-            stompClient.send("/send", {}, msg);
+            stompClient.send("/app/chat", {"content-type": "application/json"}, JSON.stringify({content: msg}));
         }
     </script>
 </head>

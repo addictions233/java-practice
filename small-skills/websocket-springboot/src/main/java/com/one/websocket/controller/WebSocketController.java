@@ -29,8 +29,8 @@ public class WebSocketController {
      *
      * @param message 消息实体
      */
-    @MessageMapping("/send")
-    @SendTo("/topic")
+    @MessageMapping("/chat")
+    @SendTo("/topic/chat")
     public ChatMessage say(@Payload ChatMessage message) {
         System.out.println(message.getContent());
         return message;
@@ -46,7 +46,7 @@ public class WebSocketController {
     public String msgReply(@RequestParam String msg) {
         System.out.println(msg);
         // 将消息内容 msg 发送到 "/topic"主题上
-        messagingTemplate.convertAndSend("/topic", msg);
+        messagingTemplate.convertAndSend("/topic/chat", msg);
         return msg;
     }
 }

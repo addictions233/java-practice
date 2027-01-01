@@ -7,7 +7,7 @@ function connect() {
 	stompClient = Stomp.over(socket);
 	stompClient.connect({}, function (frame) {
 		writeToScreen("connected: " + frame);
-		stompClient.subscribe('/topic', function (response) {
+		stompClient.subscribe('/topic/chat', function (response) {
 			writeToScreen(response.body);
 		});
 
