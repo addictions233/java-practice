@@ -34,30 +34,31 @@ public class EnventsTestServiceImpl implements EnventsTestService {
     @Override
     @ServiceActivator(inputChannel = ChannelName.INBOUND_TASK_TEST1, outputChannel = ChannelName.OUTBOUND_TEST)
     public CommonTopicReceiver handleInboundTest1(CommonTopicReceiver receiver, MessageHeaders headers) {
-        String dockSn  = receiver.getGateway();
+        String dockSn = receiver.getGateway();
         log.info("handleInboundTest1");
-        log.info("dockSn:{}",dockSn);
-        log.info("receiver:{}",receiver);
-        log.info("headers:{}",headers);
+        log.info("dockSn:{}", dockSn);
+        log.info("receiver:{}", receiver);
+        log.info("headers:{}", headers);
         return receiver;
     }
+
     @ServiceActivator(inputChannel = ChannelName.OUTBOUND_TEST)
     @Override
     public void handleOutboundTest(CommonTopicReceiver receiver, MessageHeaders headers) {
         log.info("handleOutboundTest 处理不用回复消息的通道消息");
-        log.info("receiver:{}",receiver);
-        log.info("headers:{}",headers);
+        log.info("receiver:{}", receiver);
+        log.info("headers:{}", headers);
     }
 
 
     @Override
     @ServiceActivator(inputChannel = ChannelName.INBOUND_TASK_TEST2, outputChannel = ChannelName.OUTBOUND_TEST_REPLY)
     public CommonTopicReceiver handleInboundTest1Reply(CommonTopicReceiver receiver, MessageHeaders headers) {
-        String dockSn  = receiver.getGateway();
+        String dockSn = receiver.getGateway();
         log.info("handleInboundTest1");
-        log.info("dockSn:{}",dockSn);
-        log.info("receiver:{}",receiver);
-        log.info("headers:{}",headers);
+        log.info("dockSn:{}", dockSn);
+        log.info("receiver:{}", receiver);
+        log.info("headers:{}", headers);
         return receiver;
     }
 

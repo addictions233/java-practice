@@ -20,9 +20,6 @@ public class Chan<T> {
 
     }
 
-    public static Chan getInstance() {
-        return ChanSingleton.INSTANCE;
-    }
 
     public T get(Object blocker) {
         this.t = Thread.currentThread();
@@ -37,6 +34,10 @@ public class Chan<T> {
             return;
         }
         LockSupport.unpark(t);
+    }
+
+    public static Chan getInstance() {
+        return ChanSingleton.INSTANCE;
     }
 
     private static class ChanSingleton {

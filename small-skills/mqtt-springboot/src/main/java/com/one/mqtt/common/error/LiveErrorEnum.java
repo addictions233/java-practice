@@ -3,6 +3,7 @@ package com.one.mqtt.common.error;
 /**
  * Live streaming related error codes. When on-demand via mqtt,
  * it can be matched with the error code information replied by the pilot.
+ *
  * @author sean.zhou
  * @version 0.1
  * @date 2021/11/25
@@ -63,6 +64,7 @@ public enum LiveErrorEnum implements IErrorInfo {
 
     /**
      * Get the corresponding enumeration object based on the error code.
+     *
      * @param code error code
      * @return enumeration object
      */

@@ -12,9 +12,10 @@ import java.util.concurrent.Executor;
 
 /**
  * Definition classes for all channels
+ *
  * @author sean.zhou
- * @date 2021/11/10
  * @version 0.1
+ * @date 2021/11/10
  */
 @Configuration
 public class MqttMessageChannel {
@@ -28,7 +29,7 @@ public class MqttMessageChannel {
     }
 
     @Bean(name = ChannelName.EVENTS_INBOUND_TEST)
-    public MessageChannel enventsInboundTest() {
+    public MessageChannel eventsInboundTest() {
         return new DirectChannel();
     }
 
@@ -36,10 +37,12 @@ public class MqttMessageChannel {
     public MessageChannel inboundTaskTest1() {
         return new DirectChannel();
     }
+
     @Bean(name = ChannelName.INBOUND_TASK_TEST2)
     public MessageChannel inboundTaskTest2() {
         return new DirectChannel();
     }
+
     @Bean(name = ChannelName.INBOUND_TASK_TEST3)
     public MessageChannel inboundTaskTest3() {
         return new DirectChannel();

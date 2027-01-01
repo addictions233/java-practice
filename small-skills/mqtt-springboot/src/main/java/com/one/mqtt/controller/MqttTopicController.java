@@ -28,13 +28,13 @@ public class MqttTopicController {
     private IMessageSenderService messageSenderService;
 
     @GetMapping("/add")
-    public String add(String topic){
+    public String add(String topic) {
         mqttTopicService.subscribe(topic);
-        return topic+"添加成功";
+        return topic + "添加成功";
     }
 
     @GetMapping("/publish")
-    public String pulish(String topic){
+    public String pulish(String topic) {
         CommonTopicResponse<Object> build = CommonTopicResponse.builder()
                 .tid(UUID.randomUUID().toString())
                 .bid(UUID.randomUUID().toString())
@@ -43,11 +43,11 @@ public class MqttTopicController {
                 .data(RequestsReply.success())
                 .build();
         messageSenderService.publish(topic, build);
-        return "向"+topic+"发送消息";
+        return "向" + topic + "发送消息";
     }
 
     @GetMapping("/reply")
-    public CommonTopicResponse reply(){
+    public CommonTopicResponse reply() {
         CommonTopicResponse<Object> build = CommonTopicResponse.builder()
                 .tid(UUID.randomUUID().toString())
                 .bid(UUID.randomUUID().toString())

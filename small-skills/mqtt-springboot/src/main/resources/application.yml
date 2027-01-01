@@ -34,6 +34,4 @@ mqtt:
 
 logging:
   level:
-    com.example.mqtt: debug
-  file:
-    name: logs/springboot-integration-mqtt-demo.log
+    com.one.mqtt: debug

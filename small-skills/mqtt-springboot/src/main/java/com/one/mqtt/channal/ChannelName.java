@@ -4,8 +4,8 @@ package com.one.mqtt.channal;
  * The name of all channels.
  *
  * @author sean.zhou
- * @date 2021/11/10
  * @version 0.1
+ * @date 2021/11/10
  */
 public class ChannelName {
 
