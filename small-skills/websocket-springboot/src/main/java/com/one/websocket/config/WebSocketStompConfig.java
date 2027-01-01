@@ -34,7 +34,7 @@ public class WebSocketStompConfig implements WebSocketMessageBrokerConfigurer {
         // 设置websocket的访问地址, 允许跨域访问, 支持 socketJs
         registry.addEndpoint("/websocket")
                 // websocket是支持跨域访问的,如果降级为长轮询就得支持跨域访问
-                .setAllowedOrigins("*")
+                .setAllowedOriginPatterns("*")
                 // 允许使用SocketJs使用, 可降级为轮询方式, 防止某些浏览器客户端不支持websocket协议的降级策略
                 .withSockJS();
     }

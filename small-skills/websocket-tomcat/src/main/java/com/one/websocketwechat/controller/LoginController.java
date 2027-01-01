@@ -4,6 +4,7 @@ import com.one.websocketwechat.pojos.User;
 import com.one.websocketwechat.vos.LoginResult;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.ModelAndView;
 
 import javax.servlet.http.HttpSession;
 
@@ -31,12 +32,12 @@ public class LoginController {
         return result;
     }
 
-    @RequestMapping("/main")
-    public String main(HttpSession httpSession) {
+    @RequestMapping({"/", "/main"})
+    public ModelAndView main(HttpSession httpSession) {
         if (httpSession.getAttribute("user") == null) {
-            return "redirect:/login.html";
+            return new ModelAndView("redirect:/login.html");
         }
-        return "forward:/main.html";
+        return new ModelAndView("forward:/main.html");
     }
 
     @RequestMapping("/getUsername")
