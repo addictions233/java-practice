@@ -19,6 +19,7 @@ import org.springframework.integration.mqtt.support.MqttHeaders;
 import org.springframework.messaging.MessageHeaders;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.Arrays;
 import java.util.Optional;
 
@@ -46,9 +47,12 @@ public class EnventsTestRouter {
                     try {
                         return mapper.readValue(payload, CommonTopicReceiver.class);
                     } catch (IOException e) {
-                        e.printStackTrace();
+                        throw new UncheckedIOException("Failed to parse MQTT message", e);
                     }
-                    return new CommonTopicReceiver();
+                })
+                .<CommonTopicReceiver, CommonTopicReceiver>transform(receiver -> {
+                    messageSenderService.completePendingReply(receiver);
+                    return receiver;
                 })
                 .<CommonTopicReceiver, EnventsTestMethodEnum>route(
                         receiver -> EnventsTestMethodEnum.find(receiver.getMethod()),

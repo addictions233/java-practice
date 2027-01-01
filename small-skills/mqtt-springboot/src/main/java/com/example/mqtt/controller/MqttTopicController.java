@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.UUID;
+
 /**
  * @author yihui wang
  * @version 1.0
@@ -34,8 +36,8 @@ public class MqttTopicController {
     @GetMapping("/publish")
     public String pulish(String topic){
         CommonTopicResponse<Object> build = CommonTopicResponse.builder()
-                .tid("receiver.getTid()")
-                .bid("receiver.getBid()")
+                .tid(UUID.randomUUID().toString())
+                .bid(UUID.randomUUID().toString())
                 .method("reply")
                 .timestamp(System.currentTimeMillis())
                 .data(RequestsReply.success())
@@ -47,8 +49,8 @@ public class MqttTopicController {
     @GetMapping("/reply")
     public CommonTopicResponse reply(){
         CommonTopicResponse<Object> build = CommonTopicResponse.builder()
-                .tid("receiver.getTid()")
-                .bid("receiver.getBid()")
+                .tid(UUID.randomUUID().toString())
+                .bid(UUID.randomUUID().toString())
                 .method("reply")
                 .timestamp(System.currentTimeMillis())
                 .data(RequestsReply.success())

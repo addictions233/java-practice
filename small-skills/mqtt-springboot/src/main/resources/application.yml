@@ -12,10 +12,18 @@ mqtt:
     username:
     password:
     client-id: 123456
+    instance-id:
     # If the protocol is ws/wss, this value is required.
     path:
     # Topics that need to be subscribed when initially connecting to mqtt, multiple topics are divided by ",".
-    inbound-topic: mysys/+/envents_test
+    inbound-topic: mysys/+/envents_test,thing/product/+/services_reply
+    default-qos: 1
+    automatic-reconnect: true
+    clean-session: true
+    connection-timeout: 30
+    keep-alive-interval: 20
+    max-inflight: 1000
+    reply-timeout: 10000
   # 此部分是提供给后端生成token返回给前端，让前端使用websocket方式去和MQTT实现交互的，笔者此文的案例中并没有去实现
   DRC:
     protocol: WS
@@ -26,6 +34,6 @@ mqtt:
 
 logging:
   level:
-    com.com.example.mqtt: debug
+    com.example.mqtt: debug
   file:
     name: logs/springboot-integration-mqtt-demo.log

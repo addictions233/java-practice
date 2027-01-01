@@ -4,12 +4,14 @@ import com.example.mqtt.channal.ChannelName;
 import com.example.mqtt.model.request.CommonTopicReceiver;
 import com.example.mqtt.model.request.RequestsReply;
 import com.example.mqtt.model.response.CommonTopicResponse;
+import com.example.mqtt.model.TopicConst;
 import com.example.mqtt.service.IMessageSenderService;
 import com.example.mqtt.service.EnventsTestService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.integration.annotation.ServiceActivator;
+import org.springframework.integration.mqtt.support.MqttHeaders;
 import org.springframework.messaging.MessageHeaders;
 import org.springframework.stereotype.Service;
 
@@ -59,20 +61,19 @@ public class EnventsTestServiceImpl implements EnventsTestService {
         return receiver;
     }
 
-    @ServiceActivator(inputChannel = ChannelName.OUTBOUND_TEST_REPLY,outputChannel = ChannelName.OUTBOUND)
+    @ServiceActivator(inputChannel = ChannelName.OUTBOUND_TEST_REPLY)
     @Override
     public void handleOutboundTestReply(CommonTopicReceiver receiver, MessageHeaders headers) {
-        log.info("handleOutboundTest");
-        log.info("receiver:{}",receiver);
-        log.info("headers:{}",headers);
-        CommonTopicResponse<Object> build = CommonTopicResponse.builder()
-                .tid("receiver.getTid()")
-                .bid("receiver.getBid()")
-                .method("reply")
+        log.info("handleOutboundTestReply, receiver: {}", receiver);
+        String replyTopic = headers.get(MqttHeaders.RECEIVED_TOPIC, String.class) + TopicConst._REPLY_SUF;
+        CommonTopicResponse<Object> response = CommonTopicResponse.builder()
+                .tid(receiver.getTid())
+                .bid(receiver.getBid())
+                .method(receiver.getMethod())
                 .timestamp(System.currentTimeMillis())
                 .data(RequestsReply.success())
                 .build();
-        messageSenderService.publish("envents_test/response", build);
+        messageSenderService.publish(replyTopic, response);
     }
 
 

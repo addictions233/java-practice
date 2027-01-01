@@ -36,7 +36,7 @@ public class ThreadPoolConfiguration {
         return new ThreadPoolExecutor(corePoolSize,
                 maximumPoolSize, keepAliveTime,
                 TimeUnit.SECONDS, new LinkedBlockingQueue<>(capacity),
-                Executors.defaultThreadFactory(), new ThreadPoolExecutor.DiscardOldestPolicy());
+                Executors.defaultThreadFactory(), new ThreadPoolExecutor.CallerRunsPolicy());
     }
 
 }

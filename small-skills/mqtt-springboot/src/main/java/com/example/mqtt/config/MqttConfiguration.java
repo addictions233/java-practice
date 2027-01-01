@@ -12,79 +12,87 @@ import org.springframework.integration.mqtt.core.DefaultMqttPahoClientFactory;
 import org.springframework.integration.mqtt.core.MqttPahoClientFactory;
 import org.springframework.util.StringUtils;
 
+import javax.annotation.PostConstruct;
 import java.util.Map;
+import java.util.UUID;
 
-/**
- *
- * @author sean.zhou
- * @date 2021/11/10
- * @version 0.1
- */
 @Configuration
 @Data
 @ConfigurationProperties
 public class MqttConfiguration {
 
-    private static Map<MqttUseEnum, MqttClientOptions> mqtt;
+    private Map<MqttUseEnum, MqttClientOptions> mqtt;
 
-    public void setMqtt(Map<MqttUseEnum, MqttClientOptions> mqtt) {
-        MqttConfiguration.mqtt = mqtt;
+    @PostConstruct
+    public void validate() {
+        MqttClientOptions options = getBasicClientOptions();
+        if (!StringUtils.hasText(options.getHost()) || options.getPort() == null) {
+            throw new IllegalStateException("mqtt.BASIC.host and mqtt.BASIC.port must be configured");
+        }
+        if (!StringUtils.hasText(options.getClientId())) {
+            throw new IllegalStateException("mqtt.BASIC.client-id must be configured");
+        }
+        if (!StringUtils.hasText(options.getInboundTopic())) {
+            throw new IllegalStateException("mqtt.BASIC.inbound-topic must be configured");
+        }
+        if (options.getDefaultQos() < 0 || options.getDefaultQos() > 2) {
+            throw new IllegalStateException("mqtt.BASIC.default-qos must be between 0 and 2");
+        }
+        if (!StringUtils.hasText(options.getInstanceId())) {
+            if (!options.isCleanSession()) {
+                throw new IllegalStateException("mqtt.BASIC.instance-id must be configured when clean-session is false");
+            }
+            options.setInstanceId(UUID.randomUUID().toString().substring(0, 8));
+        }
     }
 
-    /**
-     * Get the configuration options of the basic link of the mqtt client.
-     * @return
-     */
-    static MqttClientOptions getBasicClientOptions() {
-        if (!mqtt.containsKey(MqttUseEnum.BASIC)) {
-            throw new Error("Please configure the basic mqtt connection parameters first, otherwise application cannot be started.");
+    public MqttClientOptions getBasicClientOptions() {
+        if (mqtt == null || !mqtt.containsKey(MqttUseEnum.BASIC)) {
+            throw new IllegalStateException("Please configure mqtt.BASIC first");
         }
         return mqtt.get(MqttUseEnum.BASIC);
     }
 
-    /**
-     * Get the mqtt address of the basic link.
-     * @return
-     */
-    public static String getBasicMqttAddress() {
+    public String getBasicMqttAddress() {
         return getMqttAddress(getBasicClientOptions());
     }
 
-    /**
-     * Splice the mqtt address according to the parameters of different clients.
-     * @param options
-     * @return
-     */
-    private static String getMqttAddress(MqttClientOptions options) {
-        StringBuilder addr = new StringBuilder()
+    private String getMqttAddress(MqttClientOptions options) {
+        StringBuilder address = new StringBuilder()
                 .append(options.getProtocol().getProtocolAddr())
                 .append(options.getHost().trim())
                 .append(":")
                 .append(options.getPort());
         if ((options.getProtocol() == MqttProtocolEnum.WS || options.getProtocol() == MqttProtocolEnum.WSS)
                 && StringUtils.hasText(options.getPath())) {
-            addr.append(options.getPath());
+            address.append(options.getPath());
         }
-        return addr.toString();
+        return address.toString();
     }
 
     @Bean
     public MqttConnectOptions mqttConnectOptions() {
-        MqttClientOptions customizeOptions = getBasicClientOptions();
-        MqttConnectOptions mqttConnectOptions = new MqttConnectOptions();
-        mqttConnectOptions.setServerURIs(new String[]{ getBasicMqttAddress() });
-        mqttConnectOptions.setUserName(customizeOptions.getUsername());
-        mqttConnectOptions.setPassword(StringUtils.hasText(customizeOptions.getPassword()) ?
-                customizeOptions.getPassword().toCharArray() : new char[0]);
-        mqttConnectOptions.setAutomaticReconnect(true);
-        mqttConnectOptions.setKeepAliveInterval(10);
-        return mqttConnectOptions;
+        MqttClientOptions options = getBasicClientOptions();
+        MqttConnectOptions connectOptions = new MqttConnectOptions();
+        connectOptions.setServerURIs(new String[]{getBasicMqttAddress()});
+        if (StringUtils.hasText(options.getUsername())) {
+            connectOptions.setUserName(options.getUsername());
+        }
+        if (StringUtils.hasText(options.getPassword())) {
+            connectOptions.setPassword(options.getPassword().toCharArray());
+        }
+        connectOptions.setAutomaticReconnect(options.isAutomaticReconnect());
+        connectOptions.setCleanSession(options.isCleanSession());
+        connectOptions.setConnectionTimeout(options.getConnectionTimeout());
+        connectOptions.setKeepAliveInterval(options.getKeepAliveInterval());
+        connectOptions.setMaxInflight(options.getMaxInflight());
+        return connectOptions;
     }
 
     @Bean
-    public MqttPahoClientFactory mqttClientFactory() {
+    public MqttPahoClientFactory mqttClientFactory(MqttConnectOptions mqttConnectOptions) {
         DefaultMqttPahoClientFactory factory = new DefaultMqttPahoClientFactory();
-        factory.setConnectionOptions(mqttConnectOptions());
+        factory.setConnectionOptions(mqttConnectOptions);
         return factory;
     }
 }

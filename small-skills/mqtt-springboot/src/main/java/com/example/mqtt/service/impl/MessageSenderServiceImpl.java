@@ -1,6 +1,5 @@
 package com.example.mqtt.service.impl;
 
-import com.example.mqtt.channal.Chan;
 import com.example.mqtt.model.request.CommonTopicReceiver;
 import com.example.mqtt.model.response.CommonTopicResponse;
 import com.example.mqtt.model.response.ServiceReply;
@@ -11,14 +10,18 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.TypeMismatchException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import java.util.Objects;
 import java.util.UUID;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 /**
  * @author sean.zhou
@@ -35,18 +38,37 @@ public class MessageSenderServiceImpl implements IMessageSenderService {
     @Autowired
     private ObjectMapper mapper;
 
+    @Value("${mqtt.BASIC.reply-timeout:10000}")
+    private long replyTimeout;
+
+    @Value("${mqtt.BASIC.default-qos:1}")
+    private int defaultQos;
+
+    private final ConcurrentHashMap<String, PendingReply> pendingReplies = new ConcurrentHashMap<>();
+
     public void publish(String topic, CommonTopicResponse response) {
-        this.publish(topic, 1, response);
+        this.publish(topic, defaultQos, response);
     }
 
     public void publish(String topic, int qos, CommonTopicResponse response) {
         try {
-            log.info("send topic: {}, payload: {}", topic, response.toString());
+            log.info("send topic: {}, payload: {}", topic, response);
             messageGateway.publish(topic, mapper.writeValueAsBytes(response), qos);
         } catch (JsonProcessingException e) {
-            log.info("Failed to publish the message. {}", response.toString());
-            e.printStackTrace();
+            throw new IllegalArgumentException("Failed to serialize MQTT message", e);
         }
+    }
+
+    @Override
+    public boolean completePendingReply(CommonTopicReceiver<?> receiver) {
+        if (receiver == null || !StringUtils.hasText(receiver.getTid())) {
+            return false;
+        }
+        PendingReply pending = pendingReplies.get(receiver.getTid());
+        if (pending == null || !Objects.equals(pending.bid, receiver.getBid())) {
+            return false;
+        }
+        return pending.future.complete(receiver);
     }
 
     public <T> T publishWithReply(Class<T> clazz, String topic, CommonTopicResponse response) {
@@ -54,28 +76,42 @@ public class MessageSenderServiceImpl implements IMessageSenderService {
     }
 
     public <T> T publishWithReply(Class<T> clazz, String topic, CommonTopicResponse response, int retryTime) {
-        AtomicInteger time = new AtomicInteger(0);
-        // Retry three times
-        while (time.getAndIncrement() <= retryTime) {
-            this.publish(topic, response);
-
-            Chan<CommonTopicReceiver<T>> chan = Chan.getInstance();
-            // If the message is not received in 0.5 seconds then resend it again.
-            CommonTopicReceiver<T> receiver = chan.get(response.getTid());
-
-            // Need to match tid and bid.
-            if (Objects.nonNull(receiver) && receiver.getTid().equals(response.getTid()) &&
-                    receiver.getBid().equals(response.getBid())) {
-                if (clazz.isAssignableFrom(receiver.getData().getClass())) {
-                    return receiver.getData();
-                }
-                throw new TypeMismatchException(receiver.getData(), clazz);
-            }
-            // It must be guaranteed that the tid and bid of each message are different.
-            response.setBid(UUID.randomUUID().toString());
+        if (!StringUtils.hasText(response.getTid())) {
             response.setTid(UUID.randomUUID().toString());
         }
-        throw new RuntimeException("No message reply received.");
+        if (!StringUtils.hasText(response.getBid())) {
+            response.setBid(UUID.randomUUID().toString());
+        }
+
+        String tid = response.getTid();
+        PendingReply pending = new PendingReply(response.getBid());
+        if (pendingReplies.putIfAbsent(tid, pending) != null) {
+            throw new IllegalStateException("A request with tid " + tid + " is already pending");
+        }
+
+        try {
+            for (int attempt = 0; attempt <= retryTime; attempt++) {
+                this.publish(topic, response);
+                try {
+                    CommonTopicReceiver<?> receiver = pending.future.get(replyTimeout, TimeUnit.MILLISECONDS);
+                    Object data = receiver.getData();
+                    if (data == null) {
+                        return null;
+                    }
+                    return mapper.convertValue(data, clazz);
+                } catch (TimeoutException e) {
+                    log.warn("No MQTT reply received, tid: {}, attempt: {}/{}", tid, attempt + 1, retryTime + 1);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw new IllegalStateException("Interrupted while waiting for MQTT reply", e);
+                } catch (ExecutionException e) {
+                    throw new IllegalStateException("Failed to wait for MQTT reply", e.getCause());
+                }
+            }
+            throw new IllegalStateException("No message reply received, tid: " + tid);
+        } finally {
+            pendingReplies.remove(tid, pending);
+        }
     }
 
     @Override
@@ -89,7 +125,7 @@ public class MessageSenderServiceImpl implements IMessageSenderService {
                         .method(method)
                         .data(data)
                         .build());
-        if (Objects.isNull(clazz)) {
+        if (reply == null || Objects.isNull(clazz)) {
             return reply;
         }
         // put together in "output"
@@ -115,6 +151,17 @@ public class MessageSenderServiceImpl implements IMessageSenderService {
     @Override
     public ServiceReply publishServicesTopic(String sn, String method, Object data) {
         return this.publishServicesTopic(null, sn, method, data, null);
+    }
+
+    private static class PendingReply {
+
+        private final String bid;
+
+        private final CompletableFuture<CommonTopicReceiver<?>> future = new CompletableFuture<>();
+
+        private PendingReply(String bid) {
+            this.bid = bid;
+        }
     }
 
 }

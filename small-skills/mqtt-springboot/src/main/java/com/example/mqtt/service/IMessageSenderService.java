@@ -1,5 +1,6 @@
 package com.example.mqtt.service;
 
+import com.example.mqtt.model.request.CommonTopicReceiver;
 import com.example.mqtt.model.response.CommonTopicResponse;
 import com.example.mqtt.model.response.ServiceReply;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -25,6 +26,8 @@ public interface IMessageSenderService {
      * @param response  message
      */
     void publish(String topic, int qos, CommonTopicResponse response);
+
+    boolean completePendingReply(CommonTopicReceiver<?> receiver);
 
     /**
      * Send message and receive a response at the same time.

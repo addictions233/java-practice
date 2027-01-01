@@ -2,15 +2,10 @@ package com.example.mqtt.config.model;
 
 import lombok.Data;
 
-/**
- * @author sean
- * @version 1.3
- * @date 2023/1/18
- */
 @Data
 public class MqttClientOptions {
 
-    private MqttProtocolEnum protocol;
+    private MqttProtocolEnum protocol = MqttProtocolEnum.MQTT;
 
     private String host;
 
@@ -24,8 +19,21 @@ public class MqttClientOptions {
 
     private String path;
 
-    /**
-     * The topic to subscribe to immediately when client connects. Only required for basic link.
-     */
+    private String instanceId;
+
     private String inboundTopic;
+
+    private int defaultQos = 1;
+
+    private boolean automaticReconnect = true;
+
+    private boolean cleanSession = true;
+
+    private int connectionTimeout = 30;
+
+    private int keepAliveInterval = 20;
+
+    private int maxInflight = 1000;
+
+    private long replyTimeout = 10000;
 }

@@ -33,6 +33,9 @@ public class MqttInboundConfiguration {
     @Autowired
     private MqttPahoClientFactory mqttClientFactory;
 
+    @Autowired
+    private MqttConfiguration mqttConfiguration;
+
     @Resource(name = ChannelName.INBOUND)
     private MessageChannel inboundChannel;
 
@@ -43,12 +46,12 @@ public class MqttInboundConfiguration {
      */
     @Bean(name = "adapter")
     public MessageProducerSupport mqttInbound() {
-        MqttClientOptions options = MqttConfiguration.getBasicClientOptions();
+        MqttClientOptions options = mqttConfiguration.getBasicClientOptions();
         // 此处在初始化的时候，初始化时，默认订阅了配置文件中的已经写定的 topic
         // 如果后期有需要再增加的订阅主题，调用 addTopic() 即可
         MqttPahoMessageDrivenChannelAdapter adapter =
                 new MqttPahoMessageDrivenChannelAdapter(
-                        options.getClientId() + "_consumer_" + System.currentTimeMillis(),
+                        options.getClientId() + "_consumer_" + options.getInstanceId(),
                         mqttClientFactory, options.getInboundTopic().split(","));
 
         DefaultPahoMessageConverter converter = new DefaultPahoMessageConverter();
@@ -56,7 +59,7 @@ public class MqttInboundConfiguration {
         converter.setPayloadAsBytes(true);
         // 设置消息转换器
         adapter.setConverter(converter);
-        adapter.setQos(1);
+        adapter.setQos(options.getDefaultQos());
         // 设置在接收已经订阅的主题信息后，发送给那个通道，具体的发送方法需要翻上层的抽象类
         adapter.setOutputChannel(inboundChannel);
         return adapter;

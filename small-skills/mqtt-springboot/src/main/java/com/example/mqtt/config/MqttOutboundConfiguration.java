@@ -1,6 +1,7 @@
 package com.example.mqtt.config;
 
 import com.example.mqtt.channal.ChannelName;
+import com.example.mqtt.config.model.MqttClientOptions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,6 +23,9 @@ public class MqttOutboundConfiguration {
     @Autowired
     private MqttPahoClientFactory mqttClientFactory;
 
+    @Autowired
+    private MqttConfiguration mqttConfiguration;
+
     /**
      * Clients of outbound message channels.
      * @return
@@ -29,15 +33,16 @@ public class MqttOutboundConfiguration {
     @Bean
     @ServiceActivator(inputChannel = ChannelName.OUTBOUND)
     public MessageHandler mqttOutbound() {
+        MqttClientOptions options = mqttConfiguration.getBasicClientOptions();
         MqttPahoMessageHandler messageHandler = new MqttPahoMessageHandler(
-                MqttConfiguration.getBasicClientOptions().getClientId() + "_producer_" + System.currentTimeMillis(),
+                options.getClientId() + "_producer_" + options.getInstanceId(),
                 mqttClientFactory);
         DefaultPahoMessageConverter converter = new DefaultPahoMessageConverter();
         // use byte types uniformly
         converter.setPayloadAsBytes(true);
 
-        messageHandler.setAsync(true);
-        messageHandler.setDefaultQos(0);
+        messageHandler.setAsync(false);
+        messageHandler.setDefaultQos(options.getDefaultQos());
         messageHandler.setConverter(converter);
         return messageHandler;
     }

@@ -20,5 +20,7 @@ public class TopicConst {
 
     public static final String SERVICES_SUF = "/services";
 
-    public static final String REGEX_SN = "[A-Za-z0-9]+";
+    public static final String SERVICES_REPLY_SUF = "/services_reply";
+
+    public static final String REGEX_SN = "[^/]+";
 }
