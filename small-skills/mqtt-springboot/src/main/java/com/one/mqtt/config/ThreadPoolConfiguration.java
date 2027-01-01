@@ -7,10 +7,9 @@ import org.springframework.context.annotation.Configuration;
 import java.util.concurrent.*;
 
 /**
+ * 为 inbound 通道提供线程池，包含核心线程数、最大线程数、队列容量及 CallerRunsPolicy 拒绝策略。
  *
- * @author sean.zhou
- * @date 2021/11/10
- * @version 0.1
+ * @author one
  */
 @Configuration
 public class ThreadPoolConfiguration {

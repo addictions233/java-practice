@@ -23,22 +23,23 @@ public class RequestsReply<T> {
     private T output;
 
 
-    public static RequestsReply error(IErrorInfo errorInfo) {
+    public static RequestsReply<Object> error(IErrorInfo errorInfo) {
         return RequestsReply.builder()
                 .result(errorInfo.getErrorCode())
                 .output(errorInfo.getErrorMsg())
                 .build();
     }
 
-    public static <T> RequestsReply success(T data) {
+    public static <T> RequestsReply<Object> success(T data) {
         return RequestsReply.builder()
                 .result(ResponseResult.CODE_SUCCESS)
                 .output(data)
                 .build();
     }
-    public static RequestsReply success() {
+    public static RequestsReply<Object> success() {
         return RequestsReply.builder()
                 .result(ResponseResult.CODE_SUCCESS)
+                .output("success")
                 .build();
     }
 }

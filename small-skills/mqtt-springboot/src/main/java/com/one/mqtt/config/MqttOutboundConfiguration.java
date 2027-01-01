@@ -12,10 +12,10 @@ import org.springframework.integration.mqtt.support.DefaultPahoMessageConverter;
 import org.springframework.messaging.MessageHandler;
 
 /**
- * Client configuration for outbound messages.
- * @author sean.zhou
- * @date 2021/11/10
- * @version 0.1
+ * 出站消息配置：创建 MqttPahoMessageHandler，监听 outbound 通道，
+ * 将消息发布到 MQTT Broker，设置默认 QoS、同步发送和字节消息转换。
+ *
+ * @author one
  */
 @Configuration
 public class MqttOutboundConfiguration {

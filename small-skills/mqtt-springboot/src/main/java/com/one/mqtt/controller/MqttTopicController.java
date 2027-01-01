@@ -27,14 +27,14 @@ public class MqttTopicController {
     @Autowired
     private IMessageSenderService messageSenderService;
 
-    @GetMapping("/add")
-    public String add(String topic) {
+    @GetMapping("/subscribe")
+    public String subscribe(String topic) {
         mqttTopicService.subscribe(topic);
         return topic + "添加成功";
     }
 
     @GetMapping("/publish")
-    public String pulish(String topic) {
+    public String publish(String topic) {
         CommonTopicResponse<Object> build = CommonTopicResponse.builder()
                 .tid(UUID.randomUUID().toString())
                 .bid(UUID.randomUUID().toString())
@@ -47,7 +47,7 @@ public class MqttTopicController {
     }
 
     @GetMapping("/reply")
-    public CommonTopicResponse reply() {
+    public CommonTopicResponse<Object> reply() {
         CommonTopicResponse<Object> build = CommonTopicResponse.builder()
                 .tid(UUID.randomUUID().toString())
                 .bid(UUID.randomUUID().toString())

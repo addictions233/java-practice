@@ -11,11 +11,10 @@ import org.springframework.messaging.MessageChannel;
 import java.util.concurrent.Executor;
 
 /**
- * Definition classes for all channels
+ * 定义 Spring Integration 消息通道：inbound 使用线程池异步处理，
+ * eventsInboundTest、inboundTaskTest1/2/3使用 DirectChannel 同步分发。
  *
- * @author sean.zhou
- * @version 0.1
- * @date 2021/11/10
+ * @author one
  */
 @Configuration
 public class MqttMessageChannel {

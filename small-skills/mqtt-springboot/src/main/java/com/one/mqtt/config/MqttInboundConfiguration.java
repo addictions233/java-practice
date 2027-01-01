@@ -19,11 +19,11 @@ import org.springframework.messaging.MessageHandler;
 import javax.annotation.Resource;
 
 /**
- * Client configuration for inbound messages.
+ * 入站消息配置：创建 MqttPahoMessageDrivenChannelAdapter，
+ * 启动时订阅 inbound-topic 中的主题，统一按 byte[] 接收消息、设置 QoS，
+ * 并投递到 inbound 通道；同时配置未匹配消息的默认处理器。
  *
- * @author sean.zhou
- * @version 0.1
- * @date 2021/11/10
+ * @author one
  */
 @Slf4j
 @Configuration

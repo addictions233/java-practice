@@ -18,7 +18,7 @@ import static com.one.mqtt.model.TopicConst.*;
 @Getter
 public enum TopicEnum {
 
-    STATE_ENVENTS(Pattern.compile("^"+MY_BASIC_PRE+REGEX_SN+ENVENTS_TEST+"$"), ChannelName.EVENTS_INBOUND_TEST),
+    STATE_EVENTS(Pattern.compile("^"+MY_BASIC_PRE+REGEX_SN+ENVENTS_TEST+"$"), ChannelName.EVENTS_INBOUND_TEST),
     SERVICES_REPLY(Pattern.compile("^"+THING_MODEL_PRE+PRODUCT+REGEX_SN+SERVICES_REPLY_SUF+"$"), ChannelName.EVENTS_INBOUND_TEST),
     UNKNOWN(Pattern.compile("^.*$"),ChannelName.DEFAULT);
 

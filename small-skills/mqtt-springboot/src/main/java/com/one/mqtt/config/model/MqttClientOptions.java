@@ -2,6 +2,11 @@ package com.one.mqtt.config.model;
 
 import lombok.Data;
 
+/**
+ * 配置参数模型，对应 mqtt.BASIC 下的 host、port、client-id、订阅主题、QoS、重连、会话等属性。
+ *
+ * @author one 
+ */
 @Data
 public class MqttClientOptions {
 

@@ -16,11 +16,25 @@ import javax.annotation.PostConstruct;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * MQTT 基础配置：绑定 application.yml 中的 mqtt.BASIC/DRC，校验必填项，拼接 Broker 地址，
+ * 并创建 MqttConnectOptions、MqttPahoClientFactory，负责认证、自动重连、心跳、超时等连接参数。
+ */
 @Configuration
 @Data
-@ConfigurationProperties
+@ConfigurationProperties // 不写 prefix”不是省略了必须属性，而是采用了根前缀 + mqtt 字段名的写法
 public class MqttConfiguration {
 
+    /**
+     * 从前缀根节点开始绑定, 绑定过程是：
+     * application.yml 中的 mqtt
+     *         ↓
+     * MqttConfiguration.mqtt
+     *         ↓
+     * Map 的 key：BASIC / DRC，转换为 MqttUseEnum
+     *         ↓
+     * Map 的 value：绑定为 MqttClientOptions
+     */
     private Map<MqttUseEnum, MqttClientOptions> mqtt;
 
     @PostConstruct

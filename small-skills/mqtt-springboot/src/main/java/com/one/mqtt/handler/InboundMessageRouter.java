@@ -16,10 +16,10 @@ import java.util.Collection;
 import java.util.Collections;
 
 /**
+ * InboundMessageRouter：从 inbound 通道接收消息，根据 Topic 匹配 TopicEnum，再路由到具体业务通道。
+ * 订阅 Topic → Inbound Adapter → inbound → InboundMessageRouter → 业务 Channel/Handler
  *
- * @author sean.zhou
- * @date 2021/11/10
- * @version 0.1
+ * @author one
  */
 @Component
 @Slf4j

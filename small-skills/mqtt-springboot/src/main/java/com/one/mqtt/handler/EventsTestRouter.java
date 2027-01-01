@@ -30,7 +30,7 @@ import java.util.Optional;
  */
 @Configuration
 @Slf4j
-public class EnventsTestRouter {
+public class EventsTestRouter {
 
     @Autowired
     private ObjectMapper mapper;
