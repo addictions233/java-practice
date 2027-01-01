@@ -25,6 +25,7 @@ public class ChatHandshakeInterceptor extends HttpSessionHandshakeInterceptor {
          *
          * } }
          */
+
         //使用userName区分WebSocketHandler，以便定向发送消息(使用shiro获取session,或是使用上面的方式)
         String userName = (String) RequestContextHolder.getRequestAttributes().getAttribute("session_username",0);
         if (userName == null) {

@@ -10,8 +10,7 @@ import org.springframework.web.socket.server.standard.ServerEndpointExporter;
  * 使用SpringBoot内嵌的tomcat容器提供的websocket并不能自动加载@ServerEndpoint注解声明的对象,
  * 应该是无法使用tomcat提供的SPI机制
  *
- * @Author: one
- * @Date: 2021/05/16
+ * @author one
  */
 @Configuration
 public class WebSocketConfig {

@@ -5,6 +5,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
@@ -19,7 +20,7 @@ public class ChatMessageHandler extends TextWebSocketHandler {
 
     private SimpMessagingTemplate messagingTemplate;
 
-    public ChatMessageHandler(SimpMessagingTemplate messagingTemplate) {
+    public ChatMessageHandler(@Autowired SimpMessagingTemplate messagingTemplate) {
         this.messagingTemplate = messagingTemplate;
     }
 
