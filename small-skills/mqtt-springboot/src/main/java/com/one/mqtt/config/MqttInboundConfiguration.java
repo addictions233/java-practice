@@ -42,7 +42,7 @@ public class MqttInboundConfiguration {
     /**
      * Clients of inbound message channels.
      *
-     * @return
+     * @return 入站 Adapter
      */
     @Bean(name = "adapter")
     public MessageProducerSupport mqttInbound() {
@@ -66,13 +66,28 @@ public class MqttInboundConfiguration {
     }
 
     /**
-     * Define a default channel to handle messages that have no effect.
+     * 当消息没有匹配到具体业务 Topic 时，会被路由到 default
      *
-     * @return
+     * 消息流转过程
+     * MQTT Broker
+     *    ↓
+     * MqttPahoMessageDrivenChannelAdapter
+     *    ↓
+     * inbound 通道
+     *    ↓
+     * InboundMessageRouter 根据 Topic 匹配 TopicEnum
+     *    ├── 已知 Topic → 对应业务 Channel
+     *    └── 未知 Topic → default 通道
+     *                         ↓
+     *                   defaultInboundHandler 记录日志
+     *
+     * @return 出站 MessageHandler
      */
     @Bean
     @ServiceActivator(inputChannel = ChannelName.DEFAULT)
     public MessageHandler defaultInboundHandler() {
+        // 当消息没有匹配到具体业务 Topic 时，会被路由到 default，
+        // 最后由这个 @ServiceActivator 消费，仅打印 Topic 和 payload，不做业务处理
         return message -> {
             log.info("The default channel does not handle messages." +
                     "\nTopic: " + message.getHeaders().get(MqttHeaders.RECEIVED_TOPIC) +

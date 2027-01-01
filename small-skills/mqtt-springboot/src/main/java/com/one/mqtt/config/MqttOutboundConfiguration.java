@@ -28,7 +28,7 @@ public class MqttOutboundConfiguration {
 
     /**
      * Clients of outbound message channels.
-     * @return
+     * @return 出站 MessageHandler
      */
     @Bean
     @ServiceActivator(inputChannel = ChannelName.OUTBOUND)

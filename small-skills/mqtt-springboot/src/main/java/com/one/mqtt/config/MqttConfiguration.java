@@ -84,6 +84,10 @@ public class MqttConfiguration {
         return address.toString();
     }
 
+    /**
+     * 它封装客户端连接 服务端Broker 时使用的参数
+     * @return MqttConnectOptions
+     */
     @Bean
     public MqttConnectOptions mqttConnectOptions() {
         MqttClientOptions options = getBasicClientOptions();
@@ -103,6 +107,23 @@ public class MqttConfiguration {
         return connectOptions;
     }
 
+    /**
+     * Paho 客户端工厂, 负责统一创建客户端
+     * application.yml
+     *       ↓
+     * MqttClientOptions
+     *       ↓
+     * MqttConnectOptions（连接参数）
+     *       ↓
+     * MqttPahoClientFactory（客户端工厂）
+     *       ↓
+     * 入站 Adapter / 出站 MessageHandler
+     *       ↓
+     * 消费者客户端 / 生产者客户端
+     *
+     * @param mqttConnectOptions mqttConnectOptions
+     * @return MqttPahoClientFactory
+     */
     @Bean
     public MqttPahoClientFactory mqttClientFactory(MqttConnectOptions mqttConnectOptions) {
         DefaultMqttPahoClientFactory factory = new DefaultMqttPahoClientFactory();

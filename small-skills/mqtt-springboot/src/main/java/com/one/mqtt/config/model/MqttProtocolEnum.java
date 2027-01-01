@@ -3,9 +3,9 @@ package com.one.mqtt.config.model;
 import lombok.Getter;
 
 /**
- * @author sean
- * @version 1.3
- * @date 2023/1/18
+ * 传输协议
+ *
+ * @author one
  */
 @Getter
 public enum MqttProtocolEnum {
