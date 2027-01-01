@@ -7,10 +7,9 @@ import javax.websocket.server.ServerEndpointConfig;
 import java.util.Map;
 
 /**
- * @ClassName: GetHttpSessionConfiguration
- * @Description: 在websocket的请求中获取httpsession对象
- * @Author: one
- * @Date: 2021/05/17
+ * 在websocket的请求中获取httpsession对象
+ *
+ * @author one
  */
 public class GetHttpSessionConfigurator extends ServerEndpointConfig.Configurator {
     @Override

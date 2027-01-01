@@ -19,15 +19,14 @@ import java.util.concurrent.ConcurrentHashMap;
  *     第一种: 继承javax.websocket.Endpoint抽象类, 并重新其方法
  *     第二种: 基于注解的方式 (更加简单) @ServerEndpoint @OnOpen等注解
  *
- * @Author: one
- * @Date: 2021/05/16
+ * @author one
  */
 @Component
 // 使用标准 JSR-356 注解
 // 注解@ServerEndpoint: 用于自动websocket请求的服务端的请求路径, 等同于http请求中的 @WebServlet("/chat")注解
 // 每次客户端和服务端建立websocket连接,服务端都会创建一个ChatEndpoint对象,所以并不是单例的
 @ServerEndpoint(value = "/chat", configurator = GetHttpSessionConfigurator.class)
-public class ChatEndpoint extends Endpoint {
+public class ChatEndpoint { // 或者继承 Endpoint 接口
     /**
      * 静态成员变量是所有对象共享的,一个类所有的对象公用一个静态成员变量,而普通成员变量是每个对象独有的
      * 每一个客户端连接都会创建一个ChatEndpoint对象, 本map集合用来存储每一个客户端对象对应的ChatEndpoint对象
@@ -54,22 +53,27 @@ public class ChatEndpoint extends Endpoint {
      * @param session websocket建立连接时就会自动创建Session对象
      */
     @OnOpen
-    public void onOpen(Session session, EndpointConfig config) throws IOException {
-        this.session = session;
-        this.httpSession = (HttpSession) config.getUserProperties().get(HttpSession.class.getName());
-        if (httpSession == null || httpSession.getAttribute("user") == null) {
-            session.close(new CloseReason(CloseReason.CloseCodes.VIOLATED_POLICY, "请先登录"));
-            return;
-        }
+//    @Override
+    public void onOpen(Session session, EndpointConfig config)  {
+        try {
+            this.session = session;
+            this.httpSession = (HttpSession) config.getUserProperties().get(HttpSession.class.getName());
+            if (httpSession == null || httpSession.getAttribute("user") == null) {
+                session.close(new CloseReason(CloseReason.CloseCodes.VIOLATED_POLICY, "请先登录"));
+                return;
+            }
 
-        String username = (String) httpSession.getAttribute("user");
-        ChatEndpoint oldEndpoint = ONLINE_USERS.put(username, this);
-        if (oldEndpoint != null && oldEndpoint != this && oldEndpoint.session.isOpen()) {
-            oldEndpoint.session.close(new CloseReason(CloseReason.CloseCodes.NORMAL_CLOSURE, "该账号已在其他页面登录"));
-        }
+            String username = (String) httpSession.getAttribute("user");
+            ChatEndpoint oldEndpoint = ONLINE_USERS.put(username, this);
+            if (oldEndpoint != null && oldEndpoint != this && oldEndpoint.session.isOpen()) {
+                oldEndpoint.session.close(new CloseReason(CloseReason.CloseCodes.NORMAL_CLOSURE, "该账号已在其他页面登录"));
+            }
 
-        String message = MessageUtil.getMessage(true, null, getNames());
-        broadcastAllUsers(message);
+            String message = MessageUtil.getMessage(true, null, getNames());
+            broadcastAllUsers(message);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
@@ -128,7 +132,8 @@ public class ChatEndpoint extends Endpoint {
      * 连接关闭时被调用
      */
     @OnClose
-    public void onClose(Session session){
+//    @Override
+    public void onClose(Session session, CloseReason closeReason){
         if (httpSession == null || httpSession.getAttribute("user") == null) {
             return;
         }
@@ -140,7 +145,8 @@ public class ChatEndpoint extends Endpoint {
     }
 
     @OnError
+//    @Override
     public void onError(Session session, Throwable throwable) {
-        throwable.printStackTrace();
+        throw new RuntimeException(throwable);
     }
 }
