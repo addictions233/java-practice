@@ -31,7 +31,8 @@ public class InboundMessageRouter extends AbstractMessageRouter {
      * @return channel
      *
      * 全部节点的信息都会先从这里过，然后再查询TopicEnum中的方法，寻找到相应的通道（也就是代码中已经注册的Channel）
-     * 举个例子：就比如我现在使用MQTTX向 mysys/envents_test （broker）发送一个消息
+     *
+     * 举个例子：就比如我现在使用 MQTTX 向 mysys/envents_test （broker）发送一个消息
      * 首先会经过这里，然后我们根据 mysys/envents_test 在 TopicEnum.find(topic) 寻找，
      * 找到相应的通道为：STATE_ENVENTS(Pattern.compile("^"+MY_BASIC_PRE+ENVENTS_TEST+"$"), ChannelName.ENVENTS_INBOUND_TEST),
      * 即找到一个 ChannelName 为 ENVENTS_INBOUND_TEST 通道（这个通道我们已经注册在Spring 中啦）
