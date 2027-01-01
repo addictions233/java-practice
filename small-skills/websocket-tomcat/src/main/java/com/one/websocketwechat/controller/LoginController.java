@@ -1,7 +1,7 @@
 package com.one.websocketwechat.controller;
 
-import com.one.websocketwechat.pojos.User;
-import com.one.websocketwechat.vos.LoginResult;
+import com.one.websocketwechat.pojo.User;
+import com.one.websocketwechat.vo.LoginResult;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.ModelAndView;

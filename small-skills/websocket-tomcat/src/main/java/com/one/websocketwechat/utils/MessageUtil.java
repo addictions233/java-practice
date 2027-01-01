@@ -2,7 +2,7 @@ package com.one.websocketwechat.utils;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.one.websocketwechat.vos.ResultMessage;
+import com.one.websocketwechat.vo.ResultMessage;
 
 /**
  * @ClassName: MessageUtil

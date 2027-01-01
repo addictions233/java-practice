@@ -1,4 +1,4 @@
-package com.one.websocketwechat.pojos;
+package com.one.websocketwechat.pojo;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
