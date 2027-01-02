@@ -18,6 +18,7 @@ import java.util.List;
 public class EmployeeService {
 
     /**
+     * 使用 spring data es 提供的 elasticsearchTemplate 对象
      * 它继承了 ElasticsearchOperations
      */
     @Autowired

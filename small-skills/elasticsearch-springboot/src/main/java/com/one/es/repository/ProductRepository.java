@@ -18,7 +18,7 @@ public interface ProductRepository extends ElasticsearchRepository<Product, Long
      * @param subTitle 商品标题
      * @param keywords 商品关键字
      * @param page     分页信息
-     * @return
+     * @return 查询结果
      */
     Page<Product> findByNameOrSubTitleOrKeywords(String name, String subTitle, String keywords, Pageable page);
 

@@ -114,13 +114,18 @@ public class ElasticsearchClientTest {
         }
         }*/
         SearchRequest request = new SearchRequest.Builder()
+                // 指定查询的索引名称
                 .index("employee")
+                // 重点: 构建查询DSL语句
                 .query(q -> q.term(t -> t.field("name").value("张三")))
                 .build();
+
+        // 使用客户端对象执行查询DSL语句
         SearchResponse<Employee> response = elasticsearchClient.search(request, Employee.class);
 
+        // 打印查询结果
         List<Hit<Employee>> hits = response.hits().hits();
-        hits.stream().forEach(employeeHit -> {
+        hits.forEach(employeeHit -> {
             log.info(employeeHit.source().toString());
         });
 

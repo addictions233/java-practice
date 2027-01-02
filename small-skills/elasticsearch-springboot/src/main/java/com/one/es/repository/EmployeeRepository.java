@@ -31,7 +31,7 @@ public interface EmployeeRepository extends ElasticsearchRepository<Employee, Lo
     //    }
     //  }
     //}
-    @Query("{\"ids\": {\"values\": ?0 }}")
+    @Query("{\"ids\": {\"values\": ?0 }}")  // 自己手写DSL查询语句
     List<Employee> getByIds(Collection<Long> ids);
 
     //等同于
