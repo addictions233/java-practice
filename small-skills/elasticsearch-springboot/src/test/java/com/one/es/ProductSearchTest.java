@@ -40,43 +40,47 @@ import java.util.stream.Collectors;
 @SpringBootTest
 public class ProductSearchTest {
 
+    @Autowired
+    @Qualifier("elasticsearchClient")
+    ElasticsearchClient client;
 
     @Autowired
     ElasticsearchTemplate elasticsearchTemplate;
+
     private ChildrenAggregation.Builder brandAgg;
     private ParentAggregation brandAgg1;
 
     /*
- POST /product_db/_search
-{
-  "from": 0,
-  "size": 8,
-  "query": {
-    "bool": {
-      "must": [
-        {
-          "match": {
-            "name": {
-              "query": "华为手机"
+    POST /product_db/_search
+    {
+        "from": 0,
+            "size": 8,
+            "query": {
+        "bool": {
+            "must": [
+            {
+                "match": {
+                "name": {
+                    "query": "华为手机"
+                }
             }
-          }
-        }
+            }
       ]
-    }
-  },
-  "highlight": {
-    "pre_tags": [
-      "<b style='color:red'>"
+        }
+    },
+        "highlight": {
+        "pre_tags": [
+        "<b style='color:red'>"
     ],
-    "post_tags": [
-      "</b>"
+        "post_tags": [
+        "</b>"
     ],
-    "fields": {
-      "name": {}
+        "fields": {
+            "name": {}
+        }
     }
-  }
-}
-     */
+    }
+    */
 
     @Test
     public void testQuery() {
@@ -110,10 +114,6 @@ public class ProductSearchTest {
         }
 
     }
-
-    @Qualifier("elasticsearchClient")
-    @Autowired
-    ElasticsearchClient client;
 
     @Test
     public void testSearch() throws IOException, ElasticsearchException {
