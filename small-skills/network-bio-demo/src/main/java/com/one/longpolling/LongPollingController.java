@@ -19,18 +19,19 @@ import java.util.concurrent.CompletableFuture;
 @RequestMapping("polling")
 public class LongPollingController {
 
-    private static final long TIME_OUT = 5000L;
+    private static final long TIME_OUT = 3000L;
 
-    @GetMapping(path = "watch/{id}")
+    @GetMapping(path = "watch")
     @ResponseBody
-    public DeferredResult<String> watch(@PathVariable String id) {
+    public DeferredResult<String> watch(@RequestParam String sleepTime) {
         // 设置超时时间和超时返回值
         DeferredResult<String> deferredResult = new DeferredResult<>(TIME_OUT, "get result time out");
 
         // 模拟后台线程塞入值
         new Thread(() -> {
             try {
-                Thread.sleep(1000);
+//                Thread.sleep(1000);
+                Thread.sleep(4000); // 超时返回 get result time out
                 // 使用 DeferredResult 包装本来需要返回的值
                 deferredResult.setResult("get result success");
             } catch (InterruptedException e) {
