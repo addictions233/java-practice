@@ -49,7 +49,6 @@ public class ESResponseResult {
     private List<categoryVo> categorys;
 
 
-
     //===========================以上是返回给页面的所有信息============================//
 
     @Data
