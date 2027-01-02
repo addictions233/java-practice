@@ -1,3 +1,5 @@
+server:
+  port: 9096
 spring:
   # 配置mysql数据源
   datasource:
@@ -15,4 +17,13 @@ spring:
 # 打印最终执行的 ES 查询（DSL）语句
 logging:
   level:
+    # 打印 Spring Data Elasticsearch 构建的查询请求与 DSL
     org.springframework.data.elasticsearch.client.elc: DEBUG
+    # 如果需要同时看底层 HTTP 请求头和响应体，可开启 Apache HttpClient 日志
+#    org.apache.http.wire: DEBUG
+    # 新版 elasticsearch-java (8.x) 底层使用 httpclient5
+#    org.apache.hc.client5.http.wire: DEBUG
+
+
+
+
